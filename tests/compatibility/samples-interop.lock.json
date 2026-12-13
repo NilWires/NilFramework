@@ -1,0 +1,52 @@
+{
+  "repository": "nanoframework/Samples",
+  "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "files": [
+    {
+      "path": "samples/Interop/test-application/Program.cs",
+      "sha256": "4fea1f0270631f781aa2cbe9f38adc5fcee9d5cd8b73a0e1ca17c06472097b6f"
+    },
+    {
+      "path": "samples/Interop/awesome-library/Math.cs",
+      "sha256": "70a5967f876ff9b5f0759eb2fc60e574068814dd8778caa6f1989cb7c3df3975"
+    },
+    {
+      "path": "samples/Interop/awesome-library/Utilities.cs",
+      "sha256": "71732d8778508ddc0acaf714a6aed124567da81f5fd4f6371c27d6ced1c74b78"
+    },
+    {
+      "path": "samples/Interop/awesome-library/Properties/AssemblyInfo.cs",
+      "sha256": "01ad1839848efa76e982ea16cfa4f00b7551cdf56d9376cd5b8d4194760734c1"
+    }
+  ],
+  "repositories": [
+    {
+      "id": "nf-samples-interop-110",
+      "repository": "nanoframework/Samples",
+      "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "samples/Interop/awesome-library/Math.cs",
+          "bytes": 673,
+          "sha256": "3c823cfc6ca1f01b4dacdb3edbbf5b9408c393ee6b1d0072fb1ed54a8a71e433"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Utilities.cs",
+          "bytes": 792,
+          "sha256": "457f8e212fb1bad2fd26f94b0f8063cd2cb333c90ab2f0c8063999da20a0f84a"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Properties/AssemblyInfo.cs",
+          "bytes": 1528,
+          "sha256": "640a7b4c6fcada1f2c256ee24e3d1aeb60837a46c97c3f1174b8e9cd498af655"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        }
+      ]
+    }
+  ]
+}

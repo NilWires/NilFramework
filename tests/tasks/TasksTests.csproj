@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><NilFrameworkTasks>true</NilFrameworkTasks><NilFrameworkDeviceTasks>true</NilFrameworkDeviceTasks><DebugType>portable</DebugType></PropertyGroup>
+  <ItemGroup><Compile Remove="CoreOnly.cs" /><Compile Include="../../samples/AsyncTasks/Program.cs" /></ItemGroup>
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+</Project>

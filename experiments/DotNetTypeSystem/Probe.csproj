@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="NilFramework.Upstream.TypeSystem"><HintPath>$(UpstreamTypeSystemLibrary)</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="RequireUpstream" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UpstreamTypeSystemLibrary)')" Text="Pass an externally built, hash-pinned UpstreamTypeSystemLibrary. This experiment is not a production compiler dependency." />
+  </Target>
+</Project>

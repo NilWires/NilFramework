@@ -1,0 +1,9 @@
+#define ETIMEDOUT 110
+#define EBUSY 16
+#define ENOMEM 12
+#define ENOTSUP 95
+#define ENOSYS 38
+#define EINVAL 22
+#define EIO 5
+#define EFAULT 14
+#define EALREADY 114

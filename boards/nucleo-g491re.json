@@ -1,0 +1,319 @@
+{
+  "build": {
+    "backend": "stm32",
+    "sourceProfile": "nucleo-g491re"
+  },
+  "chip": "G491RE",
+  "connections": [
+    {
+      "debug": true,
+      "flash": true,
+      "kind": "stlink-swd"
+    }
+  ],
+  "format": 1,
+  "hardware": {
+    "adc": {
+      "channel": 1,
+      "pin": "PA0"
+    },
+    "chip": "G491RE",
+    "clockHz": 16000000,
+    "cpu": "cortex-m4",
+    "define": "STM32G491xx",
+    "family": "G4",
+    "flashBytes": 524288,
+    "gpio": [
+      "PA5",
+      "PA4",
+      "PC13"
+    ],
+    "i2c": {
+      "af": 4,
+      "busId": 1,
+      "dma": [
+        "DMA1_Channel1",
+        "DMA1_Channel4"
+      ],
+      "instance": "I2C1",
+      "pins": [
+        "PB9",
+        "PB8"
+      ],
+      "request": [
+        "DMA_REQUEST_I2C1_TX",
+        "DMA_REQUEST_I2C1_RX"
+      ],
+      "timing": "0x10712229"
+    },
+    "id": "nucleo-g491re",
+    "platform": "STM32",
+    "pwm": {
+      "af": 6,
+      "channel": 1,
+      "instance": "TIM1",
+      "pin": "PA8"
+    },
+    "ramBase": 536870912,
+    "ramBytes": 98304,
+    "reserved": [
+      "PA13",
+      "PA14",
+      "PA11",
+      "PA12",
+      "PC14",
+      "PC15",
+      "PA2",
+      "PA3"
+    ],
+    "sources": [
+      "tooling/stm32-family-lock.json",
+      "https://www.st.com/en/evaluation-tools/nucleo-g491re.html"
+    ],
+    "spi": {
+      "af": 5,
+      "busId": 1,
+      "dma": [
+        "DMA1_Channel3",
+        "DMA1_Channel2"
+      ],
+      "instance": "SPI1",
+      "pins": [
+        "PB3",
+        "PB5",
+        "PB4"
+      ],
+      "request": [
+        "DMA_REQUEST_SPI1_TX",
+        "DMA_REQUEST_SPI1_RX"
+      ]
+    },
+    "uart": {
+      "af": 7,
+      "instance": "USART1",
+      "pins": [
+        "PA9",
+        "PA10"
+      ]
+    }
+  },
+  "id": "nucleo-g491re",
+  "memory": {
+    "flashBytes": 524288,
+    "ramBytes": 98304
+  },
+  "platform": "STM32",
+  "revision": "default",
+  "version": "1.1.0",
+  "pinout": {
+    "format": 1,
+    "boardRevision": "MB1367, UM2505 Rev 7",
+    "orientation": "Component side facing you, ST-LINK USB at the top. CN7 is the long left header; CN10 is the long right header. Morpho rows start at the top. Arduino headers are inside the morpho headers.",
+    "sources": [
+      {
+        "title": "ST UM2505 Rev 7, Tables 15-16, pages 29-33",
+        "url": "https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf"
+      }
+    ],
+    "notes": {
+      "alternatives": "Slash-separated MCU signals depend on solder-bridge routing. Verify the actual assembly; alternatives are not simultaneous connections.",
+      "BOOT0": "Not connected by default. Option-byte remapping to PB8 is not changed by this profile.",
+      "PF0": "Board oscillator route; check solder bridges before GPIO use.",
+      "PF1": "Board oscillator route; check solder bridges before GPIO use.",
+      "VBAT": "Connected to VDD through SB38 by default; not an independent supply unless modified.",
+      "IOREF": "Connected to 3V3 through SB39 by default.",
+      "VREFP": "Analog reference, not a general-purpose power output.",
+      "NRST": "Reset signal, not a GPIO.",
+      "PC13": "Onboard USER button B1.",
+      "PA5": "Onboard user LED LD2."
+    },
+    "headers": [
+      {
+        "id": "CN7",
+        "description": "Left ST morpho: odd outer, even inner",
+        "columns": 2,
+        "reverse": false,
+        "signals": [
+          "PC10",
+          "PC11",
+          "PC12",
+          "PD2",
+          "VDD",
+          "E5V",
+          "BOOT0",
+          "GND",
+          "NC",
+          "NC",
+          "NC",
+          "IOREF",
+          "PA13",
+          "NRST",
+          "PA14",
+          "3V3",
+          "PA15",
+          "5V",
+          "GND",
+          "GND",
+          "PB7",
+          "GND",
+          "PC13",
+          "VIN",
+          "PC14",
+          "NC",
+          "PC15",
+          "PA0",
+          "PF0",
+          "PA1",
+          "PF1",
+          "PA4",
+          "VBAT",
+          "PB0",
+          "PC2",
+          "PC1/PB9",
+          "PC3",
+          "PC0/PA15"
+        ]
+      },
+      {
+        "id": "CN10",
+        "description": "Right ST morpho: odd inner, even outer",
+        "columns": 2,
+        "reverse": false,
+        "signals": [
+          "PC9",
+          "PC8",
+          "PB8",
+          "PC6",
+          "PB9",
+          "PC5",
+          "VREFP",
+          "5V_USB_CHGR",
+          "GND",
+          "NC",
+          "PA5",
+          "PA12",
+          "PA6",
+          "PA11",
+          "PA7",
+          "PB12",
+          "PB6",
+          "PB11",
+          "PC7",
+          "GND",
+          "PA9",
+          "PB2",
+          "PA8",
+          "PB1",
+          "PB10",
+          "PB15",
+          "PB4",
+          "PB14",
+          "PB5",
+          "PB13",
+          "PB3",
+          "AGND",
+          "PA10",
+          "PC4",
+          "PA2/PC4",
+          "NC",
+          "PA3/PC5",
+          "NC"
+        ]
+      },
+      {
+        "id": "CN5",
+        "description": "Arduino digital, D15 at the top",
+        "columns": 1,
+        "reverse": true,
+        "signals": [
+          "PA9",
+          "PC7",
+          "PB6",
+          "PA7",
+          "PA6",
+          "PA5",
+          "GND",
+          "VREFP",
+          "PB9",
+          "PB8"
+        ],
+        "labels": [
+          "D8",
+          "D9",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "GND",
+          "VREFP",
+          "D14",
+          "D15"
+        ]
+      },
+      {
+        "id": "CN6",
+        "description": "Arduino power, NC at the top",
+        "columns": 1,
+        "reverse": false,
+        "signals": [
+          "NC",
+          "IOREF",
+          "NRST",
+          "3V3",
+          "5V",
+          "GND",
+          "GND",
+          "VIN"
+        ]
+      },
+      {
+        "id": "CN8",
+        "description": "Arduino analog, A0 at the top",
+        "columns": 1,
+        "reverse": false,
+        "signals": [
+          "PA0",
+          "PA1",
+          "PA4",
+          "PB0",
+          "PC1/PB9",
+          "PC0/PA15"
+        ],
+        "labels": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ]
+      },
+      {
+        "id": "CN9",
+        "description": "Arduino digital, D7 at the top",
+        "columns": 1,
+        "reverse": true,
+        "signals": [
+          "PA3/PC5",
+          "PA2/PC4",
+          "PA10",
+          "PB3",
+          "PB5",
+          "PB4",
+          "PB10",
+          "PA8"
+        ],
+        "labels": [
+          "D0",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "nf-at24-byte",
+    "sources": [
+      "devices/At24cxx/At24Base.cs",
+      "devices/At24cxx/At24c32.cs"
+    ],
+    "harness": "At24Probe.cs",
+    "entry": "NilFramework.Compatibility.Probes.At24.ReadWrite",
+    "scope": "AT24 byte read/write only",
+    "expectedGate": "aot-compile"
+  },
+  {
+    "id": "nf-mcp3008",
+    "sources": [
+      "devices/Mcp3xxx/Mcp3Base.cs",
+      "devices/Mcp3xxx/Mcp3xxx.cs",
+      "devices/Mcp3xxx/Mcp3008.cs"
+    ],
+    "harness": "McpProbe.cs",
+    "entry": "NilFramework.Compatibility.Probes.Mcp.Read",
+    "scope": "MCP3008 Read(channel)",
+    "expectedGate": "aot-compile"
+  },
+  {
+    "id": "nf-at24-bulk",
+    "sources": [
+      "devices/At24cxx/At24Base.cs",
+      "devices/At24cxx/At24c32.cs"
+    ],
+    "harness": "At24BulkProbe.cs",
+    "entry": "NilFramework.Compatibility.Probes.At24Bulk.Write",
+    "scope": "AT24 Write(address, byte[])",
+    "expectedGate": "aot-compile"
+  },
+  {
+    "id": "nf-relay4",
+    "sources": [
+      "devices/Relay4/Base4Relay.cs",
+      "devices/Relay4/Module4Relay.cs",
+      "devices/Relay4/Register.cs",
+      "devices/Relay4/RelayType.cs",
+      "devices/Relay4/State.cs",
+      "devices/Relay4/Unit4Relay.cs"
+    ],
+    "harness": "RelayProbe.cs",
+    "entry": "NilFramework.Compatibility.Probes.Relay.Set",
+    "expectedGate": "aot-compile",
+    "scope": "Unit4Relay constructor + SetAllLedAndRelay"
+  },
+  {
+    "id": "nf-servo",
+    "sources": [
+      "devices/ServoMotor/ServoMotor.cs"
+    ],
+    "harness": null,
+    "entry": null,
+    "expectedGate": "blocked-csharp",
+    "scope": "ServoMotor complete class; PWM profile surface"
+  },
+  {
+    "id": "nf-button",
+    "sources": [
+      "devices/Button/ButtonBase.cs",
+      "devices/Button/ButtonHoldingEventArgs.cs",
+      "devices/Button/ButtonHoldingState.cs",
+      "devices/Button/GpioButton.cs"
+    ],
+    "harness": null,
+    "entry": null,
+    "expectedGate": "csharp-compile",
+    "scope": "Button complete root sources; GPIO callbacks"
+  }
+]

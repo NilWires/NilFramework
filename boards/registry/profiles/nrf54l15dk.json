@@ -1,0 +1,1 @@
+{"build":{"backend":"nrf54l15","sourceProfile":"nrf54l15dk"},"chip":"nRF54L15","connections":[{"debug":true,"flash":true,"kind":"jlink-swd"}],"format":1,"hardware":{"sourceProfile":"nrf54l15dk"},"id":"nrf54l15dk","memory":{"flashBytes":1560576,"ramBytes":262144},"platform":"NRF54L15","revision":"default","version":"1.0.0"}

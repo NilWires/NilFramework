@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><GenerateDependencyFile>true</GenerateDependencyFile><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../NilFramework.Compiler/NilFramework.Compiler.csproj" />
+    <Compile Include="ExternalProvider.cs" />
+  </ItemGroup>
+</Project>

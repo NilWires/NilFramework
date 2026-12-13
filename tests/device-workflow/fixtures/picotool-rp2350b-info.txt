@@ -1,0 +1,5 @@
+Device Information
+ type:                   RP2350
+ revision:               A2
+ package:                QFN80
+ flash size:             2048K

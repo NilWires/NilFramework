@@ -1,0 +1,12 @@
+{
+  "target": "model-arm",
+  "configuration": "Release",
+  "scope": "SystemCompletion preview.23/24 baseline, standalone ABI-5 runtime, LLVM 20.1.8; regression ceilings, not minimum hardware requirements",
+  "maximum": {
+    "storedImageBytes": 116000,
+    "staticRamBytes": 10240,
+    "reachableMethods": 240,
+    "constructedGenericTypes": 16,
+    "heapReservationBytes": 8192
+  }
+}

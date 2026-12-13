@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><DebugType>portable</DebugType>
+    <NilFrameworkEntryPoint>NilFramework.Samples.CollectionLookup.Program.Main</NilFrameworkEntryPoint>
+    <NilFrameworkTarget>model-arm</NilFrameworkTarget><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult>
+    <NilFrameworkHeapBytes>32768</NilFrameworkHeapBytes><NilFrameworkStressGc>true</NilFrameworkStressGc>
+  </PropertyGroup>
+  <Import Project="../../framework/collections/NilFramework.Collections.props" />
+  <Import Project="../../sdk/NilFramework.Native.targets" />
+</Project>

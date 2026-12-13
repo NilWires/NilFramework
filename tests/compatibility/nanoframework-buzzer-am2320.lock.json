@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "Pinned unchanged Buzzer, Am2320 and UnitsNet.Frequency source closures; source substitution, not original NF binaries",
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae",
+          "gitBlob": "94286c941a5f8fd43e591f2d07693e3355175e8e"
+        },
+        {
+          "path": "devices/Buzzer/Buzzer.cs",
+          "bytes": 2653,
+          "sha256": "9ee7ea2e95a21ab2363afb7dfe536ae26a4e5290544daa34889352387cb4599d",
+          "gitBlob": "b3ffa1bb2d4d51cb603a0f406040391653fc8160"
+        },
+        {
+          "path": "devices/Am2320/Am2320.cs",
+          "bytes": 6578,
+          "sha256": "0a60d33a8a1da5bb24f491f0a85904a7c6b15bb58b5efa3ce1ab2de8070671f4",
+          "gitBlob": "3617fa8851fd3e44c1e5330e4e371b1e42602294"
+        },
+        {
+          "path": "devices/Am2320/DeviceInformation.cs",
+          "bytes": 663,
+          "sha256": "a9cbf97de54ed56aa23a7fb21690331f6651cad0528f58c866c6dd704b70e1e7",
+          "gitBlob": "f429806a5c367aa07193abf92452e2e06b16599e"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae",
+          "gitBlob": "94286c941a5f8fd43e591f2d07693e3355175e8e"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Frequency.g.cs",
+          "bytes": 13253,
+          "sha256": "e69455e4e874c0d07a721b4b6ec55a52fd72c5e4a280586f34bbd2fb3d7460c0",
+          "gitBlob": "10ab65d3b067767c1c5469e92d053252e9d3fc55"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/FrequencyUnit.g.cs",
+          "bytes": 2216,
+          "sha256": "652da30e103cb3764d848303ff8004308020b7d91400ad6dc5fc05cc22ec6b6a",
+          "gitBlob": "d50f23ceb57a32a9ef1839e973f843f4bf64ae32"
+        }
+      ]
+    }
+  ]
+}

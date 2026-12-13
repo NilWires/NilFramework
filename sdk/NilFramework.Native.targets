@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <NilFrameworkRoot Condition="'$(NilFrameworkRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</NilFrameworkRoot>
+    <NilFrameworkPython Condition="'$(NilFrameworkPython)' == ''">python</NilFrameworkPython>
+    <CopyLocalLockFileAssemblies Condition="'$(NilFrameworkEntryPoint)' != ''">true</CopyLocalLockFileAssemblies>
+    <NilFrameworkOutput Condition="'$(NilFrameworkOutput)' == ''">$(LOCALAPPDATA)/NilFramework/builds/$(MSBuildProjectName)/$(Configuration)</NilFrameworkOutput>
+    <NilFrameworkBoardDirectory Condition="'$(NilFrameworkBoard)' != '' And '$(NilFrameworkBoardDirectory)' == ''">$(NilFrameworkOutput)/board</NilFrameworkBoardDirectory>
+    <NilFrameworkPlatform Condition="'$(NilFrameworkBoard)' != '' And '$(NilFrameworkPlatform)' == ''">RP2354</NilFrameworkPlatform>
+  </PropertyGroup>
+  <Import Project="$(NilFrameworkBoardDirectory)/Board.props" Condition="'$(NilFrameworkBoardDirectory)' != '' And Exists('$(NilFrameworkBoardDirectory)/Board.props')"/>
+  <Import Project="$(MSBuildThisFileDirectory)NilFramework.Resources.targets" />
+  <Target Name="NilFrameworkPrepareBoard" BeforeTargets="PrepareForBuild" Condition="'$(NilFrameworkBoard)' != ''">
+    <Exec Command="&quot;$(NilFrameworkPython)&quot; &quot;$(NilFrameworkRoot)/tooling/board.py&quot; generate --board &quot;$(NilFrameworkBoard)&quot; --output &quot;$(NilFrameworkBoardDirectory)&quot;"/>
+    <Error Condition="'$(NilFrameworkPlatform)' != 'RP2354'" Text="Selected board conflicts with NilFrameworkPlatform; current generated board backend is RP2354"/>
+  </Target>
+  <Target Name="NilFrameworkBuild" AfterTargets="Build" Condition="'$(NilFrameworkEntryPoint)' != '' And '$(NilFrameworkSkipNativeBuild)' != 'true'">
+    <Exec Command="&quot;$(NilFrameworkPython)&quot; &quot;$(NilFrameworkRoot)/tooling/build-native-project.py&quot; --project &quot;$(MSBuildProjectFullPath)&quot; --configuration &quot;$(Configuration)&quot; --output &quot;$(NilFrameworkOutput)&quot; --artifacts-path &quot;$(ArtifactsPath)&quot; --skip-managed" />
+  </Target>
+</Project>

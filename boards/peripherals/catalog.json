@@ -1,0 +1,519 @@
+{
+  "format": 1,
+  "scope": "Fixed peripheral fixtures; software acceptance only",
+  "boards": {
+    "nucleo-g071rb": {
+      "id": "nucleo-g071rb",
+      "platform": "STM32",
+      "chip": "G071RB",
+      "family": "G0",
+      "define": "STM32G071xx",
+      "cpu": "cortex-m0plus",
+      "clockHz": 16000000,
+      "flashBytes": 131072,
+      "ramBase": 536870912,
+      "ramBytes": 36864,
+      "gpio": [
+        "PA5",
+        "PA4",
+        "PC13"
+      ],
+      "reserved": [
+        "PA13",
+        "PA14",
+        "PA11",
+        "PA12",
+        "PC14",
+        "PC15",
+        "PA2",
+        "PA3"
+      ],
+      "spi": {
+        "instance": "SPI1",
+        "busId": 1,
+        "pins": [
+          "PB3",
+          "PB5",
+          "PB4"
+        ],
+        "af": 0,
+        "dma": [
+          "DMA1_Channel3",
+          "DMA1_Channel2"
+        ],
+        "request": [
+          "DMA_REQUEST_SPI1_TX",
+          "DMA_REQUEST_SPI1_RX"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C1",
+        "busId": 1,
+        "pins": [
+          "PB9",
+          "PB8"
+        ],
+        "af": 6,
+        "dma": [
+          "DMA1_Channel1",
+          "DMA1_Channel4"
+        ],
+        "request": [
+          "DMA_REQUEST_I2C1_TX",
+          "DMA_REQUEST_I2C1_RX"
+        ],
+        "timing": "0x10712229"
+      },
+      "adc": {
+        "pin": "PA0",
+        "channel": 0
+      },
+      "pwm": {
+        "pin": "PA8",
+        "instance": "TIM1",
+        "af": 2,
+        "channel": 1
+      },
+      "uart": {
+        "instance": "USART1",
+        "pins": [
+          "PA9",
+          "PA10"
+        ],
+        "af": 1
+      },
+      "sources": [
+        "tooling/stm32-family-lock.json",
+        "https://www.st.com/en/evaluation-tools/nucleo-g071rb.html"
+      ]
+    },
+    "nucleo-g491re": {
+      "source": "boards/nucleo-g491re.json"
+    },
+    "nucleo-h723zg": {
+      "id": "nucleo-h723zg",
+      "platform": "STM32",
+      "chip": "H723ZG",
+      "family": "H7",
+      "define": "STM32H723xx",
+      "cpu": "cortex-m7",
+      "clockHz": 64000000,
+      "flashBytes": 1048576,
+      "ramBase": 603979776,
+      "ramBytes": 327680,
+      "gpio": [
+        "PA5",
+        "PA4",
+        "PC13"
+      ],
+      "reserved": [
+        "PA13",
+        "PA14",
+        "PA11",
+        "PA12",
+        "PC14",
+        "PC15",
+        "PA2",
+        "PA3"
+      ],
+      "spi": {
+        "instance": "SPI1",
+        "busId": 1,
+        "pins": [
+          "PB3",
+          "PB5",
+          "PB4"
+        ],
+        "af": 5,
+        "dma": [
+          "DMA1_Stream1",
+          "DMA1_Stream0"
+        ],
+        "request": [
+          "DMA_REQUEST_SPI1_TX",
+          "DMA_REQUEST_SPI1_RX"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C1",
+        "busId": 1,
+        "pins": [
+          "PB9",
+          "PB8"
+        ],
+        "af": 4,
+        "dma": [
+          "DMA1_Stream3",
+          "DMA1_Stream2"
+        ],
+        "request": [
+          "DMA_REQUEST_I2C1_TX",
+          "DMA_REQUEST_I2C1_RX"
+        ],
+        "timing": "0x70712229"
+      },
+      "adc": {
+        "pin": "PC0",
+        "channel": 10
+      },
+      "pwm": {
+        "pin": "PA8",
+        "instance": "TIM1",
+        "af": 1,
+        "channel": 1
+      },
+      "uart": {
+        "instance": "USART1",
+        "pins": [
+          "PB6",
+          "PB7"
+        ],
+        "af": 7
+      },
+      "sources": [
+        "tooling/stm32-family-lock.json",
+        "https://www.st.com/en/evaluation-tools/nucleo-h723zg.html"
+      ]
+    },
+    "nucleo-f412zg": {
+      "id": "nucleo-f412zg",
+      "platform": "STM32",
+      "chip": "F412ZG",
+      "family": "F4",
+      "define": "STM32F412Zx",
+      "cpu": "cortex-m4",
+      "clockHz": 16000000,
+      "flashBytes": 1048576,
+      "ramBase": 536870912,
+      "ramBytes": 262144,
+      "gpio": [
+        "PA5",
+        "PA4",
+        "PC13"
+      ],
+      "reserved": [
+        "PA13",
+        "PA14",
+        "PA11",
+        "PA12",
+        "PC14",
+        "PC15",
+        "PA2",
+        "PA3"
+      ],
+      "spi": {
+        "instance": "SPI1",
+        "busId": 1,
+        "pins": [
+          "PB3",
+          "PB5",
+          "PB4"
+        ],
+        "af": 5,
+        "dma": [
+          "DMA2_Stream3",
+          "DMA2_Stream0"
+        ],
+        "request": [
+          "DMA_CHANNEL_3",
+          "DMA_CHANNEL_3"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C1",
+        "busId": 1,
+        "pins": [
+          "PB9",
+          "PB8"
+        ],
+        "af": 4,
+        "dma": [
+          "DMA1_Stream6",
+          "DMA1_Stream0"
+        ],
+        "request": [
+          "DMA_CHANNEL_1",
+          "DMA_CHANNEL_1"
+        ],
+        "timing": "0x10712229"
+      },
+      "adc": {
+        "pin": "PA0",
+        "channel": 0
+      },
+      "pwm": {
+        "pin": "PA8",
+        "instance": "TIM1",
+        "af": 1,
+        "channel": 1
+      },
+      "uart": {
+        "instance": "USART1",
+        "pins": [
+          "PA9",
+          "PA10"
+        ],
+        "af": 7
+      },
+      "sources": [
+        "tooling/stm32-family-lock.json",
+        "https://www.st.com/en/evaluation-tools/nucleo-f412zg.html"
+      ]
+    },
+    "sparkfun-thing-plus-stm32": {
+      "id": "sparkfun-thing-plus-stm32",
+      "platform": "STM32",
+      "chip": "F405RG",
+      "family": "F4",
+      "define": "STM32F405xx",
+      "cpu": "cortex-m4",
+      "clockHz": 16000000,
+      "flashBytes": 1048576,
+      "ramBase": 536870912,
+      "ramBytes": 131072,
+      "gpio": [
+        "PC1",
+        "PB9",
+        "PC2"
+      ],
+      "reserved": [
+        "PA13",
+        "PA14",
+        "PA11",
+        "PA12",
+        "PC14",
+        "PC15",
+        "PA9",
+        "PA10",
+        "PB2",
+        "PA15",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PC8",
+        "PC9",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PD2"
+      ],
+      "spi": {
+        "instance": "SPI2",
+        "busId": 2,
+        "pins": [
+          "PB13",
+          "PB15",
+          "PB14"
+        ],
+        "af": 5,
+        "dma": [
+          "DMA1_Stream4",
+          "DMA1_Stream3"
+        ],
+        "request": [
+          "DMA_CHANNEL_0",
+          "DMA_CHANNEL_0"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C1",
+        "busId": 1,
+        "pins": [
+          "PB7",
+          "PB6"
+        ],
+        "af": 4,
+        "dma": [
+          "DMA1_Stream6",
+          "DMA1_Stream0"
+        ],
+        "request": [
+          "DMA_CHANNEL_1",
+          "DMA_CHANNEL_1"
+        ],
+        "timing": "0x10712229"
+      },
+      "adc": {
+        "pin": "PA4",
+        "channel": 4
+      },
+      "pwm": {
+        "pin": "PC6",
+        "instance": "TIM3",
+        "af": 2,
+        "channel": 1
+      },
+      "uart": {
+        "instance": "USART3",
+        "pins": [
+          "PB10",
+          "PB11"
+        ],
+        "af": 7
+      },
+      "sources": [
+        "tooling/stm32-family-lock.json",
+        "https://github.com/sparkfun/STM32_Thing_Plus"
+      ],
+      "schematicCommit": "07b3b438afea2aadb61be81ec46792859564429e"
+    },
+    "stm32h743-dev": {
+      "id": "stm32h743-dev",
+      "platform": "STM32",
+      "chip": "H743VI",
+      "family": "H7",
+      "define": "STM32H743xx",
+      "cpu": "cortex-m7",
+      "clockHz": 64000000,
+      "flashBytes": 2097152,
+      "ramBase": 603979776,
+      "ramBytes": 524288,
+      "gpio": [
+        "PE3",
+        "PE4",
+        "PD10"
+      ],
+      "reserved": [
+        "PA13",
+        "PA14",
+        "PA11",
+        "PA12",
+        "PH0",
+        "PH1",
+        "PC15",
+        "PE11",
+        "PC13",
+        "PB12",
+        "PB10",
+        "PB11"
+      ],
+      "spi": {
+        "instance": "SPI1",
+        "busId": 1,
+        "pins": [
+          "PA5",
+          "PD7",
+          "PA6"
+        ],
+        "af": 5,
+        "dma": [
+          "DMA1_Stream1",
+          "DMA1_Stream0"
+        ],
+        "request": [
+          "DMA_REQUEST_SPI1_TX",
+          "DMA_REQUEST_SPI1_RX"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C1",
+        "busId": 1,
+        "pins": [
+          "PB7",
+          "PB6"
+        ],
+        "af": 4,
+        "dma": [
+          "DMA1_Stream3",
+          "DMA1_Stream2"
+        ],
+        "request": [
+          "DMA_REQUEST_I2C1_TX",
+          "DMA_REQUEST_I2C1_RX"
+        ],
+        "timing": "0x70712229"
+      },
+      "adc": {
+        "pin": "PC0",
+        "channel": 10
+      },
+      "pwm": {
+        "pin": "PA8",
+        "instance": "TIM1",
+        "af": 1,
+        "channel": 1
+      },
+      "uart": {
+        "instance": "USART1",
+        "pins": [
+          "PA9",
+          "PA10"
+        ],
+        "af": 7
+      },
+      "sources": [
+        "tooling/stm32-family-lock.json"
+      ]
+    },
+    "esp32-c6-devkitc-1-n8": {
+      "id": "esp32-c6-devkitc-1-n8",
+      "platform": "ESP32",
+      "chip": "esp32c6",
+      "gpio": [
+        2,
+        10,
+        3,
+        22,
+        23
+      ],
+      "reserved": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "spi": {
+        "instance": "SPI2",
+        "busId": 1,
+        "pins": [
+          6,
+          7,
+          1
+        ],
+        "dma": [
+          "SPI_DMA_CH_AUTO"
+        ]
+      },
+      "i2c": {
+        "instance": "I2C0",
+        "busId": 1,
+        "pins": [
+          20,
+          21
+        ],
+        "dma": []
+      },
+      "adc": {
+        "pin": 0,
+        "channel": 0
+      },
+      "pwm": {
+        "pin": 11,
+        "channel": 0
+      },
+      "uart": {
+        "instance": "UART1",
+        "pins": [
+          18,
+          19
+        ]
+      },
+      "sources": [
+        "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+      ]
+    }
+  }
+}

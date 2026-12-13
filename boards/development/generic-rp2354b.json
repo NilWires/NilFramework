@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "generic-rp2354b",
+  "kind": "generic",
+  "description": "Unconfirmed generic RP2354; no application routing",
+  "chip": "RP2354",
+  "package": "B",
+  "crystalHz": 12000000,
+  "flashBytes": 2097152,
+  "exposed": [],
+  "reserved": {},
+  "gpio": {},
+  "aliases": {},
+  "spi": [],
+  "i2c": [],
+  "timeouts": {
+    "spiUs": 100000,
+    "i2cUs": 100000
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "example-rp2354a",
+  "kind": "example",
+  "description": "Illustrative DevicesDemo routing; not a confirmed physical board",
+  "chip": "RP2354",
+  "package": "A",
+  "crystalHz": 12000000,
+  "flashBytes": 2097152,
+  "exposed": [
+    2,
+    4,
+    5,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "reserved": {},
+  "gpio": {
+    "Led": 2
+  },
+  "aliases": {
+    "StatusLed": "Led"
+  },
+  "spi": [
+    {
+      "name": "Display",
+      "controller": 0,
+      "sck": 18,
+      "mosi": 19,
+      "miso": 16,
+      "devices": [
+        {
+          "name": "Screen",
+          "cs": 17,
+          "clockHz": 1000000,
+          "mode": 0,
+          "bits": 8
+        }
+      ]
+    }
+  ],
+  "i2c": [
+    {
+      "name": "Sensors",
+      "controller": 0,
+      "sda": 4,
+      "scl": 5,
+      "frequencyHz": 400000,
+      "internalPullups": false,
+      "devices": [
+        {
+          "name": "Adc",
+          "address": 48
+        }
+      ]
+    }
+  ],
+  "timeouts": {
+    "spiUs": 100000,
+    "i2cUs": 100000
+  }
+}

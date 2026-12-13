@@ -1,0 +1,221 @@
+System.Random seeded compatibility engine
+Adapted from dotnet/runtime Random.CompatImpl.cs
+Commit: 60629d14374c56f1cb51819049ad1fa529307f8d (v10.0.0)
+https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Random.CompatImpl.cs
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+nanoFramework.Hardware.Esp32.Rmt LedTransmitChannel.cs (copied unchanged; kept as platforms/ESP32/RmtLed.cs)
+Commit: 3606848cfbc2c2cd54c807d98ff456a4a4f130e5
+https://github.com/nanoframework/nanoFramework.Hardware.Esp32.Rmt
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+nanoFramework System.Net.Http: System.Uri.cs and System.Net.HttpUtility.cs (copied unchanged)
+Commit: 2d5871ad09dfb704573c3069da9f04268dc0523c
+https://github.com/nanoframework/System.Net.Http
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+nanoFramework CoreLibrary: System/Version.cs, System/TypeCode.cs (copied unchanged)
+Commit: fb10709f87d6ec9044c491c70926d58ba1f70f86
+https://github.com/nanoframework/CoreLibrary.git
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+nanoFramework System.Device.Gpio: PinValuePair.cs, WaitForEventResult.cs (copied unchanged)
+Commit: bf9537f82232241978356506315a525a64937a4c
+https://github.com/nanoframework/System.Device.Gpio.git
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+nanoFramework System.Device.Spi: SpiSharingMode.cs (copied unchanged)
+Commit: 99d44a3b68b6363e981c9b7414b63381168e2fe4
+https://github.com/nanoframework/System.Device.Spi.git
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+nanoFramework CoreLibrary DateTimeFormatInfo.cs (trailing comment whitespace normalized), DateTimeFormat.cs (managed port)
+Commit: fb10709f87d6ec9044c491c70926d58ba1f70f86
+Adjustments recorded in tests/compatibility/nanoframework-date-format-port.lock.json.
+Covered by the CoreLibrary MIT license reproduced above.
+
+CoreLibrary NumberFormatInfo.cs is also adapted under the same MIT license; its sole adjustment is recorded in the date-format port lock.
+
+CoreLibrary System/PlatformNotSupportedException.cs is copied unchanged under the same CoreLibrary MIT license and source pin.
+
+CoreLibrary System/EventArgs.cs is copied unchanged under the same CoreLibrary MIT license and source pin.
+
+System.Device.Spi/SpiDeviceAlreadyInUseException.cs is adapted from nanoFramework System.Device.Spi,
+MIT, copyright .NET Foundation and Contributors; commit 99d44a3b68b6363e981c9b7414b63381168e2fe4.
+Namespace syntax and formatting are normalized; constructor behavior and Message-only ToString are preserved.
+Covered by the nanoFramework MIT license reproduced above.
+
+nanoFramework.Hardware.Esp32: GpioPins.cs is adapted as platforms/ESP32/Gpio.cs (the pin constants, without
+the documentation comments), and the members and values of the enumerations EspNativeError (Errors.cs) and
+Sleep.WakeupCause (Sleep.cs) are used in platforms/ESP32/Sleep.cs.
+MIT, copyright .NET Foundation and Contributors; commit 0848d91286a99df26eadd041c2626cc383500784.
+https://github.com/nanoframework/nanoFramework.Hardware.Esp32
+Covered by the nanoFramework MIT license reproduced above.
+
+nanoFramework.Graphics: the files of framework/graphics/core, framework/graphics/primitive and
+framework/graphics/drivers (copied unchanged). Of the graphic drivers only those for SPI displays with
+16 bits per pixel were taken: Gc9A01, Ili9341, Ili9342, St7735, St7789.
+The files of framework/graphics/presentation are the Input, Presentation, System and Threading folders, the
+Primitive/Touch folder, GenericEventEx.cs and Ink.cs of the same commit. They are unchanged except that
+ScrollViewer.cs and UIElementCollection.cs name two exception types with "global::System." (five lines).
+The files BaseEvent.cs, GenericEvent.cs, IEventListener.cs, IEventProcessor.cs and EventCategory.cs of
+framework/graphics/events are copied unchanged from nanoFramework.Runtime.Events, commit
+712f08a6c9e318155295f674eee838d9ad640b2a, https://github.com/nanoframework/nanoFramework.Runtime.Events,
+under the same license and copyright notice as below.
+Commit: d18e6616d5158a097ee4fc7bff7f7cfd15ff42f4
+https://github.com/nanoframework/nanoFramework.Graphics
+
+MIT License
+
+Copyright (c) .NET Foundation and Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

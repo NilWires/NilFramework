@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "repository": "nanoframework/Windows.Devices.Pwm",
+  "commit": "85ae481a2a7c3ce2f5b41de8a01bcc97a0a0288e",
+  "purpose": "Inspected source API; independent facade over native analog adapters",
+  "files": [
+    {
+      "path": "Windows.Devices.Pwm/PwmController.cs",
+      "sha256": "9d8e868d65cbd4a004898bc0e37dc0271aa217ec0ba1c1d84212660d6ac37457"
+    },
+    {
+      "path": "Windows.Devices.Pwm/PwmPin.cs",
+      "sha256": "71a4c975b0301ebd1dda4f9560570dd36583ae4b3a92ba88dc8a07cb15829e38"
+    },
+    {
+      "path": "Windows.Devices.Pwm/PwmPulsePolarity.cs",
+      "sha256": "69fcb18b4130de6bdc476d79923013d28e8ead7331d23b6c218f3c106bd3a09b"
+    },
+    {
+      "path": "Windows.Devices.Pwm/IPwmController.cs",
+      "sha256": "f7bcff7567d0573a91c493c066d2278304563615cf22facb5c63fe0a884a500d"
+    },
+    {
+      "path": "Windows.Devices.Pwm/IPwmPin.cs",
+      "sha256": "e7892c22c3cde2818e535ad2de9bb68a7026c6c2e942ea7af19a17fe0dd264fe"
+    }
+  ]
+}

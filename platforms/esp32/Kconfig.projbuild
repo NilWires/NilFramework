@@ -1,0 +1,9 @@
+menu "NilFramework optional providers"
+config NILFRAMEWORK_WIFI_SDK_PROVIDER
+    bool "Build explicit ESP-IDF Wi-Fi station adapter"
+    default n
+    help
+        Requires BSP Wi-Fi/netif initialization, reconnection policy and a
+        deferred native worker dispatcher. Does not create tasks, initialize
+        radio, or select credential storage automatically.
+endmenu

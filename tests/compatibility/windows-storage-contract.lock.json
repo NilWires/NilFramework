@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "repository": "nanoframework/Windows.Storage",
+  "commit": "79fab9a1a20b86b3cc3c502cab9162d995198030",
+  "purpose": "Inspected API reference; independently implemented facade, not copied runtime sources",
+  "files": [
+    {
+      "path": "Windows.Storage/StorageFolder.cs",
+      "sha256": "12f36179e36a1b304796f9c9a9213ee46280c7b711fb7033299184e635d9eca4"
+    },
+    {
+      "path": "Windows.Storage/StorageFile.cs",
+      "sha256": "46f6a90f596c966367c0fa90f78d4bc7d7dde5fa67b6d967ea31b38323ef6faa"
+    },
+    {
+      "path": "Windows.Storage/KnownFolders.cs",
+      "sha256": "67a94cf324e5c896dc5851b2b5cb5773176d20904ce5203403ec918437207508"
+    },
+    {
+      "path": "Windows.Storage/IStorageItem.cs",
+      "sha256": "5f44121eef36bf08513c1ca2a2d673624e0befd1b83f3051fa4b0a8bbb0c1079"
+    },
+    {
+      "path": "Windows.Storage/IStorageFolder.cs",
+      "sha256": "c5c982471f04f57699cc86d2b021fe021bb387d9fb2f116b4acc562ea3378f95"
+    },
+    {
+      "path": "Windows.Storage/IStorageFile.cs",
+      "sha256": "80ec707a48fafa570d6ad0d0d45c3e97147d0293b2100f187af9f418709417bf"
+    },
+    {
+      "path": "Windows.Storage/CreationCollisionOption.cs",
+      "sha256": "8bb50c087afbb07d84fc953d07ce242747ffa7e129b9f6b10a1f29db5de3e3be"
+    },
+    {
+      "path": "Windows.Storage/FileAttributes.cs",
+      "sha256": "c2d99d11764fd4a3aff276f6e6b7f6a211d55977fb14815b3dada783001910f9"
+    },
+    {
+      "path": "Windows.Storage/FileIO.cs",
+      "sha256": "88b6c1b40ce308cbb9a2fb0d6d1780d11fc7705e30a355cb5b427e5756940563"
+    },
+    {
+      "path": "Windows.Storage/Search/CommonFileQuery.cs",
+      "sha256": "b3fa6c6db793ea2681c047aa672b37849009a1c06d2c8dff2332bdd63276dfda"
+    }
+  ]
+}

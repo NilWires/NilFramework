@@ -1,0 +1,13 @@
+<Project>
+  <!-- Explicit opt-in; this imports decoder sources, never a TLS stack. -->
+  <PropertyGroup><NilFrameworkPython Condition="'$(NilFrameworkPython)' == ''">python</NilFrameworkPython></PropertyGroup>
+  <ItemGroup>
+    <NilFrameworkNativeSource Include="$(MSBuildThisFileDirectory)../framework/native/x509.c;$(MSBuildThisFileDirectory)../framework/native/x509_bearssl.c;$(NilFrameworkBearSslRoot)/src/x509/x509_decoder.c;$(NilFrameworkBearSslRoot)/src/x509/skey_decoder.c" />
+    <NilFrameworkNativeInclude Include="$(MSBuildThisFileDirectory)../framework/native;$(NilFrameworkBearSslRoot)/inc;$(NilFrameworkBearSslRoot)/src" />
+    <NilFrameworkNativeInclude Include="$(NilFrameworkCLibraryInclude)" System="true" Condition="'$(NilFrameworkCLibraryInclude)' != ''" />
+  </ItemGroup>
+  <Target Name="NilFrameworkVerifyBearSslDecoder" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NilFrameworkBearSslRoot)' == ''" Text="Set NilFrameworkBearSslRoot to the pinned optional BearSSL decoder checkout." />
+    <Exec Command="&quot;$(NilFrameworkPython)&quot; &quot;$(MSBuildThisFileDirectory)../tooling/check-bearssl.py&quot; --root &quot;$(NilFrameworkBearSslRoot)&quot;" />
+  </Target>
+</Project>

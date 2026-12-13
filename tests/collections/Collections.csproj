@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><DebugType>portable</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);NILFRAMEWORK_COLLECTION_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="Cases.cs" /></ItemGroup>
+  <Import Project="../../framework/collections/NilFramework.Collections.props" />
+</Project>

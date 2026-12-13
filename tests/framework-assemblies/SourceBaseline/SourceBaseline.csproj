@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NilFrameworkCollections>true</NilFrameworkCollections><NilFrameworkTasks>true</NilFrameworkTasks><NilFrameworkDeviceTasks>false</NilFrameworkDeviceTasks>
+    <NilFrameworkEntryPoint>FrameworkConsumer.Program.Run</NilFrameworkEntryPoint><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult><NilFrameworkHeapBytes>65536</NilFrameworkHeapBytes><NilFrameworkStressGc>true</NilFrameworkStressGc>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../App/Program.cs;../LibraryA/Values.cs;../LibraryB/Consumer.cs" /><NilFrameworkNativeSource Include="../App/Model.c" /></ItemGroup>
+  <Import Project="../../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <Import Project="../../../sdk/NilFramework.Native.targets" />
+</Project>

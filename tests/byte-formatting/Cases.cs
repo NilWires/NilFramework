@@ -1,0 +1,6 @@
+using System;
+namespace ByteFormattingTests;
+public static class Cases {
+ public static int Formats(){var bytes=new byte[256];for(int i=0;i<256;i++)bytes[i]=(byte)i;var text=BitConverter.ToString(bytes);const string digits="0123456789ABCDEF";if(text.Length!=767)return 1;for(int i=0;i<256;i++)if(text[i*3]!=digits[i>>4] || text[i*3+1]!=digits[i&15] || (i<255 && text[i*3+2]!='-'))return 2;if(BitConverter.ToString(bytes,254)!="FE-FF" || BitConverter.ToString(bytes,16,2)!="10-11" || BitConverter.ToString(new byte[0])!="" || BitConverter.ToString(bytes,0,0)!="")return 3;GC.Collect();return 255;}
+ public static int Errors(){try{BitConverter.ToString(null);return 1;}catch(ArgumentNullException){}try{BitConverter.ToString(new byte[4],-1);return 2;}catch(ArgumentOutOfRangeException){}try{BitConverter.ToString(new byte[4],4,0);return 3;}catch(ArgumentOutOfRangeException){}try{BitConverter.ToString(new byte[4],0,-1);return 4;}catch(ArgumentOutOfRangeException){}try{BitConverter.ToString(new byte[4],3,2);return 5;}catch(ArgumentException){}try{BitConverter.ToString(new byte[0],1,0);return 6;}catch(ArgumentOutOfRangeException){}return 255;}
+}

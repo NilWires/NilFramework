@@ -1,0 +1,7 @@
+--- a/samples/System.Random/Program.cs
++++ b/samples/System.Random/Program.cs
+@@ -64,3 +64,3 @@
+                     var value = randomGenerator.NextDouble();
+-                    Debug.WriteLine(buffer[counter++].ToString());
++                    Debug.WriteLine(buffer[counter].ToString()); counter++;
+                 }

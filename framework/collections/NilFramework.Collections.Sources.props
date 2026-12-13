@@ -1,0 +1,28 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)NilFramework.StringAlgorithms.props" Condition="'$(NilFrameworkStringAlgorithmsImported)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)../compatibility/nanoframework/NilFramework.ArrayEmpty.props" Condition="'$(NilFrameworkArrayEmptyImported)' != 'true'" />
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../compatibility/nanoframework/BoundMethodInfo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../compatibility/nanoframework/TypeCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../compatibility/nanoframework/EventArgs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Delegates.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Nullable.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NullableComparison.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ArrayInterfaces.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ArrayCopy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ArrayAssignment.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Comparers.cs;$(MSBuildThisFileDirectory)ArrayAlgorithms.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ArrayPairAlgorithms.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hashtable.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CovariantArrayInterfaces.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EnumFormatting.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EnumMetadata.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)EnumTypeAlgorithms.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FloatingParse.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)IntegerParse.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Type.cs;$(MSBuildThisFileDirectory)TypeMetadata.cs;$(MSBuildThisFileDirectory)WeakReference.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TypeTraits.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Interfaces.cs;$(MSBuildThisFileDirectory)EqualityComparer.cs;$(MSBuildThisFileDirectory)Enumerable.cs;$(MSBuildThisFileDirectory)CollectionStorage.cs;$(MSBuildThisFileDirectory)List.cs;$(MSBuildThisFileDirectory)Queue.cs;$(MSBuildThisFileDirectory)LegacyQueue.cs;$(MSBuildThisFileDirectory)LegacyStack.cs;$(MSBuildThisFileDirectory)Stack.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Dictionary.cs;$(MSBuildThisFileDirectory)DictionaryViews.cs;$(MSBuildThisFileDirectory)HashSet.cs;$(MSBuildThisFileDirectory)ArrayList.cs" />
+  </ItemGroup>
+</Project>

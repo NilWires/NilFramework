@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/compiler/">
+    <Project Path="compiler/NilFramework.Compiler/NilFramework.Compiler.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/BringUp/BringUp.csproj" />
+    <Project Path="samples/RuntimeSmoke/RuntimeSmoke.csproj" />
+    <Project Path="samples/GpioBlink/GpioBlink.csproj" />
+    <Project Path="samples/SpiLoopback/SpiLoopback.csproj" />
+    <Project Path="samples/SpiDmaLoopback/SpiDmaLoopback.csproj" />
+    <Project Path="samples/SpiDmaRecovery/SpiDmaRecovery.csproj" />
+    <Project Path="samples/DevicesDemo/DevicesDemo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NilFramework.Tests/NilFramework.Tests.csproj" />
+  </Folder>
+</Solution>

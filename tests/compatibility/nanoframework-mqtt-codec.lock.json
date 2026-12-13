@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual message codecs, utility and core event types; only protocol enum extracted from client, no threaded client or network backend claim",
+  "repositories": [
+    {
+      "id": "mqtt",
+      "repository": "nanoframework/nanoFramework.m2mqtt",
+      "commit": "c57e33f0f3bed333a2b1e09d8301bd4648f1ebd1",
+      "license": "EPL-1.0; preserve individual source notices",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 11515,
+          "sha256": "8d41ad390e4241f4e1fe7972659dadb6b339095bcd5fb680e0895eb2f1d82636"
+        },
+        {
+          "path": "M2Mqtt/MqttClient.cs",
+          "bytes": 130012,
+          "sha256": "163f8332add3c5f5525abcb874720facfdd68feaf3d1a0e86cc2150874ccdb6b"
+        },
+        {
+          "path": "M2Mqtt/Messages/ConnectionClosedRequestEventArgs.cs",
+          "bytes": 816,
+          "sha256": "08509187d5d350db6fd3c7adabd4c556973e3222480c4aa9a16ee5fa63a846ad"
+        },
+        {
+          "path": "M2Mqtt/Messages/ConnectionOpenedEventArgs.cs",
+          "bytes": 780,
+          "sha256": "1752053b2e4fd6ee46aa0f23488d960d4af0989e01036389118aaf710ac7db7f"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMessageType.cs",
+          "bytes": 1964,
+          "sha256": "915eb5ac7b346255b8bac560ffd9b8d9399db14265655fa38dd30043c3cd1f7d"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgAuthentication.cs",
+          "bytes": 8761,
+          "sha256": "ec006b6bf9667acc788ecc88664072f9ef0fdc3dba1a9101a643b03750aa9457"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgAuthenticationEventArgs.cs",
+          "bytes": 826,
+          "sha256": "07cfee2d280d53564e6d460fb0b342a8c83bf7c1810e5faef769e45809fa41f6"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgBase.cs",
+          "bytes": 11023,
+          "sha256": "b44d9c9ffa5f11ded2a065dc181c41a0477b0c410817301ee2122fd21271b102"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgConnack.cs",
+          "bytes": 22042,
+          "sha256": "0d5a17d0b15684feda5dfc72319fbc278f1a1940db56e7ff998b047b1441da05"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgConnect.cs",
+          "bytes": 30310,
+          "sha256": "84c8a1a10d15b1a3cf2de2d1b6088901d696d3afbbc2dc7af748a5704976f029"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgConnectEventArgs.cs",
+          "bytes": 1249,
+          "sha256": "075cfacfaddd39b08490b3286909d00cf465c26dd8ad54f7e60b1df395505db1"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgContext.cs",
+          "bytes": 4002,
+          "sha256": "5d1deb95b0d35315ef98e95f83368625231a190686dd88192a33bffb2f91049d"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgDisconnect.cs",
+          "bytes": 9331,
+          "sha256": "338cbfc433a527bc32d028b893d5cbb65575d8677ae21aee8019a6849be45059"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPingReq.cs",
+          "bytes": 3266,
+          "sha256": "193827a6f588a8175c0aeabe964a894fcb7d28584e5be52a2c8599f2b0e7de45"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPingResp.cs",
+          "bytes": 3628,
+          "sha256": "7a403e8c8bd33bbe94a66d7bce128f2051c98ba75273e7644b25942ab605fc33"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPuback.cs",
+          "bytes": 8585,
+          "sha256": "e6561889c2060ae296f24a654f3979a6338090ea485fa5ab70bcd407b0ab0a50"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPubcomp.cs",
+          "bytes": 8687,
+          "sha256": "2d8536d275b520f4dd0d76890f5556076fa3c9c55bda38638691cddfefe3e849"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPublish.cs",
+          "bytes": 19202,
+          "sha256": "5a3059fcd743a85bfbdd4c682a89d63acfd1b9f8653b5712ce67a8f101d5cfe5"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPubrec.cs",
+          "bytes": 8612,
+          "sha256": "5dc39593bc26a060e148fec3a9d15351b5e5ee50a7bd7170eb997b13876b327f"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgPubrel.cs",
+          "bytes": 9710,
+          "sha256": "acb4697ffd6433cae6de795bb3f14e71ec6d039902b56ee621d610746172aa57"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgSuback.cs",
+          "bytes": 10564,
+          "sha256": "82893d27c2cdbb37e6d24e44373881441e299c4543fc6e4df3d2d3d379697a8c"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgSubscribe.cs",
+          "bytes": 14558,
+          "sha256": "1fe91536014df3f7888564000492bd6b62565672f6587f1a69b71f6e6a90e7be"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgUnsuback.cs",
+          "bytes": 8634,
+          "sha256": "2b9d3948c44fe9bf05fa279231a02ea4c5cafde6ee7799ea39c577c7eb797978"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttMsgUnsubscribe.cs",
+          "bytes": 11046,
+          "sha256": "e8db620d1fead3d10b18af321d3c132beca239e51bcac76814997ee0b9a1d246"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttProperty.cs",
+          "bytes": 3048,
+          "sha256": "8965ac65dcde6d274c132816db284d3ab379bea677ca940cc7d9ddd2884f1963"
+        },
+        {
+          "path": "M2Mqtt/Messages/MqttRetainHandeling.cs",
+          "bytes": 1040,
+          "sha256": "09ace6b4f196713c4aee28a27dd6ab790142095e3072ee324ec8da2a28e00cd3"
+        },
+        {
+          "path": "M2Mqtt/Exceptions/MqttClientException.cs",
+          "bytes": 3029,
+          "sha256": "048533a3e99fff7cc56a3a9c8466ad3f0ddac9ff4571a14fb55f26ca1b6b41c3"
+        },
+        {
+          "path": "M2Mqtt/Exceptions/MqttCommunicationException.cs",
+          "bytes": 1200,
+          "sha256": "c2dfa8fc7ed39c97306f50d88741b2bd72a26b0f73826c4c2a85a5ef89c57738"
+        },
+        {
+          "path": "M2Mqtt/Exceptions/MqttConnectionException.cs",
+          "bytes": 1222,
+          "sha256": "e700be788b8acecdec5ec4b9711ed44ea38c56dbaccac0abe6df9fbd5e4822a0"
+        },
+        {
+          "path": "M2Mqtt/Exceptions/MqttTimeoutException.cs",
+          "bytes": 816,
+          "sha256": "177e772eee87f97f8a3659d9a1f96898fbeaf2a91eef293f80d9924a548dd1b2"
+        },
+        {
+          "path": "M2Mqtt/Utility/EncodeDecodeHelper.cs",
+          "bytes": 6013,
+          "sha256": "9328703c140c0dc040373961383fa56076a06624dc025579142e841861d0ec77"
+        },
+        {
+          "path": "M2Mqtt/Utility/QueueExtension.cs",
+          "bytes": 1686,
+          "sha256": "5652b0a65802914096c800c3c7cfa456a16f66f64c2d2cd4679d49243f7679bc"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgPublishedEventArgs.cs",
+          "bytes": 2134,
+          "sha256": "33a95dad6f8bf6872c6a8ac5d19b84a5cf1759ab5fd0c95d35e966a53dfd3cf5"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgPublishEventArgs.cs",
+          "bytes": 2615,
+          "sha256": "7f583bea17ed7876c84e8a7d24582f10312e052e6397db8c39032dd6d745546f"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgSubscribedEventArgs.cs",
+          "bytes": 1848,
+          "sha256": "da34a1b2c9de4d40816eb2a8dac2772991a78889be8afc16e2d95083b1cb4dfc"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgSubscribeEventArgs.cs",
+          "bytes": 2038,
+          "sha256": "e4c4f16ebbbc47246254cbc6e88d530c85588d0af45f65e31d40211074fa40ac"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgUnsubscribedEventArgs.cs",
+          "bytes": 1424,
+          "sha256": "3500bf2cc064b5ba80751c31ba05b4db08204b0afe5e8edb378440fc011cf5f1"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttMsgUnsubscribeEventArgs.cs",
+          "bytes": 1666,
+          "sha256": "e2357538f6f2fdfe5ee7c2468a8cb0e92be3b5b3187962fca8cd87fb042404af"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttQoSLevel.cs",
+          "bytes": 746,
+          "sha256": "3b43541bd2d870611c3d2883bd3236688bcd175a493f4e19ae897fe69fc17485"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/Messages/MqttReasonCode.cs",
+          "bytes": 5362,
+          "sha256": "496b5d2f122a7f88add30ecc81422fe47952652b17381b663b2331e2faf3a638"
+        },
+        {
+          "path": "M2Mqtt/IMqttNetworkChannel.cs",
+          "bytes": 2474,
+          "sha256": "16b8ea445a12d144d838a472a2caae0a41394053e8e2902e27801d4bbcd9e36f"
+        },
+        {
+          "path": "M2Mqtt/MqttSettings.cs",
+          "bytes": 4370,
+          "sha256": "f89c89898bb6f47d1764a7b088adb43f4cf4d40826719d93d879e242de62c5c2"
+        },
+        {
+          "path": "nanoFramework.M2Mqtt.Core/UserProperty.cs",
+          "bytes": 868,
+          "sha256": "377a25e75b73f21cc5f9a6d82eea0ec9b821914d444323ca3e15887909e2f135"
+        }
+      ]
+    }
+  ]
+}

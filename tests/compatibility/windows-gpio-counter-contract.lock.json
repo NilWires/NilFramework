@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "repository": "nanoframework/Windows.Devices.Gpio",
+  "commit": "d32929a86db347518a0e6cf35545a70409907325",
+  "purpose": "Inspected API reference; independent borrowed-input pulse facade",
+  "files": [
+    {
+      "path": "Windows.Devices.Gpio/GpioChangePolarity.cs",
+      "sha256": "17bd2bd8ef99384b88c5972dfa37c8840008d38bcd868967982316551230d1fd"
+    },
+    {
+      "path": "Windows.Devices.Gpio/Gpio\u200bChange\u200bCount.cs",
+      "sha256": "bcba9923d3cb5d822dd51aee0158e8c9af9eb5475e97b15e403f6f203dee4290"
+    },
+    {
+      "path": "Windows.Devices.Gpio/Gpio\u200bChange\u200bCounter.cs",
+      "sha256": "bffb77ed8619d53e5ff73c54bdcd132e85481dd83046becaf36cd88c559ba239"
+    }
+  ]
+}

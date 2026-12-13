@@ -1,0 +1,100 @@
+<Project>
+  <!-- The HTTP client: the pinned nanoFramework System.Net.Http client sources, prepared by the project build
+       (tooling/http_client_sources.py) into obj/nilframework-http. It needs the scheduler queue and the collections. -->
+  <PropertyGroup Condition="'$(NilFrameworkHttp)' == 'true'">
+    <NilFrameworkTasks>true</NilFrameworkTasks>
+    <NilFrameworkCollections>true</NilFrameworkCollections>
+    <NilFrameworkHttpSources Condition="'$(NilFrameworkHttpSources)' == ''">$(MSBuildProjectDirectory)/obj/nilframework-http</NilFrameworkHttpSources>
+    <NilFrameworkMaxMethods Condition="'$(NilFrameworkMaxMethods)' == ''">2048</NilFrameworkMaxMethods>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(NilFrameworkHttp)' == 'true'"><Compile Include="$(NilFrameworkHttpSources)/*.cs" /></ItemGroup>
+  <!-- The MQTT 3.1.1 client (framework/networking/MqttClient.cs). Its Publish signature carries an ArrayList. -->
+  <PropertyGroup Condition="'$(NilFrameworkMqtt)' == 'true'"><NilFrameworkCollections>true</NilFrameworkCollections><NilFrameworkMaxMethods Condition="'$(NilFrameworkMaxMethods)' == ''">1024</NilFrameworkMaxMethods></PropertyGroup>
+  <ItemGroup Condition="'$(NilFrameworkMqtt)' == 'true'"><Compile Include="$(MSBuildThisFileDirectory)../../networking/MqttClient.cs;$(MSBuildThisFileDirectory)../../networking/MqttFrameDecoder.cs" /></ItemGroup>
+  <Target Name="NilFrameworkHttpSourcesPresent" BeforeTargets="CoreCompile" Condition="'$(NilFrameworkHttp)' == 'true' and !Exists('$(NilFrameworkHttpSources)/HttpClient.cs')">
+    <Error Text="NilFrameworkHttp: the HTTP client sources are not prepared yet. Build the project once with the NilFramework device tool; it downloads the pinned sources and prepares them in $(NilFrameworkHttpSources)." />
+  </Target>
+  <Import Project="$(MSBuildThisFileDirectory)../../collections/NilFramework.StringAlgorithms.props" Condition="'$(NilFrameworkStringAlgorithmsImported)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)NilFramework.Disposal.props" Condition="'$(NilFrameworkDisposalImported)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)NilFramework.ArrayEmpty.props" Condition="'$(NilFrameworkArrayEmptyImported)' != 'true'" />
+  <PropertyGroup><NilFrameworkNanoFrameworkSourcesImported>true</NilFrameworkNanoFrameworkSourcesImported></PropertyGroup>
+  <ItemGroup Condition="'$(NilFrameworkCollections)' == 'true'"><Compile Include="$(MSBuildThisFileDirectory)ExceptionFormatting.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)MarshalByRefObject.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)SslStream.cs;$(MSBuildThisFileDirectory)SslError.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)Uri.cs;$(MSBuildThisFileDirectory)HttpUtility.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)StringSplitOptions.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)Version.cs;$(MSBuildThisFileDirectory)PinValuePair.cs;$(MSBuildThisFileDirectory)WaitForEventResult.cs;$(MSBuildThisFileDirectory)SpiSharingMode.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)DateTimeParsing.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)Monitor.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)DateTimeFormat.cs;$(MSBuildThisFileDirectory)DateTimeFormatInfo.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)NumberFormatInfo.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)PlatformNotSupportedException.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)SpiDeviceAlreadyInUseException.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkCollections)' != 'true'"><Compile Include="$(MSBuildThisFileDirectory)TypeCode.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkCollections)' != 'true'"><Compile Include="$(MSBuildThisFileDirectory)EventArgs.cs" /></ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../../NilFramework.Platform.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../../async/NilFramework.Tasks.props" Condition="'$(NilFrameworkTasks)' == 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)../../graphics/NilFramework.Graphics.props" Condition="'$(NilFrameworkGraphics)' == 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)../../collections/NilFramework.Collections.props" Condition="'$(NilFrameworkCollections)' == 'true'" />
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)../../platforms/NativeBindings.cs" /><Compile Include="$(MSBuildThisFileDirectory)../../platforms/$(NilFrameworkPlatform)/PlatformGuard.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'ESP32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/ESP32/Configuration.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'ESP32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/ESP32/Gpio.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'ESP32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/ESP32/Sleep.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'ESP32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/ESP32/RmtValues.cs;$(MSBuildThisFileDirectory)../../platforms/ESP32/RmtChannels.cs;$(MSBuildThisFileDirectory)../../platforms/ESP32/RmtLed.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'STM32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/STM32/Utilities.cs;$(MSBuildThisFileDirectory)../../platforms/STM32/BackupMemory.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkPlatform)' == 'STM32'"><Compile Include="$(MSBuildThisFileDirectory)../../platforms/STM32/RTC.cs" /></ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../../networking/NilFramework.OpenThread.props" Condition="'$(NilFrameworkOpenThread)' == 'true'" />
+  <ItemGroup Condition="'$(NilFrameworkTasks)' == 'true'"><Compile Include="$(MSBuildThisFileDirectory)../../networking/NetworkHelper.cs;$(MSBuildThisFileDirectory)../../networking/WifiNetworkHelper.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)../../networking/WifiAdapter.cs;$(MSBuildThisFileDirectory)../../networking/Sntp.cs" /></ItemGroup>
+  <!-- Legacy source profile. Binary framework packages provide shared System.* identities across libraries. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../../collections/EnumFormatting.cs" Condition="'$(NilFrameworkCollections)' != 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../scheduling/Scheduler.cs;$(MSBuildThisFileDirectory)../../scheduling/Scheduler.NativeSources.cs" Link="NilFramework/Scheduling/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)GC.cs" Link="NilFramework/Compatibility/GC.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NativeGC.cs" Link="NilFramework/Compatibility/NativeGC.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Convert.cs" Link="NilFramework/Compatibility/Convert.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Base64.cs" Link="NilFramework/Compatibility/Base64.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../collections/ByteFormatting.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)BinaryPrimitives.cs;$(MSBuildThisFileDirectory)BitConverter.cs" Link="NilFramework/Compatibility/BinaryPrimitives.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)AssemblyNativeVersion.cs" Link="NilFramework/Compatibility/AssemblyNativeVersion.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)FaultDiagnostics.cs" Link="NilFramework/Compatibility/FaultDiagnostics.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SettingsStore.cs" Link="NilFramework/Compatibility/SettingsStore.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SystemServices.cs;$(MSBuildThisFileDirectory)SystemInfo.cs" Link="NilFramework/Compatibility/SystemServices.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Time.cs" Link="NilFramework/Compatibility/Time.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Stopwatch.cs" Link="NilFramework/Compatibility/Stopwatch.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Debug.cs;$(MSBuildThisFileDirectory)Debugger.cs" Link="NilFramework/Compatibility/Debug.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CustomEvent.cs" Link="NilFramework/Compatibility/CustomEvent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Console.cs" Link="NilFramework/Compatibility/Console.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)StringBuilder.cs" Link="NilFramework/Compatibility/StringBuilder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Random.cs" Link="NilFramework/Compatibility/Random.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Guid.cs" Link="NilFramework/Compatibility/Guid.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Thread.cs;$(MSBuildThisFileDirectory)CultureInfo.cs" Link="NilFramework/Compatibility/Thread.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TimeValues.cs" Link="NilFramework/Compatibility/TimeValues.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DelayHelper.cs" Link="NilFramework/Compatibility/DelayHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Text.cs" Link="NilFramework/Compatibility/Text.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utf8.cs" Link="NilFramework/Compatibility/Utf8.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Gpio.cs" Link="NilFramework/Compatibility/Gpio.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GpioPulseCounter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)LegacyBusId.cs;$(MSBuildThisFileDirectory)LegacyGpio.cs;$(MSBuildThisFileDirectory)LegacyI2c.cs;$(MSBuildThisFileDirectory)LegacySpi.cs;$(MSBuildThisFileDirectory)LegacyStreams.cs;$(MSBuildThisFileDirectory)LegacySerial.cs;$(MSBuildThisFileDirectory)LegacyStorage.cs;$(MSBuildThisFileDirectory)LegacyPwm.cs;$(MSBuildThisFileDirectory)LegacyGpioCounter.cs;$(MSBuildThisFileDirectory)LegacyStorageEvents.cs;$(MSBuildThisFileDirectory)LegacySDCard.cs;$(MSBuildThisFileDirectory)SDCard.cs;$(MSBuildThisFileDirectory)X509Certificate.cs;$(MSBuildThisFileDirectory)DriveInfo.cs;$(MSBuildThisFileDirectory)StorageEvents.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Dac.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OneWire.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Adc.cs" Link="NilFramework/Compatibility/Adc.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Pwm.cs" Link="NilFramework/Compatibility/Pwm.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Stream.cs" Link="NilFramework/Compatibility/Stream.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TextReader.cs;$(MSBuildThisFileDirectory)StreamReader.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)MemoryStream.cs" Link="NilFramework/Compatibility/MemoryStream.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)IPAddress.cs;$(MSBuildThisFileDirectory)Endpoints.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Sockets.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NetworkStreams.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Dns.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)NetworkInterface.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Files.cs" Link="NilFramework/Compatibility/Files.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Directories.cs" Link="NilFramework/Compatibility/Directories.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SerialPort.cs" Link="NilFramework/Compatibility/SerialPort.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SpanByte.cs" Link="NilFramework/Compatibility/SpanByte.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Spi.cs" Link="NilFramework/Compatibility/Spi.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)I2c.cs" Link="NilFramework/Compatibility/I2c.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)I2cSlave.cs;$(MSBuildThisFileDirectory)I2s.cs" Link="NilFramework/Compatibility/I2cSlave.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)DeviceOperation.cs" Link="NilFramework/Devices/DeviceOperation.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+#include "nilframework_runtime.h"
+#include <stdalign.h>
+extern int32_t ha_entry(HaContext*);static HaContext context;alignas(max_align_t)static uint8_t arena[131072];
+uint16_t task_test_error[128];void abort(void){__builtin_trap();}
+int run_streams(void){if(ha_context_init(&context,arena,sizeof(arena))!=HA_OK)return 1;context.stress_gc=1;size_t baseline=0;for(int i=0;i<3;i++){int n=ha_entry(&context);if(context.pending_exception){HaSequence *m=(HaSequence*)ha_exception_message(&context,context.pending_exception);for(int c=0;m && c<m->length && c<127;c++)task_test_error[c]=((uint16_t*)(m+1))[c];return 10000+ha_exception_kind(&context);}if(n!=255)return 1000+n;if(context.roots || context.value_roots || context.handles || context.eh_frames)return 2;HaHeapStats stats;if(ha_collect(&context)!=HA_OK || ha_heap_stats(&context,&stats)!=HA_OK)return 3;if(i && baseline!=stats.allocated_payload_bytes)return 4;baseline=stats.allocated_payload_bytes;}context.statics=0;HaHeapStats stats;if(ha_collect(&context)!=HA_OK || ha_heap_stats(&context,&stats)!=HA_OK || stats.objects!=stats.literal_objects)return 5;return 0;}

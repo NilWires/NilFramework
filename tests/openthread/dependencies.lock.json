@@ -1,0 +1,9 @@
+{
+  "espIdfVersion": "v6.1",
+  "espIdfCommit": "fff9895c82d744c7237be8847347bdd1b07c6643",
+  "openThreadCommit": "b678a4f63b6f9397d1a0fa8f31e5b8e0271a4d00",
+  "target": "esp32c6",
+  "llvmMarch": "rv32imac_zicsr_zifencei",
+  "abi": "ilp32",
+  "hardwareValidated": false
+}

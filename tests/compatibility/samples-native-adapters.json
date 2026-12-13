@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "samplesCommit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "assemblies": {
+    "NF.AwesomeLib": {
+      "nativeVersion": "1.0.0.0",
+      "bindings": [
+        {
+          "method": "System.Double NF.AwesomeLib.Math::NativeSuperComplicatedCalculation(System.Double)",
+          "symbol": "hex_sample_calculate"
+        },
+        {
+          "method": "System.Void NF.AwesomeLib.Utilities::NativeGetHardwareSerial(System.Byte[])",
+          "symbol": "hex_sample_serial"
+        }
+      ]
+    }
+  }
+}

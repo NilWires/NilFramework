@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Ads1115/Ads1115.cs",
+          "bytes": 28611,
+          "sha256": "30f70e1482e260a6d7f75ac945ed2ac434d15a0b083e2e64dd69ba602dbfa442"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorLatching.cs",
+          "bytes": 445,
+          "sha256": "c8735db4cce911ab03e63ef6826917066e1d414e13d9b3b0eafadfc478fd9de5"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorMode.cs",
+          "bytes": 434,
+          "sha256": "c70395070da93185581235c1d0cbd3c56a2a1e885e8c45c9d14e9bf582a7080e"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorPolarity.cs",
+          "bytes": 435,
+          "sha256": "105af3f848a80acba46e29c059d1f3c9f510ae10abfb098daeb921e55918b543"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorQueue.cs",
+          "bytes": 593,
+          "sha256": "9afe6d7025f8f586f79832e4d7dec1a57cca659fa2e7a090e0f791b7364830d9"
+        },
+        {
+          "path": "devices/Ads1115/DataRate.cs",
+          "bytes": 1014,
+          "sha256": "26d09fcb52061dd2e44b1f8d11be815e68df7d72bc472612a8edf8cd81352174"
+        },
+        {
+          "path": "devices/Ads1115/DeviceMode.cs",
+          "bytes": 482,
+          "sha256": "b82f3560077ae534051ce112a77d1fbc2865f3a7406d6464a8788f3e52535ea9"
+        },
+        {
+          "path": "devices/Ads1115/I2cAddress.cs",
+          "bytes": 738,
+          "sha256": "c2d0e0287d37ec66f07233ed2aeb1b5481f6a923297e0eb5cd838cb19771544a"
+        },
+        {
+          "path": "devices/Ads1115/InputMultiplexer.cs",
+          "bytes": 1778,
+          "sha256": "e38c2e39a5fb2e31fa9ed60fdc7b11d3e69ad005970524b64c7b61de03c8b275"
+        },
+        {
+          "path": "devices/Ads1115/MeasuringRange.cs",
+          "bytes": 1217,
+          "sha256": "f4721360fc9d54cd62b2ab95fd51d14b71f15dac389ed6ce881957bdf80c6ffb"
+        },
+        {
+          "path": "devices/Ads1115/Register.cs",
+          "bytes": 441,
+          "sha256": "ad4e8c40ebd76a72828d3a48e52791422789e170bc20f0b89fc73a27b9f67efd"
+        },
+        {
+          "path": "devices/Ads1115/packages.config",
+          "bytes": 1291,
+          "sha256": "3ecb7a89aa5346828d01afcc5992ab0a7d382b1bc2abc63caec4a0bb3cbf0430"
+        },
+        {
+          "path": "devices/Bh1750fvi/Bh1750fvi.cs",
+          "bytes": 4179,
+          "sha256": "3ac30b2f40b9675e3075f250104f1266bc91013dcc3475f4be638461143ef1e9"
+        },
+        {
+          "path": "devices/Bh1750fvi/Command.cs",
+          "bytes": 396,
+          "sha256": "7c06a33dd2fc49bac8618204447f8411eaa53e552b58af2fcd5e855e5ffc31b3"
+        },
+        {
+          "path": "devices/Bh1750fvi/I2cAddress.cs",
+          "bytes": 527,
+          "sha256": "58b34e9db4a3832f38dfc8fa63fc99a4a127770c8208e9ef4996d77bc5a7d5e6"
+        },
+        {
+          "path": "devices/Bh1750fvi/MeasuringMode.cs",
+          "bytes": 1744,
+          "sha256": "0efc569229fefe9f63520c98878b10a21e8cd68dd942bd23095a6bc810e93a1b"
+        },
+        {
+          "path": "devices/Bh1750fvi/packages.config",
+          "bytes": 801,
+          "sha256": "6aaec2e06a6d3b3db0da4f1d29dc0f921b001a0694318fc92b451b9b5e0ea5be"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/BinaryPrimitives.cs",
+          "bytes": 27214,
+          "sha256": "1a7f1f1e4be0a84143aa9d137daf8fb78bd62727578a96701bff119559959a03"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/packages.config",
+          "bytes": 384,
+          "sha256": "31f4767a1786704af34eb6b82db3a4749cad14ec60ed39254c8e35074618f115"
+        },
+        {
+          "path": "devices/System.Device.Model/CommandAttribute.cs",
+          "bytes": 1702,
+          "sha256": "c9d0769d1389c9a4feda9a9fe435906e4777cb567ae7e04898ff0971727add5f"
+        },
+        {
+          "path": "devices/System.Device.Model/ComponentAttribute.cs",
+          "bytes": 1076,
+          "sha256": "4f19ed4eecf8857b16e9e2b950fdedc7703e8b3bdd49333053f61649e6a8ff8e"
+        },
+        {
+          "path": "devices/System.Device.Model/InterfaceAttribute.cs",
+          "bytes": 846,
+          "sha256": "d7e3cf1ba3c5e7e3d852b2974d271c6b3f983e0175d416d9f6d83910bb57dd4c"
+        },
+        {
+          "path": "devices/System.Device.Model/PropertyAttribute.cs",
+          "bytes": 1796,
+          "sha256": "b070b5e6f8cedd69d0c81d1ef65ac7e8099a735915d678c87759fc14f1fb922e"
+        },
+        {
+          "path": "devices/System.Device.Model/TelemetryAttribute.cs",
+          "bytes": 1997,
+          "sha256": "9c3989596052ae80b480ce1d694c04dde1bf8e81f2fc70676e226fda7f4e5201"
+        },
+        {
+          "path": "devices/System.Device.Model/packages.config",
+          "bytes": 384,
+          "sha256": "31f4767a1786704af34eb6b82db3a4749cad14ec60ed39254c8e35074618f115"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT repository; generated files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": ".gitmodules",
+          "bytes": 86,
+          "sha256": "ea8f49788e4705753e45ceb18b2da9b5efaba9e839d9c4a03107b264534c9b58"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Illuminance/Illuminance.nfproj",
+          "bytes": 6554,
+          "sha256": "713985b644646349b1ee6811e7ff17a9ea3740d0491f2a61fa9e4c8598d40015"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/ElectricPotential.g.cs",
+          "bytes": 10359,
+          "sha256": "8c1d13cb409304c2563ccb81150471eba424e7b26cba550029081afc811d387a"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Illuminance.g.cs",
+          "bytes": 8168,
+          "sha256": "6cf262c4e7d7b898be88f1052718a7661a9144119cecc3c47f9c67ff3ee06118"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/ElectricPotentialUnit.g.cs",
+          "bytes": 1371,
+          "sha256": "90a711189939b9422459d327c43ff1bfc1a7b49b4db8de37d3b31bbe3a7a951c"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/IlluminanceUnit.g.cs",
+          "bytes": 1315,
+          "sha256": "8aa727d4794d60c470b974fe15bfa19af7848eff9348af60e00cdc3f34f2df5d"
+        }
+      ]
+    }
+  ]
+}

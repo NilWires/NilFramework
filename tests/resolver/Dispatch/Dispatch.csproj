@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><DebugType>portable</DebugType>
+    <NilFrameworkEntryPoint>NilFramework.Tests.Resolver.DispatchCases.Run</NilFrameworkEntryPoint>
+    <NilFrameworkExpectedResult>255</NilFrameworkExpectedResult><NilFrameworkStressGc>true</NilFrameworkStressGc>
+  </PropertyGroup>
+  <Import Project="../../../sdk/NilFramework.Native.targets" />
+</Project>

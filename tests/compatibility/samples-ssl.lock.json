@@ -1,0 +1,8 @@
+{
+  "repository": "nanoframework/Samples",
+  "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "program": {
+    "path": "samples/SSL/SecureClient_WiFi/Program.cs",
+    "sha256": "93c4301d6946b3f9f3c1b406bd85b53bf4536510f5d2f2281ec22eb0d6a878a5"
+  }
+}

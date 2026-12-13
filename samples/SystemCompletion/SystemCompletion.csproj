@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable>
+    <NilFrameworkEntryPoint>NilFramework.Samples.SystemCompletion.Program.Main</NilFrameworkEntryPoint><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult>
+    <NilFrameworkHeapBytes>8192</NilFrameworkHeapBytes><NilFrameworkStackBytes>8192</NilFrameworkStackBytes><NilFrameworkStressGc>true</NilFrameworkStressGc>
+    <NilFrameworkMaxMethods>1024</NilFrameworkMaxMethods><NilFrameworkUsbDiagnostics>true</NilFrameworkUsbDiagnostics>
+    <RestoreSources>$(NilFrameworkFrameworkFeed)</RestoreSources><NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="NilFramework.Framework.RP2354" Version="0.1.0-preview.30"/></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkTarget)' != 'rp2350'"><NilFrameworkNativeSource Include="model.c"/></ItemGroup>
+  <Import Project="../../sdk/NilFramework.Native.targets"/>
+</Project>

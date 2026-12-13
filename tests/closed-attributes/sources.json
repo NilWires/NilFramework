@@ -1,0 +1,14 @@
+{
+  "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "files": {
+    "samples/Reflection/CustomAttributes/Program.cs": "55e7c73635ce042949de65c9d23ac75b0419210e1c3508d310cd1717bc239d95",
+    "samples/Reflection/CustomAttributes.Desktop/Program.cs": "d9bee48250c0cc5413cd59af0aa2d881b820ce3fe09b3e1c7ead0dbe704e8f62",
+    "samples/Reflection/CustomAttributes.Shared/AuthorAttribute.cs": "d6d7b86bad37d3d0b963cfcdf71055eaaeeb60c27ceb0e6d3ac8ccdb7cbc4195",
+    "samples/Reflection/CustomAttributes.Shared/ComplexAttribute.cs": "7d4355ff427a8114168f73cf819902c56ba2d842f6c188a8ee33a61e9d57dd7c",
+    "samples/Reflection/CustomAttributes.Shared/DataRowAttribute.cs": "ed00e909a1af62e0e8aefaa20ebc72008f873653e795d4a30fb94bbacc447222",
+    "samples/Reflection/CustomAttributes.Shared/IgnoreAttribute.cs": "8f7ddb8618d5859982a5947227858259ed6b8004838ed55f67f8a5a477e8d189",
+    "samples/Reflection/CustomAttributes.Shared/MaxAttribute.cs": "0217a3f793e39da0923541cf0d9318052c3271d9127fda3821e7a2458ae6a5d4",
+    "samples/Reflection/CustomAttributes.Shared/MyAttribute.cs": "f3d05958419b15336309bd5450df7205385454e7a88d748b3c860d034c73d0c6",
+    "samples/Reflection/CustomAttributes.Shared/MyClass1.cs": "71cd1d8e2f9d0bc1d1d28fcd4dc1eaa49a549da82cdc5327fb01a262ad3d3348"
+  }
+}

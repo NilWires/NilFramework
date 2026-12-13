@@ -1,0 +1,1 @@
+using System;using System.Collections;class Customized:ArrayList {public override Array ToArray(Type type)=>new object[0];public Array Direct()=>base.ToArray(typeof(string));}public static class Base {public static int Run(){var list=new Customized();list.Add("one");var values=(string[])list.Direct();return values.Length==1 && values[0]=="one"?255:1;}}

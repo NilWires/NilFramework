@@ -1,0 +1,4 @@
+<Project>
+  <!-- Load machine-local SDK/feed and external output paths before SDK props. -->
+  <Import Project="nilframework.local.props" Condition="Exists('nilframework.local.props')" />
+</Project>

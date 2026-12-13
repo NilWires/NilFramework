@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/nanoframework/System.IO.FileSystem",
+  "commit": "f0956cf00a03ef58af2c7957a0c741e4e3db69cc",
+  "files": [
+    {
+      "path": "System.IO.FileSystem/DriveInfo.cs",
+      "sha256": "164d3786e643d80f8298dc3d665e1dab5297e8598e5d1c5297f2bc6d50ff9038"
+    },
+    {
+      "path": "System.IO.FileSystem/DriveType .cs",
+      "sha256": "f275a9edfa91538b8b5c4a65d61f00732873b5cfdd8e6ca42b3908fd9ff2c0ac"
+    },
+    {
+      "path": "System.IO.FileSystem/nanoFramework/StorageEventManager.cs",
+      "sha256": "e165c1d4d2c1d752395b825ddc5aff314e1412a64695aa6b28dd6c903d32afd4"
+    },
+    {
+      "path": "System.IO.FileSystem/nanoFramework/RemovableDriveEventArgs.cs",
+      "sha256": "5f0f9f7bec92a1cc616528848e1d09befe0238090042cfade4f26a00f6893154"
+    }
+  ]
+}

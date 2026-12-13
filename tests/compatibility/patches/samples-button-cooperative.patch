@@ -1,0 +1,7 @@
+--- a/samples/Beginner/ButtonNuget/Program.cs
++++ b/samples/Beginner/ButtonNuget/Program.cs
+@@ -70,2 +70,3 @@
+ 
+-Thread.Sleep(Timeout.Infinite);
++for (int i = 0; i < 4; i++) { Thread.Sleep(50); NilFramework.Scheduling.Scheduler.RunOnce(); }
++button.Dispose(); led.Dispose(); gpio.Dispose();

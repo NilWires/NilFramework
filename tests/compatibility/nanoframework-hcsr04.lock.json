@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unchanged Hcsr04 / Device.Model and nanoFramework UnitsNet.Length; pinned UnitsNet blobs independently verified against Git tree",
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "devices/Hcsr04/Hcsr04.cs",
+          "bytes": 7203,
+          "sha256": "1c098773137384ffec05769640bfef8cc50739777701cc3ebc8fff0696e58aac"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/System.Device.Model/CommandAttribute.cs",
+          "bytes": 1702,
+          "sha256": "c9d0769d1389c9a4feda9a9fe435906e4777cb567ae7e04898ff0971727add5f"
+        },
+        {
+          "path": "devices/System.Device.Model/ComponentAttribute.cs",
+          "bytes": 1076,
+          "sha256": "4f19ed4eecf8857b16e9e2b950fdedc7703e8b3bdd49333053f61649e6a8ff8e"
+        },
+        {
+          "path": "devices/System.Device.Model/InterfaceAttribute.cs",
+          "bytes": 846,
+          "sha256": "d7e3cf1ba3c5e7e3d852b2974d271c6b3f983e0175d416d9f6d83910bb57dd4c"
+        },
+        {
+          "path": "devices/System.Device.Model/PropertyAttribute.cs",
+          "bytes": 1796,
+          "sha256": "b070b5e6f8cedd69d0c81d1ef65ac7e8099a735915d678c87759fc14f1fb922e"
+        },
+        {
+          "path": "devices/System.Device.Model/TelemetryAttribute.cs",
+          "bytes": 1997,
+          "sha256": "9c3989596052ae80b480ce1d694c04dde1bf8e81f2fc70676e226fda7f4e5201"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT repository; generated files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Length.g.cs",
+          "bytes": 31357,
+          "sha256": "f397bc08ea2756976d905589e6f79a1cce5bb1e93836f2cf6acae7b46cc6d6e4"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/LengthUnit.g.cs",
+          "bytes": 8331,
+          "sha256": "6230460da34b1ef88dec2d03b61842ed1367b23cfe87e5a2dd8d8c1eaaad90c3"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "repository": "https://www.bearssl.org/git/BearSSL",
+  "commit": "7bea48e5e850ab4cafbe68d3765cdaba13a86d6f",
+  "scope": "unchanged X509 and unencrypted private-key ASN.1 decoders only; no TLS, signature or trust validation",
+  "files": [
+    {
+      "path": "inc/bearssl.h",
+      "bytes": 7402,
+      "sha256": "9fff869010b58186580438d46fb8580e970567dae139e33c97713e1e1bf6c627"
+    },
+    {
+      "path": "inc/bearssl_aead.h",
+      "bytes": 42095,
+      "sha256": "a25de4604faf6a08eab780b3ba5076ca8d7cf69353effe49ab6c6ba41bd47b5a"
+    },
+    {
+      "path": "inc/bearssl_block.h",
+      "bytes": 91817,
+      "sha256": "55f23d829b1e80b97b9e1ad3bdd94405362ee53a764d11fb2a6fb7af9f95f7eb"
+    },
+    {
+      "path": "inc/bearssl_ec.h",
+      "bytes": 34737,
+      "sha256": "0519d15f1c81de3a47f1b2491bfe0945235c1d8a3a46b45548df0473a3ca23c1"
+    },
+    {
+      "path": "inc/bearssl_hash.h",
+      "bytes": 46218,
+      "sha256": "5b272ac0175d33c8ab4b4d66f21974d276ffc38c0b9f16203394a5b9437ef936"
+    },
+    {
+      "path": "inc/bearssl_hmac.h",
+      "bytes": 8654,
+      "sha256": "f096c677d4ef9816580a7c576de74da3275de92068640bca88738c4abe444630"
+    },
+    {
+      "path": "inc/bearssl_kdf.h",
+      "bytes": 10333,
+      "sha256": "87282a4eae49e8e35bdf3279015bd2bd88a712e2ce175649a1fb77678388e6a6"
+    },
+    {
+      "path": "inc/bearssl_pem.h",
+      "bytes": 10736,
+      "sha256": "31afd296d71f6dda6de2489b388e70b6dbf20e3a1af54b4c6e2eb4a823386228"
+    },
+    {
+      "path": "inc/bearssl_prf.h",
+      "bytes": 5615,
+      "sha256": "cf0d7c7b480866de81dd831a53dcd9cba1b13a093edbe27d07886caaa28bbce9"
+    },
+    {
+      "path": "inc/bearssl_rand.h",
+      "bytes": 14420,
+      "sha256": "b6ed02b100c1b8c50f1def69b4f357fa33a79afb5fe3e3105aca2f96cb054d0a"
+    },
+    {
+      "path": "inc/bearssl_rsa.h",
+      "bytes": 60578,
+      "sha256": "73ad7f54b8215f94543d8eb5f0b8568b4f98d5e9d5fb24fad29706aa91313192"
+    },
+    {
+      "path": "inc/bearssl_ssl.h",
+      "bytes": 155746,
+      "sha256": "ed3e5fd5bd627c501e9e905dbfe983e17fbae00ec47a489962da852c75e47635"
+    },
+    {
+      "path": "inc/bearssl_x509.h",
+      "bytes": 50896,
+      "sha256": "6495db1c71d5f4d33bcbbf4f7558a9362626b49b79007ad275b5e1a6342d0ed4"
+    },
+    {
+      "path": "src/config.h",
+      "bytes": 9200,
+      "sha256": "1caf835e887512b8b7a31683e5433b69bba3b2940410776ec0d425dbad387280"
+    },
+    {
+      "path": "src/inner.h",
+      "bytes": 83510,
+      "sha256": "42d4158546338b9f918b92bba167e4023ba1de19c4fd4106450248f9ef071cfe"
+    },
+    {
+      "path": "src/x509/x509_decoder.c",
+      "bytes": 21377,
+      "sha256": "07434cb86b40fd35d1bbdd25ec2f67a77eeccbd99aa5633a0bc7b30c1602f286"
+    },
+    {
+      "path": "src/x509/skey_decoder.c",
+      "bytes": 16548,
+      "sha256": "19778ab33ac6dfc757725354d06facda9ee1e44cce358f1cadd75b12d7b826a8"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 1101,
+      "sha256": "e87b8ef7f41a4b9fe5913c1eaa296f287f1cf87519dbd4b19b1d6a910f76e6e4"
+    }
+  ]
+}

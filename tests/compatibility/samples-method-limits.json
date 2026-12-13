@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "samplesCommit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "projects": {
+    "samples/SSL/SecureClient/SecureClient.nfproj": {
+      "maxMethods": 512,
+      "reason": "Explicit SSL + throw diagnostics + network helper discovery budget; not a memory acceptance bound."
+    },
+    "samples/SSL/SecureClient_WiFi/SecureClient_WiFi.nfproj": {
+      "maxMethods": 512,
+      "reason": "Explicit SSL + throw diagnostics + network helper discovery budget; not a memory acceptance bound."
+    },
+    "samples/HTTP/HttpWebRequest/HttpWebRequest.nfproj": {
+      "maxMethods": 1024,
+      "reason": "Explicit HTTP client + verified TLS + network bootstrap discovery cap; global default stays 256; not a target Flash/RAM acceptance bound."
+    },
+    "samples/HTTP/HttpWebRequest_Wifi/HttpWebRequest_Wifi.nfproj": {
+      "maxMethods": 1024,
+      "reason": "Explicit HTTP client + verified TLS + network bootstrap discovery cap; global default stays 256; not a target Flash/RAM acceptance bound."
+    },
+    "samples/Json/JsonConfigurationStore/JsonConfigurationStore.nfproj": {
+      "maxMethods": 2048,
+      "reason": "Explicit actual JSON converter closure with closed-schema adapters, plus HTTP/TLS where used; default method/generic limits remain unchanged; not a target memory acceptance bound."
+    },
+    "samples/HTTP/HttpAzureGET/HttpAzureGET.nfproj": {
+      "maxMethods": 2048,
+      "reason": "Explicit combined HTTP/TLS + actual JSON converter closure: GET measured 150 generic types, cap 192; global default remains 128; not a target memory acceptance bound.",
+      "maxGenericTypes": 192
+    },
+    "samples/HTTP/HttpAzureGET_Wifi/HttpAzureGET_Wifi.nfproj": {
+      "maxMethods": 2048,
+      "reason": "Explicit combined HTTP/TLS + actual JSON converter closure: GET measured 150 generic types, cap 192; global default remains 128; not a target memory acceptance bound.",
+      "maxGenericTypes": 192
+    },
+    "samples/HTTP/HttpAzurePOST/HttpAzurePOST.nfproj": {
+      "maxMethods": 2048,
+      "reason": "Explicit actual JSON converter closure with closed-schema adapters, plus HTTP/TLS where used; default method/generic limits remain unchanged; not a target memory acceptance bound."
+    },
+    "samples/HTTP/HttpAzurePOST_Wifi/HttpAzurePOST_Wifi.nfproj": {
+      "maxMethods": 2048,
+      "reason": "Explicit actual JSON converter closure with closed-schema adapters, plus HTTP/TLS where used; default method/generic limits remain unchanged; not a target memory acceptance bound."
+    }
+  }
+}

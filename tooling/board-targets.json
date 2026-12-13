@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "scope": "SDK-owned board builds; bootstrap capability and fixed peripheral profiles are distinguished explicitly",
+  "boards": [
+    {"id":"nucleo-g071rb","platform":"STM32","chip":"G071RB","backend":"stm32-smoke","workloads":["runtime","gc"],"source":"https://www.st.com/en/evaluation-tools/nucleo-g071rb.html"},
+    {"id":"nucleo-g491re","platform":"STM32","chip":"G491RE","backend":"native-profile","workloads":["runtime","gc","peripherals"],"profile":"boards/nucleo-g491re.json","source":"https://www.st.com/en/evaluation-tools/nucleo-g491re.html"},
+    {"id":"nucleo-h723zg","platform":"STM32","chip":"H723ZG","backend":"stm32-smoke","workloads":["runtime","gc"],"source":"https://www.st.com/en/evaluation-tools/nucleo-h723zg.html"},
+    {"id":"nucleo-f412zg","platform":"STM32","chip":"F412ZG","backend":"stm32-smoke","workloads":["runtime","gc"],"source":"https://www.st.com/en/evaluation-tools/nucleo-f412zg.html"},
+    {"id":"sparkfun-thing-plus-stm32","platform":"STM32","chip":"F405RG","backend":"stm32-smoke","workloads":["runtime","gc"],"source":"https://learn.sparkfun.com/tutorials/stm32-thing-plus-hookup-guide"},
+    {"id":"esp32-c6-devkitc-1-n8","platform":"ESP32","chip":"esp32c6","backend":"esp32-runtime","workloads":["runtime"],"source":"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"},
+    {"id":"nrf54l15dk","platform":"NRF54L15","chip":"nRF54L15","backend":"nrf54-zephyr","workloads":["runtime","gc","peripherals"],"source":"https://docs.zephyrproject.org/latest/boards/nordic/nrf54l15dk/doc/index.html"}
+  ]
+}

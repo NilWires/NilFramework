@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><NoWarn>0436</NoWarn></PropertyGroup>
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+</Project>

@@ -1,0 +1,1902 @@
+{
+  "schemaVersion": 1,
+  "scope": "Declared source files from pinned library projects; no upstream build targets executed",
+  "repositories": [
+    {
+      "label": "CoreLibrary",
+      "repository": "https://github.com/nanoframework/CoreLibrary.git",
+      "commit": "fb10709f87d6ec9044c491c70926d58ba1f70f86",
+      "projects": [
+        "nanoFramework.CoreLibrary/CoreLibrary.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.CoreLibrary/Friends.cs",
+          "sha256": "6c0ff16f862893fa79a93fb5d879a8987b94d6c6e98d208d8488be1e23ab6487",
+          "bytes": 4106
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Action.cs",
+          "sha256": "e5995fae15c6bdfc61b6b5471516656cd697f710e27d7bd30fb086e08e20263d",
+          "bytes": 5757
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/AppDomain.cs",
+          "sha256": "5a58b342854d5f04bee441f1181fe2c1815a96a657bf380016f4c160dde28bed",
+          "bytes": 5278
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/AppDomainUnloadedException.cs",
+          "sha256": "b43fca28a7a2128522f44f7f0a3ea3dd22b86e61740c4b797d6cb2e988a2c221",
+          "bytes": 1669
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ApplicationException.cs",
+          "sha256": "4035cc2eac65795f4b91f1401eb674efbbc52651a2cf047f2384333be4d3c3d2",
+          "bytes": 1609
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ArgumentException.cs",
+          "sha256": "edd2b27e2b42b0f8a3af915fedf6b77143a9753ed431a647c9a40d1fa0a69cc4",
+          "bytes": 7229
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ArgumentNullException.cs",
+          "sha256": "2eb6e21e8be6187cc957c720c524bb6341efef594004b38bed32c9a11488594b",
+          "bytes": 3361
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ArgumentOutOfRangeException.cs",
+          "sha256": "b534b5850fa8d384272af0511174480948fd21974dc454a4e9856a6cd5df8cb7",
+          "bytes": 2096
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Array.cs",
+          "sha256": "da92268123adcc223d6f26975e19c79e2097d61e94fb3747ade5a77181a484ac",
+          "bytes": 18779
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/AsyncCallback.cs",
+          "sha256": "b97a149b2c6ecccf24e23d1c816772b151bb9d05ae41f665da29d8445883becb",
+          "bytes": 457
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Attribute.cs",
+          "sha256": "b8472c0dd870a968afcf46feb1306accac43bf09d24ff889733ae748921b8bf1",
+          "bytes": 550
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/AttributeTargets.cs",
+          "sha256": "eadee7623db729268ae94740dbefefb755f26fc0ad448bc03da32694268b8526",
+          "bytes": 2537
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/AttributeUsageAttribute.cs",
+          "sha256": "17f416bcf1d4308778df81c245872cf15a7da3f9f2cbd74e578ada20b1e1a559",
+          "bytes": 2937
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/BitConverter.cs",
+          "sha256": "1beb8a2a5811420d0f41ca5afea1fe1e213a63682a0949d0ede298da25812950",
+          "bytes": 13180
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Boolean.cs",
+          "sha256": "af9fb0fe5d861c59bb32b70a1a7503e5bad298dfcfb04dbde4d31c18880ada5f",
+          "bytes": 1310
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Byte.cs",
+          "sha256": "4588f386d60d4af00a932fb15c353e7e5eae4d33f55b766f46f00e4ed7ef7fc9",
+          "bytes": 4586
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Char.cs",
+          "sha256": "0d7153ee2f197361b919b13717b79340c98f082e93a95aafd0ce7dfe833be769",
+          "bytes": 1966
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/CLSCompliantAttribute.cs",
+          "sha256": "5be30aad71280d6d66b309644b76840f257a49cc31adcd9882337549e753daa6",
+          "bytes": 1326
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/ArrayList.cs",
+          "sha256": "8057b7c6d351ff188c7222d26a43e3d97b9184b1a3214418393c8226f0fe3b70",
+          "bytes": 14119
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/ICollection.cs",
+          "sha256": "c5c86ae0c42d40cd185e203a79e6b58088b6e22d69dbc099085befcb7de2b9df",
+          "bytes": 1833
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/IComparer.cs",
+          "sha256": "7ebce94deb75e70849065c9bd8b861662942651c21cbe6a5606e66fe6497df25",
+          "bytes": 1002
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/IEnumerable.cs",
+          "sha256": "d2f130653033de27d27ed9abb43fb7fc9c2df44d472427b91d12ebdfbf22ab00",
+          "bytes": 623
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/IEnumerator.cs",
+          "sha256": "88ea9658d91091e0999390dc55b0774e59da8b59f580cbefbf9d77e72f4e9fd6",
+          "bytes": 1182
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/IEqualityComparer.cs",
+          "sha256": "b8a1e94aea59588f2ed6b2f9033f2c6be795f61fc385da34d5c9f8952dd61e8a",
+          "bytes": 1053
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Collections/IList.cs",
+          "sha256": "9389b004780a746cfc2f201fbc7c449c1a38cc757f52a94f1850369eda11c922",
+          "bytes": 3348
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ComponentModel/EditorBrowsableAttribute.cs",
+          "sha256": "dc6d14d51a73397ca15a89afcf6776968cb185bf6dd2079281f8640e857b6fd0",
+          "bytes": 3930
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Console.cs",
+          "sha256": "238d333353c9b820c2ed4067212d91a0414ebd0a440fc9b4a85e5e1301d5d57f",
+          "bytes": 1861
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Convert.cs",
+          "sha256": "d19bcc0740548af8ddee05519542953bcf94fb916e70164fdcb9f39077f8eeda",
+          "bytes": 31218
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/DateTime.cs",
+          "sha256": "805fe829e19df721db41aed6b1d10e89fdecfcbd53fdf655b533f9beacd28219",
+          "bytes": 41330
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/DayOfWeek.cs",
+          "sha256": "41c6ffd44b1ece53077b73e4182d2bb9fc03c58ca27437027ab1d4b1cc7d5fec",
+          "bytes": 1052
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/DBNull.cs",
+          "sha256": "5c84b5004270ffa625cbbc7653dc43cf8419621de6b0f43c1aae57eac77c58ea",
+          "bytes": 787
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Delegate.cs",
+          "sha256": "392360909d56a0c42742184068456f0c79d4a86348e9df98cd14ca42b1a3dd84",
+          "bytes": 6193
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/CodeAnalysis/NullableAttributes.cs",
+          "sha256": "a83be8ca434e70d373834f2c06756aafea5c01f8f880d1c2ffee8428d2c6aab3",
+          "bytes": 8812
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/ConditionalAttribute.cs",
+          "sha256": "f89fb08e3fcffab5eb1dad5b7025d3db8cb714b540b0376c6ed3a8a7c9f51f16",
+          "bytes": 1531
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/Debug.cs",
+          "sha256": "b0fe9cbd2433edc984e5e1356e504321d198f929c2ce33529bdac3b55a5d3e3f",
+          "bytes": 3653
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/Debugger.cs",
+          "sha256": "79b38e386fb6935e208d87e6fecc9e40ac46eddea69377bd7294aa107974bb83",
+          "bytes": 949
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/DebuggerAttributes.cs",
+          "sha256": "4efc6db65726e051b0bd80e49445c6313c703ac4ed09e4c6e0fa2daf8ab15df0",
+          "bytes": 21257
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Diagnostics/NativeProfiledAttribute.cs",
+          "sha256": "1649749b04a03a300959f8f60f4f7e9a39cfd23e0a9c52182cb85a201fdbe4b3",
+          "bytes": 733
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Double.cs",
+          "sha256": "acf4eb464f9a7d82d750b5cf91b21eaf760fc7d3e39716508bf9bd0c9c21cfc1",
+          "bytes": 9542
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Enum.cs",
+          "sha256": "00748196c6d224972260dc4e2aeb852dc66ab5c723fce752f273de6bc17f36ac",
+          "bytes": 1667
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/EventArgs.cs",
+          "sha256": "825ced337fbd1afe59d626881d8458927779c2d317ee0e01e21080ece4b1f380",
+          "bytes": 761
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/EventHandler.cs",
+          "sha256": "1444fb2556e9520980fe646f65d607f5a76aeebd648429ea765a513720c58dca",
+          "bytes": 1155
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Exception.cs",
+          "sha256": "47133deff61ea2ef9f9d3d24b924b74b46f0a1e13495d4e060021e43ff32756f",
+          "bytes": 4161
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/FlagsAttribute.cs",
+          "sha256": "c3a9e87aaaf10b168291ed06ae3715fd9906170cb0e179ac4321533f5a17607b",
+          "bytes": 484
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/FormatException.cs",
+          "sha256": "54e948aad1716d16700be7b62f4d7fe79a0c792204bac7eae47fde7587877d7e",
+          "bytes": 1626
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/GC.cs",
+          "sha256": "84fe13726e15711e06649d25eecfa14a60809c1cd6c67851891fe0564d00e48e",
+          "bytes": 1570
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Globalization/CultureInfo.cs",
+          "sha256": "b5a8ac3bd0ff568afe0717a2c5d34090e1caea638e99fe05c4241564dae6dbfc",
+          "bytes": 5784
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Globalization/DateTimeFormat.cs",
+          "sha256": "f74d1478c88944b05cd82624361ab69ff1a8536220a63af068b4644abd1c0353",
+          "bytes": 24341
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Globalization/DateTimeFormatInfo.cs",
+          "sha256": "e02138f7f5d2c96bac9056241653875217a545555f02e652fb7daedec619d6d5",
+          "bytes": 9876
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Globalization/NumberFormatInfo.cs",
+          "sha256": "c46a06a94cf39fe5f03b9b2ec17067a9b483818a6eb86fa37c274fe2af1893d2",
+          "bytes": 5497
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Guid.cs",
+          "sha256": "e8082ddaf8820b8047335bfe04d27d0dc1adc889eee061c0587d5b4483131e6a",
+          "bytes": 18857
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IAsyncResult.cs",
+          "sha256": "ea4ea962728bccae819cdde7be7dbebaa3cad841d2900818ef43754574f16d4a",
+          "bytes": 316
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ICloneable.cs",
+          "sha256": "5af1a34810a20e30c81632b7f40670323945d755d1ee3be6c71107af27ec4a06",
+          "bytes": 550
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IComparable.cs",
+          "sha256": "a2e576582c7465208147831d7a321ab01f24d8f27f6ad7b217ad0f6c5fd71dff",
+          "bytes": 1187
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ICustomFormatter.cs",
+          "sha256": "93ad9e66f7ec7e27c6698b471e0773ad47d31a012f5ae232722f549498b8c46b",
+          "bytes": 1201
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IDisposable.cs",
+          "sha256": "a7229bdbba434fa7b5f0cd79f11d992ca90a4f951064702c3073636c6e1b3d93",
+          "bytes": 3190
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IFormatProvider.cs",
+          "sha256": "2f84dbb90d16fb94a598bbe28b86dbd056edf91ff678bbf07dd44bf6baf8601a",
+          "bytes": 987
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IFormattable.cs",
+          "sha256": "cdb64e2c19afbc9a3dc0f975e810165a6687711efddcb9720c6e289ba45f1bae",
+          "bytes": 1224
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IndexOutOfRangeException.cs",
+          "sha256": "7bf1f420f3bdc457a1014e527bc673e174488ef8a7b8c4035537173cbe2d8eb2",
+          "bytes": 1786
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Int16.cs",
+          "sha256": "6fac7a3f59655f64c4b9061af7d47824e4c1e17ca2ad1ed0ed26fd97513d9583",
+          "bytes": 4618
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Int32.cs",
+          "sha256": "02fa76fcfb3a8f42e4a46a7a8d410e2d47e024de99be60ff5315c707533c676a",
+          "bytes": 4541
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Int64.cs",
+          "sha256": "c381f42aa51b38ea92d8eb20b5fd77a48ec06ba42880fe56e47b3cca2d745309",
+          "bytes": 4591
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IntPtr.cs",
+          "sha256": "debfd5d5098c85e2c7e40bd1f02d28d60baa4ebdd08064cb90543460335411af",
+          "bytes": 348
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/InvalidCastException.cs",
+          "sha256": "a661e13f0f29ad981cf066d9b126ca3d329c91374d598ed2b34a95c28c601f55",
+          "bytes": 1658
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/InvalidOperationException.cs",
+          "sha256": "3219313773aadf7f55f7063a56fdae57cce2b661a37b491b07d0b90d5c66d26e",
+          "bytes": 1713
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/IO/IOException.cs",
+          "sha256": "ef0d4c9099f5e83b817d235bc5e29f17234ece45cdace331fe9594aa92000572",
+          "bytes": 4940
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/MarshalByRefObject.cs",
+          "sha256": "b004c070ac0fb4f596caebf51b10d4825e117300993f412e7498fec5a596111f",
+          "bytes": 395
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Math.cs",
+          "sha256": "c0158bdec9126eb43e518f9d22bee7d78a7884b03a06b1a233134caebc86f399",
+          "bytes": 1445
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/MulticastDelegate.cs",
+          "sha256": "9a2bfa432413e25ba33731d29d0919b836bfe93e32e7e5b1980f69100031a697",
+          "bytes": 2745
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/NonSerializedAttribute.cs",
+          "sha256": "2976f525da858156583706dbef6aa117c81d5057b4e05419c4fb2c0b77339ba7",
+          "bytes": 690
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/NotImplementedException.cs",
+          "sha256": "29fcede7683d99a2d4960ae88783b05b321eb93f40fba8a487bdcb6489a624ac",
+          "bytes": 1690
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/NotSupportedException.cs",
+          "sha256": "5a7b508aadb529795dcb931559ac9ee6258c29d97e6c1b6573f5e1b74e333f0c",
+          "bytes": 2093
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/NullReferenceException.cs",
+          "sha256": "a6720c088748768635b9ae38a2ae71eb9a6721b2d98158a579442f3a4aa3a1c2",
+          "bytes": 2079
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Number.cs",
+          "sha256": "cdfa412608370a724e08a54cb7c30ed9ef7d903d76cfd483159fa36a55dfc0f5",
+          "bytes": 16729
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Object.cs",
+          "sha256": "52314ac7723155fbc1427d47fd9c45e1686e20c5e04893c66c59de792faa233a",
+          "bytes": 4183
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ObjectDisposedException.cs",
+          "sha256": "fc3c7bfe89499bc04dac6a00ce3516497adcdc1abe20774345a0c8a4b99509b8",
+          "bytes": 1711
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ObsoleteAttribute.cs",
+          "sha256": "245e261e8bef8bdf45253f8c1d6a8948cf895693e30e4d7cac291192dc0be263",
+          "bytes": 2837
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/OutOfMemoryException.cs",
+          "sha256": "a4aac60a0587d09c58435a2f8977ea7da613e065b60f8030d51335a5973858da",
+          "bytes": 1697
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ParamArrayAttribute.cs",
+          "sha256": "4d8ddafc36c7d24d3af9057a7cbcf6d8bf77fadae1d8e249ad355782b092f1e5",
+          "bytes": 699
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/PlatformNotSupportedException.cs",
+          "sha256": "47b79548863d69444ca0a2d5dcd11b806d49b8cab8682649e91eaf2e6f41aa63",
+          "bytes": 586
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Random.cs",
+          "sha256": "f67dbb7bf85eb4b4a96fd1a2158a4925d8594a14ab8b1026be40304e49030143",
+          "bytes": 3108
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/Assembly.cs",
+          "sha256": "f95b08e2c64678eb7aa5c8b246fa014f37f079faedad0d6ddda093172ab404bc",
+          "bytes": 12759
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/AssemblyAttributes.cs",
+          "sha256": "def61aef3117f563898809ce562c0ad707731a7217f83b7ad1da156497e78121",
+          "bytes": 10448
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/AssemblyNameFlags.cs",
+          "sha256": "007bfc6ec5e68443b163f6a5ed97dea1c64029fa11facdb56ad456f335a7b06b",
+          "bytes": 2583
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/AssemblyReflectionAttributes.cs",
+          "sha256": "edde80de43d757edc8da4223950d462af90107be128b68f1cb2ffc4b99e7b097",
+          "bytes": 8582
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/Binder.cs",
+          "sha256": "34aaf53b8cfe1b92a2cb71f46b9f05544f66a43b0a2f90359eb0661bb833cc66",
+          "bytes": 592
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/BindingFlags.cs",
+          "sha256": "c5018bebfcbe6bbbccc9f2b8af94064b014547d3b9b67ceb999b11831dad1506",
+          "bytes": 6760
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/ConstructorInfo.cs",
+          "sha256": "58de7428867a57819705cfbcc3357916ae9652eb74ff492ea21c3dcf35dd1b21",
+          "bytes": 2913
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/CustomAttributesHelpers.cs",
+          "sha256": "a8808855812ea0c9abc2f6c27d8b3f2fbe0ba51515fa32dabd64941a21fd4130",
+          "bytes": 4435
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/DefaultMemberAttribute.cs",
+          "sha256": "4c649d34d438d4813c94d898cf64f5745f565526017c4d881b5f388161eca65f",
+          "bytes": 1573
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/FieldInfo.cs",
+          "sha256": "c0c724f9c39314f117a90b638287e85e7c6f203e8ae9f210115797a2ebb1508c",
+          "bytes": 3188
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/FieldReflectionAttributes.cs",
+          "sha256": "d0a0e83d286934fb20714ccf838e8bc700e00e4dbeba435d440c8d8c383261be",
+          "bytes": 363
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/IReflect.cs",
+          "sha256": "dabaa1ef7eb1cdf5dde97207295b3ac674038e3432a41d863cfc62d86ec17ffd",
+          "bytes": 1627
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/MemberInfo.cs",
+          "sha256": "c18e2b94dfd69b68c442441b1fa8116ef79826ef42f079952a5a5f3012ae879f",
+          "bytes": 2116
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/MemberTypes.cs",
+          "sha256": "1b512d87bc3d36031e574d19527c70be96cfd9c1ba601fdbf2e1d047682a1551",
+          "bytes": 1770
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/MethodBase.cs",
+          "sha256": "9d1da60e623b9a2f1a12b1617e591e16d012e36b624de1c6f1e5fdfa9e2c05c0",
+          "bytes": 4759
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/MethodImplAttributes.cs",
+          "sha256": "ec7b78293b2f2c68466cdb8840d7c35785a8417573b626a6e0c52e555c8ff4b8",
+          "bytes": 4270
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/MethodInfo.cs",
+          "sha256": "e94cd57fd09226075b22fdde8508693edc4c0ac531b4f7ea12952c8282ea027e",
+          "bytes": 1358
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/ParameterInfo.cs",
+          "sha256": "b9de635f0675a85b4b175ff71e1895a2f382cfe0c2202664b5458bd3d7349e0b",
+          "bytes": 1032
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/PropertyInfo.cs",
+          "sha256": "4bf68505ce21271646027742ff61e8bd6183a59e732c1bace42c3abd63644a0a",
+          "bytes": 2262
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/RuntimeConstructorInfo.cs",
+          "sha256": "d86944fe65143e7c7c494637f6ecbd5257dfac844764c08061c666b195dc6360",
+          "bytes": 523
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/RuntimeFieldInfo.cs",
+          "sha256": "fbbc307757446e1f92c000a40e17903647d88d9706fe3824c2fcaa9a673c1452",
+          "bytes": 939
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Reflection/RuntimeMethodInfo.cs",
+          "sha256": "687f88b049c7b1f58df7d1db7baea885bc2ddba8376b3089fb193e6f4a7913d5",
+          "bytes": 985
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/AccessedThroughPropertyAttribute.cs",
+          "sha256": "220a023cf5fc1f3e361b07570cc363ac93d8a4b3ae6c31c108accdcb79f1c3fa",
+          "bytes": 1346
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/CallerArgumentExpressionAttribute.cs",
+          "sha256": "0010ee0868106dbdb76346a42f4eb473b9c995dc8c0fd1b7242549986e332d12",
+          "bytes": 1171
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/CallerMemberNameAttribute.cs",
+          "sha256": "4708f9de98afcdb781a0acdaa3c8f82dec4f9dc3c40758c385a6725d5de1f2df",
+          "bytes": 733
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/ExcludeTypeAttribute.cs",
+          "sha256": "6e68202daf0204f3cc30aed634e91b767d8b79a736003c6bb2440acad6287dc4",
+          "bytes": 1036
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/ExtensionAttribute.cs",
+          "sha256": "4d52c37ad0093ededd72fca841fc50b619cbddeaa4cbedff63890ebc497664f9",
+          "bytes": 521
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/IndexerNameAttribute.cs",
+          "sha256": "4fa0ba6936271efaa13058e2cfbe8fadf84c61c501ab73eff978337d98ca2e5f",
+          "bytes": 803
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/InternalsVisibleToAttribute.cs",
+          "sha256": "3ff6d86a762d75edbd1a523a4e95bcb709264832375e219c3f25ca4a07d6feeb",
+          "bytes": 1422
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/IsExternalInit.cs",
+          "sha256": "ce84e064b7bbac97fea3c52401d2d291f317c81ceeb378bcbc9b0a2800b3c19b",
+          "bytes": 506
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/MethodImplAttribute.cs",
+          "sha256": "711a97da6f9bf2c16f0909638186d32c1645c5fe30fadfa4225c75bab01c65a9",
+          "bytes": 5100
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/RuntimeFeature.cs",
+          "sha256": "03aa9279cb3bda344140c58df263d76b3280244275f7e3ce3fb1601feb2077ed",
+          "bytes": 1013
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/CompilerServices/RuntimeHelpers.cs",
+          "sha256": "44d978d1b4c7b0ff2870ffa3c4a07cc190910212a74523a3561c3aa7d5fe9d88",
+          "bytes": 2050
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/InteropServices/Attributes.cs",
+          "sha256": "b87400b616375512d0d7e2bc51f1cdfce73b3ad25b2a8e878ef8ad7831271b57",
+          "bytes": 4812
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/InteropServices/CharSet.cs",
+          "sha256": "b05f077b42f7e4cc1eb2da56a026914829c907adc9c50278846514f46b253d4f",
+          "bytes": 1307
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/InteropServices/LayoutKind.cs",
+          "sha256": "d921dc2d3c26077e495ad53e9d99d82dabe311f24b6b8cc17929e0506041d0e6",
+          "bytes": 1452
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/Remoting/__TransparentProxy.cs",
+          "sha256": "d956c19e055bae2b32d8ca476450a0392e336446998689d05cc23eb00d7bf3c1",
+          "bytes": 392
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Runtime/Remoting/RemotingServices.cs",
+          "sha256": "b9a6a00bcd4d6fdc186a9fbb309b4a94e8e9dd5186a6c6fc2c57b4496864e462",
+          "bytes": 962
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/RuntimeArgumentHandle.cs",
+          "sha256": "ff5d8cbe2fd16f493de87a0e6aa05db211b5605b7126602afc32aef6414b9a0d",
+          "bytes": 331
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/RuntimeFieldHandle.cs",
+          "sha256": "9ccf271b1648b8b547598fa6afa9988ed56e584c42920c012332b6c0180b8a98",
+          "bytes": 338
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/RuntimeMethodHandle.cs",
+          "sha256": "7f6d02bc652af594cb46e02d87eeb01a236175def42e4cc3236d3925b32c55af",
+          "bytes": 373
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/RuntimeType.cs",
+          "sha256": "bdf2710b1174870df591db57b59c7a996f80ab00e173f1de5bf8930b20ebcc60",
+          "bytes": 3138
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/RuntimeTypeHandle.cs",
+          "sha256": "1d7d145955b317931fe56a29ded2425b04415195871b93347809fce12f0552b4",
+          "bytes": 336
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/SByte.cs",
+          "sha256": "fc697a119b3a0201173ad2ab4f4861526496e0b1106447a1980c91f42456b5eb",
+          "bytes": 4703
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/SerializableAttribute.cs",
+          "sha256": "9dec00fb63d6938d3c9e8e7519c94a7bc177fa984cdb16974d116b8eb397b00c",
+          "bytes": 564
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Single.cs",
+          "sha256": "611196d0b4f0d143f5faef65074b61b14d7ae5b88b567f211d331973ff93d571",
+          "bytes": 9291
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/SpanByte.cs",
+          "sha256": "939a6dc827872f43a45dbc70a2daecc6bafc46a952a57f2271de593946e93c89",
+          "bytes": 8786
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/String.cs",
+          "sha256": "464f5fa073c53ca0ff38ecaf75ac583dde18b8f784261e129c0d810c0165adb3",
+          "bytes": 48532
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/SystemException.cs",
+          "sha256": "41cf8b344c1db30bc8ffd3620c2e9bd0afa37cc9f69ac56c0d76e12ca1f0472e",
+          "bytes": 1583
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/TargetFrameworkAttribute.cs",
+          "sha256": "b50a011f784290811cc7831bf619589e63614d00806c8b558659137f1577f3a3",
+          "bytes": 2101
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ThreadAttributes.cs",
+          "sha256": "f5a7f45fa359dd605dc08e7d6c5b13041502a9e4f9ceeb1df1520d2c4b114d9d",
+          "bytes": 1121
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/AutoResetEvent.cs",
+          "sha256": "ca568a618590363adb3507ed4fc458a219643fe069ccb371eb0e3cc0daaaf630",
+          "bytes": 1485
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/Interlocked.cs",
+          "sha256": "2230bfb3e5e51e452bbfecccab78554deb2d3d3eb4dfe2cc0747449744029646",
+          "bytes": 2786
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/ManualResetEvent.cs",
+          "sha256": "a8fc28d8d5dd9d096cad80e4f10774fc04ebb327e2a7e175bf84761f5f8d5803",
+          "bytes": 1498
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/Monitor.cs",
+          "sha256": "657f16afbf9487b9121a0cfd2e389a06c3d37319b4d87d411a525c66f7c02f3b",
+          "bytes": 995
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/SpinWait.cs",
+          "sha256": "25554154ce531fc56e7586e0d8e6fb532d28afb95005ea6605ea3839645f3414",
+          "bytes": 3247
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/Thread.cs",
+          "sha256": "77d5aae075654083ce35dda1c21e5d34c1b53b19c8f5e6de0aad5431a3059420",
+          "bytes": 10791
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/ThreadAbortException.cs",
+          "sha256": "16f263320ec1c6a743eaa9d07e5b2e04753716bed72bdc08cedebb20a5ea270c",
+          "bytes": 488
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/ThreadPriority.cs",
+          "sha256": "26c78422da04baaf3aa57b4bb9ba4c261ed7f4084f1ce21b879f2d7b63a52b96",
+          "bytes": 1246
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/ThreadStart.cs",
+          "sha256": "e8769fef02d3da1c1ad09212899c8aa78e997d4c535ad61cfabb3ef022ba071e",
+          "bytes": 445
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/ThreadState.cs",
+          "sha256": "589371baa95ab3982f5cdd68d5e6ffb0474c007d1fc4eac69243eadef07043a0",
+          "bytes": 2225
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/Timeout.cs",
+          "sha256": "71189714a9eb1ff8112bf0ed4d5ac248f32c1f0675c80c4ab46e42ab7f77a5ff",
+          "bytes": 1548
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/Timer.cs",
+          "sha256": "d507f5035ed01cf43cc2cac6118211ac1268361bd7644efb12fd6e2d8325e35c",
+          "bytes": 4936
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Threading/WaitHandle.cs",
+          "sha256": "fb67469d877a1cd6677320755ce239063f2841b93c3b196a1b082193a29424b2",
+          "bytes": 5541
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/TimeoutException.cs",
+          "sha256": "76caf9349a2233dcb79253c017f12d6f93e03a04b262a063ef5b6ec32943f1d4",
+          "bytes": 1689
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/TimeSpan.cs",
+          "sha256": "ebbc5e396f62448c331b1136b0f52e9d76afe614fc75a8555a1caff9faaedeb4",
+          "bytes": 21592
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Type.cs",
+          "sha256": "1375291f7df1181ab147f4038f7ba6c819ab97961906774ac3251a40d13049a4",
+          "bytes": 23176
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/TypeCode.cs",
+          "sha256": "bc0b7ddb38655a0f170b5619ee04edef2e8f10faaa58e7f08cde2a23d904db1b",
+          "bytes": 3950
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/TypedReference.cs",
+          "sha256": "983cd261d7232acdedc7cc68a4b0d6737313770f23b2bf0f3cdf8a44a7408606",
+          "bytes": 543
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/UInt16.cs",
+          "sha256": "0a0d0b1373a84e99f784398334815a24c6421338a4165ea1a62e646b171c0d2e",
+          "bytes": 4606
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/UInt32.cs",
+          "sha256": "3a492aff872f74cd39ccd4d3f09a99a4a47b72b239bb02aba5ed9126878cca2b",
+          "bytes": 4606
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/UInt64.cs",
+          "sha256": "4e487612690d5d2713733cd9a14c384abe2370e27255af4bae2effe735684dc4",
+          "bytes": 4895
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/UIntPtr.cs",
+          "sha256": "3d8b17303eb7915b8e73aefd068479aab77c5b1ae6ac2a82bdbe2c0468bf62bc",
+          "bytes": 490
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/ValueType.cs",
+          "sha256": "6204509c5136f2712da3b531eafb232f1199405b433df09743d603f95f73dd08",
+          "bytes": 1582
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Version.cs",
+          "sha256": "7df4a160470df5642766661636bd819f3786fd8e54382363f291d6431aa78857",
+          "bytes": 6550
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/Void.cs",
+          "sha256": "1d700a1113fb085bd9da7141047a69c049cc1e0b17a15e0303da7430681deb84",
+          "bytes": 344
+        },
+        {
+          "path": "nanoFramework.CoreLibrary/System/WeakReference.cs",
+          "sha256": "4a5907269ac6cbb8ca12dc8250f8d8ceca936dfbe8649abb18d8aefcf6821dd9",
+          "bytes": 1833
+        }
+      ]
+    },
+    {
+      "label": "System.Device.Gpio",
+      "repository": "https://github.com/nanoframework/System.Device.Gpio.git",
+      "commit": "bf9537f82232241978356506315a525a64937a4c",
+      "projects": [
+        "System.Device.Gpio/System.Device.Gpio.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.Gpio/GpioController.cs",
+          "sha256": "eb4fc8e97883b91f41095810cd8ded6261f3d024c8ae6581fee5bcd7c3035750",
+          "bytes": 13284
+        },
+        {
+          "path": "System.Device.Gpio/GpioPin.cs",
+          "sha256": "553b0805c17e7b24522701ead9dce78815acac273365a20fba2e9869e4287ef8",
+          "bytes": 12340
+        },
+        {
+          "path": "System.Device.Gpio/GpioPinEvent.cs",
+          "sha256": "a753c8415e7d1b9519ebbeb9bdc9608cb0a8a1d1b8c6c8dfba9df82adf789494",
+          "bytes": 341
+        },
+        {
+          "path": "System.Device.Gpio/GpioPinEventListener.cs",
+          "sha256": "73ab4c94ac778dc5b46b3cecf2f8b58d91b65d677a5277b1b3025fec5ccb40bd",
+          "bytes": 2429
+        },
+        {
+          "path": "System.Device.Gpio/PinChangeEventHandler.cs",
+          "sha256": "ee7ddce3566998bb1014ed21e825e22a272a193016134596ec35712c3333427e",
+          "bytes": 666
+        },
+        {
+          "path": "System.Device.Gpio/PinEventTypes.cs",
+          "sha256": "1601ac19f239f3e19c1d9e6a5fdd809f29ef511dec8b4ac2f561d40105b2799a",
+          "bytes": 809
+        },
+        {
+          "path": "System.Device.Gpio/PinMode.cs",
+          "sha256": "3ace9d0857ef94eabb1b691112e51f1bfa69ad349b3da2c26f915e5d6fba7585",
+          "bytes": 1635
+        },
+        {
+          "path": "System.Device.Gpio/PinNumberingScheme.cs",
+          "sha256": "2d812c59371b75aa16629234399e75c868536dce619d5d4e3913fc3ff1166e9a",
+          "bytes": 755
+        },
+        {
+          "path": "System.Device.Gpio/PinValue.cs",
+          "sha256": "5af75d160870b59a3b9a38e00942feb408815cb6351b7bc324c78a933974275a",
+          "bytes": 3570
+        },
+        {
+          "path": "System.Device.Gpio/PinValueChangedEventArgs.cs",
+          "sha256": "c2430e01b0b20aac077011b4e760abfc4a03a30d65d0dbf00c6e7b1a99e441f7",
+          "bytes": 1251
+        },
+        {
+          "path": "System.Device.Gpio/PinValuePair.cs",
+          "sha256": "fa7b092a19203df075ad519440e4187f2d518dced0293b8cfa2c0e9ba22ca334",
+          "bytes": 1423
+        },
+        {
+          "path": "System.Device.Gpio/WaitEventResult.cs",
+          "sha256": "77bd3c69452f76b032977448c8f58ccf375adc651b1c2f091413f7feebf14b48",
+          "bytes": 365
+        },
+        {
+          "path": "System.Device.Gpio/WaitForEventResult.cs",
+          "sha256": "78785f7ebbef79608f306de999b8ed0b0fe5825286cbbd134dd6c4119908e31b",
+          "bytes": 870
+        }
+      ]
+    },
+    {
+      "label": "System.Device.Spi",
+      "repository": "https://github.com/nanoframework/System.Device.Spi.git",
+      "commit": "99d44a3b68b6363e981c9b7414b63381168e2fe4",
+      "projects": [
+        "System.Device.Spi/System.Device.Spi.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.Spi/DataFlow.cs",
+          "sha256": "ea11cab5204b3e21fd00de102e4cffa7374cc4fab5949ca2f95d6dd5e6c4d82b",
+          "bytes": 606
+        },
+        {
+          "path": "System.Device.Spi/SpiBusConfiguration.cs",
+          "sha256": "c9b1ca9d1b9aca6fce9004e964985c5c23775c380c3214512ef9034a32e732b4",
+          "bytes": 998
+        },
+        {
+          "path": "System.Device.Spi/SpiBusInfo.cs",
+          "sha256": "c30565bc60a88a281e9734a5f8ceb8f0d7a4ecc4349d07fd4766d9d96777f516",
+          "bytes": 1368
+        },
+        {
+          "path": "System.Device.Spi/SpiConnectionSettings.cs",
+          "sha256": "49a05319bdebf00794708a9afaac1f5b903a9438dc4a6ad0b538b1a4fcc2bf49",
+          "bytes": 4464
+        },
+        {
+          "path": "System.Device.Spi/SpiDevice.cs",
+          "sha256": "fa3a0f6cc640be19b5d418292109effe21b851f2f94254f2dca5357ae74b8c2e",
+          "bytes": 10408
+        },
+        {
+          "path": "System.Device.Spi/SpiDeviceAlreadyInUseException.cs",
+          "sha256": "ce1b949a1c80671fcd05bacd900f073d35bfe3db4c8eae28694e1afdd72c0426",
+          "bytes": 793
+        },
+        {
+          "path": "System.Device.Spi/SpiMode.cs",
+          "sha256": "b55e09aa93bc72f03f00e69178ad93142f5d78203b3ff0c983a9ea6a8a3f5536",
+          "bytes": 1192
+        },
+        {
+          "path": "System.Device.Spi/SpiSharingMode.cs",
+          "sha256": "463b7d994b42c7492fc63ead05be8181bb54e6190ce2cad2c83d7c65a815b457",
+          "bytes": 514
+        }
+      ]
+    },
+    {
+      "label": "System.Device.I2c",
+      "repository": "https://github.com/nanoframework/System.Device.I2c.git",
+      "commit": "a7cc8311ff9e2f69df55acfc0ee685c1edff8499",
+      "projects": [
+        "System.Device.I2c/System.Device.I2c.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.I2c/I2cBusSpeed.cs",
+          "sha256": "289a7d60832d8a8171fa2debbb28aa9f64bf578ef2e26d01c495d36fe925b9ce",
+          "bytes": 832
+        },
+        {
+          "path": "System.Device.I2c/I2cConnectionSettings.cs",
+          "sha256": "d133c014005545ca8117fc70a1b503843cbb44726c023f25df3ba430e5e2ed32",
+          "bytes": 2575
+        },
+        {
+          "path": "System.Device.I2c/I2cDevice.cs",
+          "sha256": "74244b7f595bcaef2f8c13fdab9096bb8dc07934a2c5d7a83be45d15b010a7c9",
+          "bytes": 6368
+        },
+        {
+          "path": "System.Device.I2c/I2cTransferResult.cs",
+          "sha256": "65738138470ec87668ffc069ce7a5b93f32fd6a5af9e351cefea00e42d984802",
+          "bytes": 1587
+        },
+        {
+          "path": "System.Device.I2c/I2cTransferStatus.cs",
+          "sha256": "228640cb6c6cd397f9f1e96244881c5af8b6466875dfbdc8c2b9c1f12946896c",
+          "bytes": 2234
+        }
+      ]
+    },
+    {
+      "label": "System.Device.Adc",
+      "repository": "https://github.com/nanoframework/System.Device.Adc.git",
+      "commit": "6893806fcdaf9ef1df2be73fb249afcea30c1a15",
+      "projects": [
+        "System.Device.Adc/System.Device.Adc.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.Adc/AdcChannel.cs",
+          "sha256": "f6a51f52ea0eca539c8bab85652e05cb40c90551a7c1378b02b636e9e11abdb4",
+          "bytes": 2710
+        },
+        {
+          "path": "System.Device.Adc/AdcChannelBase.cs",
+          "sha256": "b5e2dda06605637fcee6eda32afabc8770b52717f16304ee658d422e0e179807",
+          "bytes": 1311
+        },
+        {
+          "path": "System.Device.Adc/AdcChannelMode.cs",
+          "sha256": "5390df89538e156edee27d11e2f80643cd3e0351bb954a35e0e2c62fa22a2f01",
+          "bytes": 579
+        },
+        {
+          "path": "System.Device.Adc/AdcController.cs",
+          "sha256": "974412eeb06459ae1c8139afdc9bbc31a7161f8558e3b649f83e56f06c1e3652",
+          "bytes": 4044
+        },
+        {
+          "path": "System.Device.Adc/AdcControllerBase.cs",
+          "sha256": "c8bdc7d061a9565863b3818d5df134ff9b70f9f0131b5ffe1fe52b8acfd539c2",
+          "bytes": 2554
+        }
+      ]
+    },
+    {
+      "label": "System.Device.Pwm",
+      "repository": "https://github.com/nanoframework/System.Device.Pwm.git",
+      "commit": "cab2bc17000fe59b57f82405a26e0bfef51a0119",
+      "projects": [
+        "System.Device.Pwm/System.Device.Pwm.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.Pwm/PwmChannel.cs",
+          "sha256": "db1d2aa7e799e81a5eb53f43b37768b504dd95ac8ac417d2dc4c9b9b336283cb",
+          "bytes": 8728
+        },
+        {
+          "path": "System.Device.Pwm/PwmPulsePolarity.cs",
+          "sha256": "bb52f93aa085670d9d2a64b653835553e6d706b2c8b970d3217d00e7f189162a",
+          "bytes": 604
+        }
+      ]
+    },
+    {
+      "label": "System.IO.Ports",
+      "repository": "https://github.com/nanoframework/System.IO.Ports.git",
+      "commit": "c325a5ce4ed0d72b5fdcf86e18b2c8a3291af7de",
+      "projects": [
+        "System.IO.Ports/System.IO.Ports.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.IO.Ports/Handshake.cs",
+          "sha256": "14d278f44c737ef0ab2f9f30adc10284b02da07a4273aabbb362bf9d3831ff0a",
+          "bytes": 1462
+        },
+        {
+          "path": "System.IO.Ports/Parity.cs",
+          "sha256": "6a094996757756e54fbd0b4a38485ad479e5059855ebdcfe9583d0306f34a45f",
+          "bytes": 708
+        },
+        {
+          "path": "System.IO.Ports/SerialData.cs",
+          "sha256": "e411c502af7e6d382965cbbaea9644f62f455dd0383d5cd0923ff36d2dd4aaa7",
+          "bytes": 1131
+        },
+        {
+          "path": "System.IO.Ports/SerialDataEvent.cs",
+          "sha256": "0a86667a4bdb59b05e98f142f7f2b6eea0cc94367046ceee308711931d116306",
+          "bytes": 334
+        },
+        {
+          "path": "System.IO.Ports/SerialDataReceivedEventArgs.cs",
+          "sha256": "72cfccefbf8dfb9c6bd2592b6abb7f79bec2e6ad6e90f5a4d693102be82f6ca7",
+          "bytes": 653
+        },
+        {
+          "path": "System.IO.Ports/SerialDataReceivedEventHandler.cs",
+          "sha256": "fc70668e32de33c32a4a1ef503cd9799022e8a7809f94d7277c17c28750e1ad2",
+          "bytes": 688
+        },
+        {
+          "path": "System.IO.Ports/SerialDeviceController.cs",
+          "sha256": "f4a7d1cbdf6ffd63970739b6fcd44bb6985b4a2d141bc1bd7ed5c6ad6e6d27a2",
+          "bytes": 1750
+        },
+        {
+          "path": "System.IO.Ports/SerialDeviceEventListener.cs",
+          "sha256": "cd6306f682d225fff18b3c884f566aca66b08b8c9df35425d7aefa40d0c1f5b4",
+          "bytes": 2648
+        },
+        {
+          "path": "System.IO.Ports/SerialMode.cs",
+          "sha256": "c5f3a1511604fd5e36354a61d723ea6a95b7a1a27e4ae99e37052cd5b594e8ad",
+          "bytes": 735
+        },
+        {
+          "path": "System.IO.Ports/SerialPort.cs",
+          "sha256": "b2dd09ba56445373e4d6992377e131b1f30ed9563f0a0d26ddb365f8f4a16900",
+          "bytes": 34897
+        },
+        {
+          "path": "System.IO.Ports/SerialStream.cs",
+          "sha256": "76e8292932a45c15d5cdb1cac41b02062f1c7d0fd23e164addb52b3a8ec69cc3",
+          "bytes": 1709
+        },
+        {
+          "path": "System.IO.Ports/StopBits.cs",
+          "sha256": "75ad52fd9fa1e8c3354421ea9c137d84ea10a578319c3a99d8a1f1f003d775e7",
+          "bytes": 652
+        }
+      ]
+    },
+    {
+      "label": "I2S",
+      "repository": "https://github.com/nanoframework/System.Device.I2s.git",
+      "commit": "65acf2be10c04e0c4863ba0d767f46f78ac60751",
+      "projects": [
+        "System.Device.I2s/System.Device.I2s.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.I2s/I2sBitsPerSample.cs",
+          "sha256": "02dc3fafdce3ee396b1fc7912aac0fba70c502d11bb32ec666762ca8c447ff35",
+          "bytes": 776
+        },
+        {
+          "path": "System.Device.I2s/I2sChannelFormat.cs",
+          "sha256": "282a0da78563cfa42d656a9856dfd751011f685c163ba1acff437ae303865594",
+          "bytes": 833
+        },
+        {
+          "path": "System.Device.I2s/I2sCommunicationFormat.cs",
+          "sha256": "79d5a077f9e1314fcbf90298775a5710715537d3b8de5f144db2aada4cc1c474",
+          "bytes": 1050
+        },
+        {
+          "path": "System.Device.I2s/I2sConnectionSettings.cs",
+          "sha256": "146ef81519ab0a351ef64e9c151f5ceaa9f022546b7eaeb992245ff00cdec040",
+          "bytes": 3740
+        },
+        {
+          "path": "System.Device.I2s/I2sDevice.cs",
+          "sha256": "3344e950fab4e1d99370602dec73c4cd5f8107641268db645f2ab502a3714a52",
+          "bytes": 3514
+        },
+        {
+          "path": "System.Device.I2s/I2sMode.cs",
+          "sha256": "f030634423a14dada34ef663edc4a3600a1c6b219c1197e856f9b1ff86446bbc",
+          "bytes": 1198
+        }
+      ]
+    },
+    {
+      "label": "DAC",
+      "repository": "https://github.com/nanoframework/System.Device.Dac.git",
+      "commit": "467ecdd94cb781b6cc16f9253c22136444b00351",
+      "projects": [
+        "System.Device.Dac/System.Device.Dac.nfproj"
+      ],
+      "files": [
+        {
+          "path": "System.Device.Dac/DacChannel.cs",
+          "sha256": "ecf94824f653de59bce3962378943d632622ef0a8ce0fb0876cdbb514644aca6",
+          "bytes": 5629
+        },
+        {
+          "path": "System.Device.Dac/DacChannelAlreadyInUseException.cs",
+          "sha256": "433602af68d7966a647a3a33a90f947b39f372f760eeb34ba24514d6605c1303",
+          "bytes": 750
+        },
+        {
+          "path": "System.Device.Dac/DacController.cs",
+          "sha256": "dfbe9ec32f1589b05850a889376bc6fe0a2d1560c76f93dd8e79a182867979f6",
+          "bytes": 7143
+        },
+        {
+          "path": "System.Device.Dac/DacControllerManager.cs",
+          "sha256": "6bbaa6ce9816fe6bcfd2b3f10b84628eeb3cb10a6717d5bff0a5906c4cb2360f",
+          "bytes": 1454
+        },
+        {
+          "path": "System.Device.Dac/IDacChannel.cs",
+          "sha256": "08e1615a0239f06b221c4f5b1821df2664d17c10139ff0158495804b149813c6",
+          "bytes": 305
+        },
+        {
+          "path": "System.Device.Dac/IDacController.cs",
+          "sha256": "58e355d6ad9df136364db527bbca5c9bd29585de40ceee81f011af2c4cee6f3a",
+          "bytes": 351
+        }
+      ]
+    },
+    {
+      "label": "CAN",
+      "repository": "https://github.com/nanoframework/nanoFramework.Device.Can.git",
+      "commit": "a1ac5a2071f89522636040d37649e7385d2015c9",
+      "projects": [
+        "nanoFramework.Device.Can/nanoFramework.Device.Can.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.Device.Can/CanController.cs",
+          "sha256": "17ed5a8c6c6c16a7dead5ce0277e479768ef1e220a65681a77de87d03f6e3121",
+          "bytes": 9232
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanControllerEventListener.cs",
+          "sha256": "4bafc40d0a6e192baf7b35b1c8411ac1f4d7591b28e0fafd2fe957ec284826f1",
+          "bytes": 2733
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanControllerManager.cs",
+          "sha256": "e5bdaece6c738cc1b66419e37087572206c5ad43fbf20803dcbe88f9825067d3",
+          "bytes": 1342
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanEvent.cs",
+          "sha256": "c92d2c9e595169d14db08e24539939c90c1e364a3a9001e43aff2af015bdb932",
+          "bytes": 554
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanMessage.cs",
+          "sha256": "7f9e9719ef9fdb5421686eab521c7dd92ff5365c9b1b57233f6d1ca8d1f65013",
+          "bytes": 2416
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanMessageEvent.cs",
+          "sha256": "84fc26e497d9b3be56e65c3a5458f5ddb37508b9c58b83a8d30778497e0e63f3",
+          "bytes": 347
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanMessageFrameType.cs",
+          "sha256": "059c783ddd2ce2b46a5a53fbd2115608e5c36c9a2a6f5a7e2137680918a3f0ab",
+          "bytes": 498
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanMessageIdType.cs",
+          "sha256": "a1ca2efa498aae7f8fab1d38d8e16706695a0821cc3ea0afdfe8960c06c114aa",
+          "bytes": 493
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanMessageReceivedEventArgs.cs",
+          "sha256": "f9959e0f7e3d9a0028416a00a2b989b00b36f80b5873654b090d1c16201a0a63",
+          "bytes": 459
+        },
+        {
+          "path": "nanoFramework.Device.Can/CanSettings.cs",
+          "sha256": "a7454824ff7de42ad2a8a879ec2ebb91d8c47554ef292dc3b5658a434e360e52",
+          "bytes": 3095
+        }
+      ]
+    },
+    {
+      "label": "OneWire",
+      "repository": "https://github.com/nanoframework/nanoFramework.Device.OneWire.git",
+      "commit": "21d5fe59b1cd63be206657dd75aa451bcb860002",
+      "projects": [
+        "nanoFramework.Device.OneWire/nanoFramework.Device.OneWire.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.Device.OneWire/OneWireHost.cs",
+          "sha256": "649c7708409bb266a26fd31dabbe8e2d8e5a5c3c225f9db202f1c4dbbdf5bdee",
+          "bytes": 9033
+        }
+      ]
+    },
+    {
+      "label": "ESP32",
+      "repository": "https://github.com/nanoframework/nanoFramework.Hardware.Esp32.git",
+      "commit": "0848d91286a99df26eadd041c2626cc383500784",
+      "projects": [
+        "nanoFramework.Hardware.Esp32/nanoFramework.Hardware.Esp32.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.Hardware.Esp32/Configuration.cs",
+          "sha256": "d58958af89acd85c1f8ab04d563b15d6380dd197a9c7f7e3d5f87025a49a0310",
+          "bytes": 1692
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/DeviceTypePins.cs",
+          "sha256": "962b3840471b4a1a2b959bbb88299e249654c6b4fa104279ab528251753c37ca",
+          "bytes": 16013
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Errors.cs",
+          "sha256": "17d3477935dbf512ed630104288e37aefd113d342c3970cc241796e285429a45",
+          "bytes": 1870
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Gpio/GpioPulseCount.cs",
+          "sha256": "891852cfe29b0adea576bbe06f0613d4c14146bd2766dbde6fffe079d25f3cdd",
+          "bytes": 1302
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Gpio/GpioPulsePolarity.cs",
+          "sha256": "02c16a75ddb4c6e28d849e1ffab60e0c7cd0ab1a4e9a75a545f2e08bb6f4614d",
+          "bytes": 790
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Gpio/Gpio\u200bPulseCounter.cs",
+          "sha256": "be59118bb19d9fb4f49339e7b0e0ef59a97deaf1f7b5a0d16d0ad361de4d6c28",
+          "bytes": 9483
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/GpioPins.cs",
+          "sha256": "2e3644d4d1d557b51fe0c305195135371be3ba2020399d327974a630e560eeed",
+          "bytes": 5392
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/HighResEventListener.cs",
+          "sha256": "927a7083af07012930f203c451b3ff66ce737b19a61c966b80f8b441f3e6141a",
+          "bytes": 2506
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/HighResTimer.cs",
+          "sha256": "c00d7a3f92537bc1f41fe569f04230ba9535874c37d5cdc458cd45581ffc1282",
+          "bytes": 4827
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/HighResTimerEvent.cs",
+          "sha256": "b7738b228682814019c0800e3df0e847d88536a40ca813f21f1d077e52b7dc59",
+          "bytes": 534
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Logging.cs",
+          "sha256": "93a9fabacb0b9b881fb223aa82d975d3a5dc3a037c18b30538d4abcd6be7dd04",
+          "bytes": 2422
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/NativeMemory.cs",
+          "sha256": "ad8900bbcc93dcc4e38cf8579e4c0aeb8f4172776249e79c4b18dc4bb955dd05",
+          "bytes": 1842
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Sleep.cs",
+          "sha256": "14fccef0bd672ac29b2db9d1db24ec336121b229496c44edb4450db1d42925fe",
+          "bytes": 16699
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/DenoiseCapacitance.cs",
+          "sha256": "0815ecf9f95b741ab44a6dd5931f9a5ed18429d053f8dfb49cc40d497535ff51",
+          "bytes": 1256
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/DenoiseRange.cs",
+          "sha256": "6c2d7eca1ef23f03cf036f95bcfdd44b2d987670667e77879dc6e33a42ccb0d6",
+          "bytes": 645
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/DenoiseSetting.cs",
+          "sha256": "ff1a718762e76fd34a3c9c997f7718fe3e83ab7d077a3833700f7502125acf69",
+          "bytes": 1040
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/Esp32FilterSetting.cs",
+          "sha256": "d6b31f7eed04f87c7cf8894af869056f392a7633fc7ba0356db651fb7cec3334",
+          "bytes": 622
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/FilterSettingDebounce.cs",
+          "sha256": "1e0cfc8e3ec567b0da63e5a6322519576fc79da3cfabe217a005ab2188ccd6f2",
+          "bytes": 931
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/FilterSettingMode.cs",
+          "sha256": "4e32aaf69af50520670974b958f7bd7e3d26df95b93c91551f5c5fd0ffebb648",
+          "bytes": 1471
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/FilterSettingNoiseThreshold.cs",
+          "sha256": "dced2cf72984eaf3de4020b21215486fa9a697655d3aceae00d0decf14a3c04e",
+          "bytes": 817
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/FilterSettingSmoothMode.cs",
+          "sha256": "30b3b8f5f382db9e58413bd7e170b31ea0fe2cbc728f6fda999d8371caf29192",
+          "bytes": 718
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/IFilterSetting.cs",
+          "sha256": "b3ec57e5b9fd5b7c81be7e9d238c0b109e34602019627535051dd56f30a9f530",
+          "bytes": 392
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/MeasurementMode.cs",
+          "sha256": "a04866fe8b3484d8ab5c5717d2ed65c9d7854451114cd6d619d9d9a700a541aa",
+          "bytes": 446
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/MeasurementTime.cs",
+          "sha256": "7e6467ef9a08ddde7ba1e0b87144490ac7c3f1614b6621827fba807c4be6f2c9",
+          "bytes": 766
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/S2S3FilterSetting.cs",
+          "sha256": "4f1c15ed64b8b4be2be32c7cd4ce2070276b46c4765f0813365a8fd14a04d622",
+          "bytes": 2521
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchChargeSpeed.cs",
+          "sha256": "3e4905abeeef11675e0ec4ef11ee609918868db34e93b9598eb7fde28b5e2e6d",
+          "bytes": 1550
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchHighVoltage.cs",
+          "sha256": "26c895f1547ee791182f5cfc4be3fc7931133bcd569527ea3d45b519d141c648",
+          "bytes": 562
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchHighVoltageAttenuation.cs",
+          "sha256": "0d9b5b8dc7ece3a4bf6e6333e147683275a157468a95cc94b7914aec3e17f9eb",
+          "bytes": 562
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchLowVoltage.cs",
+          "sha256": "c972e1adc11d98c5dac493734f1b23e91857dbbb9fc8abe9d8aca8b931e30de8",
+          "bytes": 560
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchPad.cs",
+          "sha256": "fdd8bbd2c77f4e8101662c3d13c6974b630efbbdbe7e790c711d2cbe10000f41",
+          "bytes": 19402
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchPadEvent.cs",
+          "sha256": "f835583946008672a179013e9dd1abcce5d18065504e6794afe06e74744ed64e",
+          "bytes": 615
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchPadEventArgs.cs",
+          "sha256": "8fe0d7596e7eb44382c6422ed28c588ea26d2bc3cd76e43856d9238d0410667e",
+          "bytes": 1079
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchPadEventHandler.cs",
+          "sha256": "e418ea0ff73dc892c03bbb4e3fd2af50152f27a6aa106ded18f1766864fbaba2",
+          "bytes": 2471
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchPadValueChangedEventHandler.cs",
+          "sha256": "28751523c570e3d943f8d5f839041fd48a142fa948f9b5b0fa2af8f5396940a1",
+          "bytes": 527
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/TouchTriggerMode.cs",
+          "sha256": "662b78bc8bbe45d4479499ff45012b0b610ce29cb5fe4a641ad28495e531dd9c",
+          "bytes": 534
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32/Touch/WakeUpSource.cs",
+          "sha256": "2498093eb2922a5fbdc7537507e550b6ef2c6d9a1debcb5d26db0661c2baa358",
+          "bytes": 492
+        }
+      ]
+    },
+    {
+      "label": "STM32",
+      "repository": "https://github.com/nanoframework/nanoFramework.Hardware.Stm32.git",
+      "commit": "2adfeef50f0338dead9f7fd08ca426ebaef6cafa",
+      "projects": [
+        "nanoFramework.Hardware.Stm32/nanoFramework.Hardware.Stm32.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.Hardware.Stm32/BackupMemory.cs",
+          "sha256": "82a6e1fad3f8695071e2be439d6f4fbfa01b14424012e10488bf4a9b6f23354a",
+          "bytes": 13419
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/Configuration.cs",
+          "sha256": "1ebd8c2a0f1d3659c0aacfe0cccd091755baef588490289959c32d679c2db110",
+          "bytes": 3162
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/GpioConfiguration.cs",
+          "sha256": "abf7ce10176e7fb2a795b538e165598687532bddf0fbb61f35012560528ac3ae",
+          "bytes": 3678
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/Power.cs",
+          "sha256": "9123b8b848215c9083476e7eb9f19faaf82db3a53ac45d938ffe0415157bf405",
+          "bytes": 2914
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/Power.WakeupPin.cs",
+          "sha256": "a9a942e9812baf5d6f8a4e5c6aecc556fd240db6499dd1bacd68218ecde48fc5",
+          "bytes": 690
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/Power.WakeupReasonType.cs",
+          "sha256": "81c6aae6b5f7ed23b4daaf3403c0cddb0ab5dcd8ec5089c2adcd50f0224cc51a",
+          "bytes": 743
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/RTC.cs",
+          "sha256": "fe8bddc7df7c34ed48288aafbaf7b2ac78b4f589383fe9237ac6f65e914adab8",
+          "bytes": 1628
+        },
+        {
+          "path": "nanoFramework.Hardware.Stm32/Utilities.cs",
+          "sha256": "b8d10dc71500f12936cc16d66bf5810babe977b5f948bb2881d6c1a8596bbd59",
+          "bytes": 2167
+        }
+      ]
+    },
+    {
+      "label": "RMT",
+      "repository": "https://github.com/nanoframework/nanoFramework.Hardware.Esp32.Rmt.git",
+      "commit": "3606848cfbc2c2cd54c807d98ff456a4a4f130e5",
+      "projects": [
+        "nanoFramework.Hardware.Esp32.Rmt/nanoFramework.Hardware.Esp32.Rmt.nfproj"
+      ],
+      "files": [
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/ByteEncoderSettings.cs",
+          "sha256": "9003dacb94409e3ce9dac83cafc4be6230112b6d1dee8d56962b71f0bce0c5cf",
+          "bytes": 2269
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/CopyEncoderSettings.cs",
+          "sha256": "99240c9c91e88c490463dc5ad1a8a119b14c2ecc6b451f9741d081fb5c2a5bec",
+          "bytes": 1630
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/EncoderData.cs",
+          "sha256": "47390d2d050f4bf642afaa9dfeaea58ea252656edd72a50bd5d065a2f4138edf",
+          "bytes": 1801
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/EncoderSettings.cs",
+          "sha256": "df330d73230487b098b9219039bdb9b733b7f022340f44a93ca88cf4c666bb3b",
+          "bytes": 1096
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/LedTransmitChannel.cs",
+          "sha256": "51aff00dcb89525feaf5316ad6e232414ab6d5e8f981a06a7efaf5ce4845ee55",
+          "bytes": 7708
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/ReceiverChannel.cs",
+          "sha256": "cbf415d6e8c56e7a6884fe9df9fbd4fc349e5743898c9eeec0c89e28d89c408e",
+          "bytes": 6097
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/ReceiverChannelSettings.cs",
+          "sha256": "9757414a8ba03ccf07ce5089171f327078bb76403b89d29684406dc52f7c7c91",
+          "bytes": 9875
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/RmtChannel.cs",
+          "sha256": "0c7a74249206705b7db0ca4124af0609e0919687d3342c03c392ba346d0f217d",
+          "bytes": 4043
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/RmtChannelSettings.cs",
+          "sha256": "d54f37ad2bd22e3e339ffb4a5494bef15ada5edfe12e2854c68eb1f7e74cd6a7",
+          "bytes": 6225
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/RmtSymbol.cs",
+          "sha256": "8f53249977b2f8ce326484f435997c8fb2b4baac02bc01cf7b35e74ebf097aa9",
+          "bytes": 3385
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/RmtSymbols.cs",
+          "sha256": "61d67e1b1d9ca0e1c996bec4c547ff20eaaa57cdc78fd87c8c019f9bf3ccb462",
+          "bytes": 4530
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/RmtUtils.cs",
+          "sha256": "78be909971fc012a896a2b180dee7dcba0840cd3f889b668dc19867ba005dc3d",
+          "bytes": 3139
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitChannelSettings.cs",
+          "sha256": "9ce50c71f84b700b8df9f9ba85a37795ff250704c671684ff529fb70e56ef2ee",
+          "bytes": 6460
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitSyncManager.cs",
+          "sha256": "c59bd719f7e08bc4d02d5633b8ec2090e96a5f6bb723dfcacdea88440ce1723d",
+          "bytes": 3182
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitterChannel.cs",
+          "sha256": "0bb44eb8b32f20dc96be22ca161ac293c5767829f3f9f424357bfa2e6817c4f7",
+          "bytes": 2942
+        },
+        {
+          "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitterEncodedChannel.cs",
+          "sha256": "204aa6a1fbbc920adab931c613b55cf003fdaf4eb4c43fc14f4f15f40d06db3a",
+          "bytes": 6846
+        }
+      ]
+    },
+    {
+      "label": "Windows.GPIO",
+      "repository": "https://github.com/nanoframework/Windows.Devices.Gpio.git",
+      "commit": "d32929a86db347518a0e6cf35545a70409907325",
+      "projects": [
+        "Windows.Devices.Gpio/Windows.Devices.Gpio.nfproj"
+      ],
+      "files": [
+        {
+          "path": "Windows.Devices.Gpio/Extensions/Gpio\u200bPinExtensions.cs",
+          "sha256": "c145e30d0aa85c30d2dbe9426868892dfe6137c367db41b43460ed7c728e93b4",
+          "bytes": 1294
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioChangePolarity.cs",
+          "sha256": "17bd2bd8ef99384b88c5972dfa37c8840008d38bcd868967982316551230d1fd",
+          "bytes": 801
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioController.cs",
+          "sha256": "ea8af76ed6a192b7affae652e6c56c1967a3fbc8206474860d0825a8342645cd",
+          "bytes": 11902
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioOpenStatus.cs",
+          "sha256": "6fb2d8e45b507e93e58b07eb9f6411ee8ed70503de13e23c5fe111c6afc4e7c3",
+          "bytes": 1481
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPin.cs",
+          "sha256": "542cc88744e291b70e5baf3202a8be29ce0900dfacafe3293858a4df8ba41ab7",
+          "bytes": 14850
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinDriveMode.cs",
+          "sha256": "4efbcdec5a5b9e308d1b004574473ef88182fbd3f8113fbb8a795b6cc7a87941",
+          "bytes": 1629
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinEdge.cs",
+          "sha256": "302649995908f707f263ebbdb605588911b803578ee76869003a84c5f1e7687b",
+          "bytes": 671
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinEvent.cs",
+          "sha256": "230720776308e3bd32cb1cf953fe8231f59b2a0f7f1a20e033d2291bf84ed087",
+          "bytes": 336
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinEventListener.cs",
+          "sha256": "f5868396c792048412c2ed5edc011948a7f2c2f97b17f3d0a90bbfcf0937b126",
+          "bytes": 2404
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinValue.cs",
+          "sha256": "a1fbc285b588d4cb0584019557e9214d9e1e1bcd5fa1966597e4b23d2a846703",
+          "bytes": 554
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioPinValueChangedEventArgs.cs",
+          "sha256": "540749e4181ca27d8dd0d9535afc200f6f5c18c4f929d19d551e07849d99a49b",
+          "bytes": 1552
+        },
+        {
+          "path": "Windows.Devices.Gpio/GpioSharingMode.cs",
+          "sha256": "87d430d321353e80eab7cabda37cbdc25a80ca3630245c3af767e93b1527ca2a",
+          "bytes": 1471
+        },
+        {
+          "path": "Windows.Devices.Gpio/Gpio\u200bChange\u200bCount.cs",
+          "sha256": "bcba9923d3cb5d822dd51aee0158e8c9af9eb5475e97b15e403f6f203dee4290",
+          "bytes": 1133
+        },
+        {
+          "path": "Windows.Devices.Gpio/Gpio\u200bChange\u200bCounter.cs",
+          "sha256": "bffb77ed8619d53e5ff73c54bdcd132e85481dd83046becaf36cd88c559ba239",
+          "bytes": 9591
+        },
+        {
+          "path": "Windows.Devices.Gpio/IGpioController.cs",
+          "sha256": "496e2a391242b40f36331ae5a269429ba960b3325784b8e5e49c61ce84d16f81",
+          "bytes": 4400
+        },
+        {
+          "path": "Windows.Devices.Gpio/IGpioPin.cs",
+          "sha256": "d9af2ce4bb60b8f2f600afa69f7e93832e3334a57b22a1c619a37149cf4a8b45",
+          "bytes": 5617
+        }
+      ]
+    },
+    {
+      "label": "Windows.SPI",
+      "repository": "https://github.com/nanoframework/Windows.Devices.Spi.git",
+      "commit": "460e1fe01c3f30de4f3db351d3f7f84419bdd0e0",
+      "projects": [
+        "Windows.Devices.Spi/Windows.Devices.Spi.nfproj"
+      ],
+      "files": [
+        {
+          "path": "Windows.Devices.Spi/DataBitOrder.cs",
+          "sha256": "9409c3bf0b8cffb94fbe850f229b55080005938deb38cb74d481ff138704e6ab",
+          "bytes": 714
+        },
+        {
+          "path": "Windows.Devices.Spi/ISpiDeviceStatics.cs",
+          "sha256": "6b57653ff0a738993d652bbace25f3cecc70549d264b4e4948a90aa8844d8116",
+          "bytes": 1646
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiBusInfo.cs",
+          "sha256": "e97fb30f1f212baa3a04d33f9ec1e85129933527daec0e1a915c610bfaf581b2",
+          "bytes": 2289
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiConnectionSettings.cs",
+          "sha256": "8f275602a1b79ad6dd85f37624aabe3d6cce41f1b0549f1ef34639e81eef5d0b",
+          "bytes": 4237
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiController.cs",
+          "sha256": "9ddcbda40a36d72ac4a418d9e5dc13b1ae7f737d4db9a30784d85658bab55849",
+          "bytes": 4757
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiControllerManager.cs",
+          "sha256": "e0ce7b853132d17e315efcf34dc959d94611ee2eda1161dede2466708184c572",
+          "bytes": 1457
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiDevice.cs",
+          "sha256": "a7e0a65930fa36daf91892d8c519c8a39c8890eda0108dc2ecc068bcd97bcfa8",
+          "bytes": 12713
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiMode.cs",
+          "sha256": "e08e18ecff6669730d3b4100bbb35847c55abd6ae912e20ab7de4d42df9c4541",
+          "bytes": 964
+        },
+        {
+          "path": "Windows.Devices.Spi/SpiSharingMode.cs",
+          "sha256": "46c47858e50977be1fa6ee3b7320328c7f78af1251ab71d3a6b872e28cb082b9",
+          "bytes": 511
+        }
+      ]
+    },
+    {
+      "label": "Windows.I2C",
+      "repository": "https://github.com/nanoframework/Windows.Devices.I2c.git",
+      "commit": "15804ffe26b1f9cde6e9c7b3abebe029cbd95867",
+      "projects": [
+        "Windows.Devices.I2c/Windows.Devices.I2c.nfproj"
+      ],
+      "files": [
+        {
+          "path": "Windows.Devices.I2c/I2cBusSpeed.cs",
+          "sha256": "14ef06a5c36aa05a101c269b22cfc881a2e0c781222ef4f2f6acec055e35c6c1",
+          "bytes": 715
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cConnectionSettings.cs",
+          "sha256": "192da7098b52a45d8a0e32b85eca9f9a8c29dafe0c8cd2acfb00bb3c63b69301",
+          "bytes": 3852
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cController.cs",
+          "sha256": "058a310d1a6f0a4fecc44ac236d6aabea154003fd1670b80be86542654713751",
+          "bytes": 5638
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cControllerManager.cs",
+          "sha256": "72444bfc60e76dc02a2907fa7ed96b5a3c56263bbdab5944dc049c79fa072e8a",
+          "bytes": 1455
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cDevice.cs",
+          "sha256": "9f8fba14db318022e1e49a20b727f1d0e5a1cfdcca6ce6a9bc672410f023e6ab",
+          "bytes": 15888
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cSharingMode.cs",
+          "sha256": "74db9ccb90f3827403d3e533644dad0e96f957d6e1c65f12e935c4bfbb2a5f10",
+          "bytes": 1313
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cTransferResult.cs",
+          "sha256": "cdc8d8b77d60aa6b69425c6831835b74e17d4cd0e81ccbfeebb7fe615b2d330f",
+          "bytes": 1530
+        },
+        {
+          "path": "Windows.Devices.I2c/I2cTransferStatus.cs",
+          "sha256": "707ed0ac8fd985048bcc20ea2d22b67d35838f73c0fe97c4d74336279eba0a41",
+          "bytes": 2058
+        },
+        {
+          "path": "Windows.Devices.I2c/II2cDeviceStatics.cs",
+          "sha256": "e7261302335dfe62a52522789451eebc30457db742970f92103c2444541edbb8",
+          "bytes": 2456
+        }
+      ]
+    },
+    {
+      "label": "Windows.PWM",
+      "repository": "https://github.com/nanoframework/Windows.Devices.Pwm.git",
+      "commit": "85ae481a2a7c3ce2f5b41de8a01bcc97a0a0288e",
+      "projects": [
+        "Windows.Devices.Pwm/Windows.Devices.Pwm.nfproj"
+      ],
+      "files": [
+        {
+          "path": "Windows.Devices.Pwm/IPwmController.cs",
+          "sha256": "f7bcff7567d0573a91c493c066d2278304563615cf22facb5c63fe0a884a500d",
+          "bytes": 477
+        },
+        {
+          "path": "Windows.Devices.Pwm/IPwmPin.cs",
+          "sha256": "e7892c22c3cde2818e535ad2de9bb68a7026c6c2e942ea7af19a17fe0dd264fe",
+          "bytes": 510
+        },
+        {
+          "path": "Windows.Devices.Pwm/PwmController.cs",
+          "sha256": "9d8e868d65cbd4a004898bc0e37dc0271aa217ec0ba1c1d84212660d6ac37457",
+          "bytes": 6987
+        },
+        {
+          "path": "Windows.Devices.Pwm/PwmControllerManager.cs",
+          "sha256": "19544c6765b4876d9346657406770269b82daba79a295b0e9f0be0afc4dc94b5",
+          "bytes": 1456
+        },
+        {
+          "path": "Windows.Devices.Pwm/PwmPin.cs",
+          "sha256": "71a4c975b0301ebd1dda4f9560570dd36583ae4b3a92ba88dc8a07cb15829e38",
+          "bytes": 6016
+        },
+        {
+          "path": "Windows.Devices.Pwm/PwmPulsePolarity.cs",
+          "sha256": "69fcb18b4130de6bdc476d79923013d28e8ead7331d23b6c218f3c106bd3a09b",
+          "bytes": 606
+        }
+      ]
+    },
+    {
+      "label": "Windows.Serial",
+      "repository": "https://github.com/nanoframework/Windows.Devices.SerialCommunication.git",
+      "commit": "f67a78a2139a43d57dd1ab060d18df9aed96ba23",
+      "projects": [
+        "Windows.Devices.SerialCommunication/Windows.Devices.SerialCommunication.nfproj"
+      ],
+      "files": [
+        {
+          "path": "Windows.Devices.SerialCommunication/ErrorReceivedEventArgs.cs",
+          "sha256": "9e6f21cc40125ea7a8b95d9d4384c34260134f04f8e0faa174fec85852622830",
+          "bytes": 1267
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/PinChangedEventArgs.cs",
+          "sha256": "6e4ac41451c6348b9cbdee7e9e19cb07f3f2c0e5a5f1e3c6b02f5e2a72d897e6",
+          "bytes": 1300
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDataEvent.cs",
+          "sha256": "c9f4e6dd635d85f097c98d7d2b1dc672f5635a06a6c87eb4656cbeb002ffb228",
+          "bytes": 362
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDataReceivedEventArgs.cs",
+          "sha256": "e2213179e30cb27f89544c0baab5a8ee57695ee351026d16bfccc75236fc3293",
+          "bytes": 1455
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDevice.cs",
+          "sha256": "13c0b04a5d01a34b6dcb91f265c656c0db4cc015db4c286f65ceb72d16e9ff8a",
+          "bytes": 22558
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDeviceController.cs",
+          "sha256": "405d38560b137b99acc28d83674cec6897beb93bcc1596414692e7427b01f6fd",
+          "bytes": 2693
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDeviceEventListener.cs",
+          "sha256": "1a5a5f5e7119513b4ca552cdf579238f259f8f8e3c41782b8cdda645b3a69a2f",
+          "bytes": 2636
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDeviceInputStream.cs",
+          "sha256": "f2f2fb3a90dd06e6e24cfc2088ce3d3be2f73513508d0315302e7ae1cd230ac1",
+          "bytes": 949
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialDeviceOutputStream.cs",
+          "sha256": "57131996c7cabe13762d1a291e4c64400d3ee34d58702df55720fe4246e727b5",
+          "bytes": 1363
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialError.cs",
+          "sha256": "74558e4ace9c07465f9061baedee31f938484c400e36f07388b1e9aa3768a445",
+          "bytes": 1134
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialHandshake.cs",
+          "sha256": "3dcb29e05a276c94d25d67f4b1189e9911946f480cb2f4697278851dd70500a8",
+          "bytes": 1371
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialMode.cs",
+          "sha256": "0bcbd10e29aeedf8ab7aeadbf1ad1911a1efb8d7b42c68fc28479db7818eb665",
+          "bytes": 681
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialParity.cs",
+          "sha256": "29481c449dbfffb449efd291aa5ae831b019f53242bfcc513c4ed374a8f598ae",
+          "bytes": 1044
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialPinChange.cs",
+          "sha256": "85ed18b43e912422f2135848e7b7472d654a778abac96d60f0ef851606ff70ff",
+          "bytes": 987
+        },
+        {
+          "path": "Windows.Devices.SerialCommunication/SerialStopBitCount.cs",
+          "sha256": "b3f9b9b123b4aa2188121e5e4a21d747b9f7e845ed68a9fd19558841d0ec94a7",
+          "bytes": 740
+        }
+      ]
+    }
+  ],
+  "unresolvedSourceItems": []
+}

@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NilFrameworkPlatform Condition="'$(NilFrameworkPlatform)' == ''">RP2354</NilFrameworkPlatform>
+    <NilFrameworkFrameworkVersion Condition="'$(NilFrameworkFrameworkVersion)' == ''">0.1.0-preview.30</NilFrameworkFrameworkVersion>
+    <RestoreSources>$(NilFrameworkFrameworkFeed)</RestoreSources><NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>

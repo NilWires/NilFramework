@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "repository": "nanoframework/nf-Visual-Studio-extension",
+  "commit": "3e493f066982eaea3dc81c963d0dfbf8fcd42af7",
+  "files": [
+    {
+      "path": "VisualStudio.Extension-2022/Targets/NFProjectSystem.Default.props",
+      "sha256": "b6e3d0ebaa282d5db25a39db5cc5b95493ab4f3c42ba4c0a54ae4697d1b51ff3"
+    },
+    {
+      "path": "VisualStudio.Extension-2022/Targets/NFProjectSystem.CSharp.targets",
+      "sha256": "9a5dcc5ee468f00c243f116154834195c53e798b47ce6ce8796374cbffc8fadf"
+    }
+  ],
+  "scope": "read-only symbol provenance; no original targets evaluated"
+}

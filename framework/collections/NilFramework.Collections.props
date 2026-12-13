@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup><NoWarn>$(NoWarn);CS0436</NoWarn></PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)NilFramework.Collections.Sources.props" Condition="'$(NilFrameworkCollectionsSourcesImported)' != 'true'" />
+  <PropertyGroup><NilFrameworkCollectionsSourcesImported>true</NilFrameworkCollectionsSourcesImported></PropertyGroup>
+  <Target Name="NilFrameworkReferenceAlias" AfterTargets="ResolveAssemblyReferences" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <ReferencePathWithRefAssemblies Update="@(ReferencePathWithRefAssemblies)" Condition="'%(Filename)' == 'System.Runtime'"><Aliases>global,nilbcl</Aliases></ReferencePathWithRefAssemblies>
+      <ReferencePath Update="@(ReferencePath)" Condition="'%(Filename)' == 'System.Runtime'"><Aliases>global,nilbcl</Aliases></ReferencePath>
+    </ItemGroup>
+  </Target>
+</Project>

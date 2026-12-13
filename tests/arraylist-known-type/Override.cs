@@ -1,0 +1,1 @@
+using System;using System.Collections;class Customized:ArrayList {public override Array ToArray(Type type)=>new string[]{"override"};}public static class Override {public static int Run(){ArrayList list=new Customized();list.Add("one");var result=(string[])list.ToArray(typeof(string));return result.Length==1 && result[0]=="override"?255:1;}}

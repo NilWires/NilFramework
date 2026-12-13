@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Optimize>false</Optimize><DebugType>portable</DebugType><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><Compile Remove="obj/**/*.cs;bin/**/*.cs" /><Compile Include="../../framework/interop/NativeCallback.cs" /><Compile Include="../../framework/interop/NativeMarshalling.cs" /></ItemGroup>
+</Project>

@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-11-14",
+  "scope": "20 selected current Samples groups and sample sources for 9 previously audited IoT driver groups. Not full coverage; Archive and generated preview bindings excluded; no vendor source execution.",
+  "sampleGroups": [
+    "samples/Beginner/BlinkLed",
+    "samples/Beginner/ButtonNuget",
+    "samples/Beginner/TempHumI2c",
+    "samples/Beginner/ServoMotor",
+    "samples/Gpio/Gpio+Events",
+    "samples/Gpio/Gpio+EventsIoTStyle",
+    "samples/I2C/NanoI2cScanner",
+    "samples/I2C/I2cMasterSlave",
+    "samples/SPI",
+    "samples/PWM/System.Device.Pwm",
+    "samples/ADC",
+    "samples/SerialCommunication",
+    "samples/Timer",
+    "samples/Threading/01-Basic Threading",
+    "samples/Collections",
+    "samples/Reflection/CustomAttributes",
+    "samples/ManagedResources",
+    "samples/Interop",
+    "samples/NativeEvents",
+    "samples/Json/JsonConfigurationStore"
+  ],
+  "repositories": [
+    {
+      "id": "samples",
+      "repository": "nanoframework/Samples",
+      "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "README.md",
+          "bytes": 16758,
+          "sha256": "6e0a16393e1a56906e25672c1ffd527a55837f17aae6098b18600b684f0dd2de"
+        },
+        {
+          "path": "samples/ADC/ADC.nfproj",
+          "bytes": 2324,
+          "sha256": "fa00950260f7c122b3023fcbd1553ea6dcfb50dd2fcff2c82d9f524f8a8a3281"
+        },
+        {
+          "path": "samples/ADC/Program.cs",
+          "bytes": 1458,
+          "sha256": "5fcfc15bd77e2dfffd2cc82a3acf85185a4e9617f32dd886fd6d75d7b1894ef9"
+        },
+        {
+          "path": "samples/ADC/README.md",
+          "bytes": 1390,
+          "sha256": "5d3a065047075e65711dc040bbbdae6372d7defa73fe5a78d2182236b30cda29"
+        },
+        {
+          "path": "samples/ADC/packages.config",
+          "bytes": 253,
+          "sha256": "a4f6ed35276300625f5721225e0569de5a80835329f614d5a4a2f1fff39ba109"
+        },
+        {
+          "path": "samples/Beginner/BlinkLed/1-BlinkLed.nfproj",
+          "bytes": 2623,
+          "sha256": "57d20722c3b856b47eb62152d13c18d5e83689ecd764ffe35b96488c3855a4d5"
+        },
+        {
+          "path": "samples/Beginner/BlinkLed/Program.cs",
+          "bytes": 757,
+          "sha256": "a9ff7c2aa128e0e0d03b0d07d0e71902b839d7ef1e9a38231937adc68034696b"
+        },
+        {
+          "path": "samples/Beginner/BlinkLed/README.md",
+          "bytes": 2475,
+          "sha256": "2dc641322d9efd1f9d8f7d555093b1627eb46d931e3889d119bad04ae696d352"
+        },
+        {
+          "path": "samples/Beginner/BlinkLed/packages.config",
+          "bytes": 349,
+          "sha256": "a3528a3b5948b2a904e9a9762f84918df7f660a4b2325d781461cff3af03c6d1"
+        },
+        {
+          "path": "samples/Beginner/ButtonNuget/3-ButtonNuget.nfproj",
+          "bytes": 2893,
+          "sha256": "a4806467798c61ce16a8997f4a6f2a6f737e0c2a5d5217381e40ae9348765792"
+        },
+        {
+          "path": "samples/Beginner/ButtonNuget/Program.cs",
+          "bytes": 2068,
+          "sha256": "0e16c80b0206eb4d68c923106a8a4ece0d39e572fbd8fa9928565320fcb42cef"
+        },
+        {
+          "path": "samples/Beginner/ButtonNuget/README.md",
+          "bytes": 4018,
+          "sha256": "ef867e648455c4186fec92edb5dbb539fd750fe4face708f535b4f3a11aa8cf2"
+        },
+        {
+          "path": "samples/Beginner/ButtonNuget/packages.config",
+          "bytes": 448,
+          "sha256": "7781ca119b1f55b378acbad46dd2c287c35936d37e383b0b4362fb7bbd4e67c6"
+        },
+        {
+          "path": "samples/Beginner/ServoMotor/6-ServoMotor.nfproj",
+          "bytes": 3186,
+          "sha256": "aed4e7b9a98e2363c61ca125405ccc567570823a47528fc698088f0bf854cf2a"
+        },
+        {
+          "path": "samples/Beginner/ServoMotor/Program.cs",
+          "bytes": 1317,
+          "sha256": "ae69c3890b4fde61cf8ff89288b9a57f90996d8da50bb3dd9a8909cfbb278215"
+        },
+        {
+          "path": "samples/Beginner/ServoMotor/README.md",
+          "bytes": 2402,
+          "sha256": "affea26b9532e5b701639d90fac16619aab0e96e92e0f4a343a5e0be95f053e9"
+        },
+        {
+          "path": "samples/Beginner/ServoMotor/packages.config",
+          "bytes": 545,
+          "sha256": "d7a59f0ef0c88713750d543fca8dd368704056bd174bd534ce85f69f7b297cf1"
+        },
+        {
+          "path": "samples/Beginner/TempHumI2c/8-TempHumI2c.nfproj",
+          "bytes": 4406,
+          "sha256": "d85b5aa6b1fa48c791a770916f82741d4f77a6e94d1af0109186654b01017110"
+        },
+        {
+          "path": "samples/Beginner/TempHumI2c/Program.cs",
+          "bytes": 1687,
+          "sha256": "4ffe7a193a945cf4b7404b2e990bbefe722f652593e479a96d6bc34d49e4968d"
+        },
+        {
+          "path": "samples/Beginner/TempHumI2c/README.md",
+          "bytes": 3459,
+          "sha256": "e1c785c5fde32b2cd1840edbe9fa04ea4a7d2170142c96ca6474652e5be0b679"
+        },
+        {
+          "path": "samples/Beginner/TempHumI2c/packages.config",
+          "bytes": 967,
+          "sha256": "da99680a8d8a499b0d0168ac3bcdba141f32cff614692ae4ffeed4974b009bcf"
+        },
+        {
+          "path": "samples/Collections/Collections/Collections.nfproj",
+          "bytes": 2373,
+          "sha256": "39b688a1c2240a13b5955dd4ba2045f516a6f0d514857d8768b12d51d61fd471"
+        },
+        {
+          "path": "samples/Collections/Collections/Program.cs",
+          "bytes": 4009,
+          "sha256": "c665c8c0aa84e66f8807a5a2e5b7ad83085e8dd32f43e432a7701c24071837b8"
+        },
+        {
+          "path": "samples/Collections/Collections/packages.config",
+          "bytes": 254,
+          "sha256": "8361d977da7e6f63735d240bc0d313508af506263a337704b2d4eb803869899a"
+        },
+        {
+          "path": "samples/Collections/README.md",
+          "bytes": 1575,
+          "sha256": "36cbebf301a342ee4ce5a99cc16eec5d464bbd4065a91de5a22594df30dc6c62"
+        },
+        {
+          "path": "samples/Gpio/Gpio+Events/Gpio+Events.nfproj",
+          "bytes": 2318,
+          "sha256": "0e5b3939210dd6898d51e672925627c6dcdf2c670475c1cb5257e494f262c9d3"
+        },
+        {
+          "path": "samples/Gpio/Gpio+Events/Program.cs",
+          "bytes": 4301,
+          "sha256": "885cff7ad22cdd3baa97729723a02369cb4796d2312d76b643c4a7c9faa368d7"
+        },
+        {
+          "path": "samples/Gpio/Gpio+Events/README.md",
+          "bytes": 1619,
+          "sha256": "54c53511de0783711f22dfd7e26091258a445c974036d0386d3ae89d8d084678"
+        },
+        {
+          "path": "samples/Gpio/Gpio+Events/packages.config",
+          "bytes": 347,
+          "sha256": "65850bd430555e6c606f965ffc8e3134758775dbb88412e3ed59c086be7e57e1"
+        },
+        {
+          "path": "samples/Gpio/Gpio+EventsIoTStyle/Gpio+Events(IoT).nfproj",
+          "bytes": 2562,
+          "sha256": "5fdebd8da33f6c6b171ca57fd4f52a2d039a04d656e082c03b837ede2d058823"
+        },
+        {
+          "path": "samples/Gpio/Gpio+EventsIoTStyle/Program.cs",
+          "bytes": 3929,
+          "sha256": "f546f2b209e66d392dd1404988db705d1b062ac25e8cc732ef0064adce1aa716"
+        },
+        {
+          "path": "samples/Gpio/Gpio+EventsIoTStyle/README.md",
+          "bytes": 1678,
+          "sha256": "ae96a38dbafdf23ec0c9a8fde15849c2935289e4de530337410b416357bf8a32"
+        },
+        {
+          "path": "samples/Gpio/Gpio+EventsIoTStyle/packages.config",
+          "bytes": 347,
+          "sha256": "65850bd430555e6c606f965ffc8e3134758775dbb88412e3ed59c086be7e57e1"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cMasterDevice/I2cMasterDevice.nfproj",
+          "bytes": 2925,
+          "sha256": "aba2a95b42e5e8c0b5a8a3a5b82b2974748b78ea8bed18a421dd255b62173ea5"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cMasterDevice/Program.cs",
+          "bytes": 2013,
+          "sha256": "b521b9a7daae7877264069355fc785c0b955523be92684c6130f35f1bf706c4d"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cMasterDevice/packages.config",
+          "bytes": 442,
+          "sha256": "5c03299a3f1eb80a84419f85ba5d0d9ac6f90f8d3670aef19e421b2032066d18"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cSlaveDevice/I2cSlaveDevice.nfproj",
+          "bytes": 2941,
+          "sha256": "b78c50f566aaa7ddea43f86c39d8b44c48f208d824d26a91d00b793c9c64212c"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cSlaveDevice/Program.cs",
+          "bytes": 1465,
+          "sha256": "a34d85a81d1397e902cf7336af1e214dcb84553ad5b63411a048cef8971889f6"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/I2cSlaveDevice/packages.config",
+          "bytes": 448,
+          "sha256": "527f46cbfd9fea97a040ebc564f10343c8419a895132a775ed027facb82dd7a9"
+        },
+        {
+          "path": "samples/I2C/I2cMasterSlave/README.md",
+          "bytes": 1739,
+          "sha256": "f6da19935c6b01ca7606d1c61728c118518a673bca666bf69ad97d1933e89c6d"
+        },
+        {
+          "path": "samples/I2C/NanoI2cScanner/NanoI2cScanner.nfproj",
+          "bytes": 2902,
+          "sha256": "e057dfe6c27865e2c254e98551df6fe913adf147ecddf1cefff9dc433b072e25"
+        },
+        {
+          "path": "samples/I2C/NanoI2cScanner/Program.cs",
+          "bytes": 1982,
+          "sha256": "508964f70d829cf137e07c5a1b7dfd0ee187dd0239525ca5a6e94c06466cb29b"
+        },
+        {
+          "path": "samples/I2C/NanoI2cScanner/README.md",
+          "bytes": 2473,
+          "sha256": "b9536b0804514258404d7c24b76cd28d0a32e026172126df2ac4b64d8620ae79"
+        },
+        {
+          "path": "samples/I2C/NanoI2cScanner/packages.config",
+          "bytes": 442,
+          "sha256": "5c03299a3f1eb80a84419f85ba5d0d9ac6f90f8d3670aef19e421b2032066d18"
+        },
+        {
+          "path": "samples/Interop/README.md",
+          "bytes": 1856,
+          "sha256": "9bde064bf1f7a807585dedc4a7c08b6f4e8022d5821de314df95dd0b9be72b25"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Math.cs",
+          "bytes": 673,
+          "sha256": "3c823cfc6ca1f01b4dacdb3edbbf5b9408c393ee6b1d0072fb1ed54a8a71e433"
+        },
+        {
+          "path": "samples/Interop/awesome-library/NF.AwesomeLib.nfproj",
+          "bytes": 2233,
+          "sha256": "b1d1222af5123bd7857a8968adfc343a514114d3c6b0b837f08661f21494b7aa"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib.cpp",
+          "bytes": 811,
+          "sha256": "b96f507c5efd913a173e3cfdebd0557bafc6ff983433b2f483cfb40e858528e5"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib.h",
+          "bytes": 894,
+          "sha256": "07457b292b6ce963af12791197a2c5c5b3ccb79b5b10307e7a14a2bf4de8e8f4"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Math.cpp",
+          "bytes": 917,
+          "sha256": "6c5e45ae2c803264764b46d6d797ab369df5fd8ef20c787992e4594e5071dfbf"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Math.h",
+          "bytes": 1028,
+          "sha256": "c4d2ba04f26d794c663f519123ce3bced65686255c591e8bbef5d2355085d39f"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Math_mshl.cpp",
+          "bytes": 884,
+          "sha256": "7c46c59599f901a8b141899d3f1cee3761938fc6b7445aaa2d4b4dc711a50bee"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Utilities.cpp",
+          "bytes": 888,
+          "sha256": "fe1d00cdd568fa94a54191ec3aa36df88f8dbb3f4011730dff78a36f331063b1"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Utilities.h",
+          "bytes": 1053,
+          "sha256": "14f72868fcba8c6462d974113d498ca8c23b10e18972a03ddcbf747ad89ff7d5"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Stubs/NF.AwesomeLib/NF_AwesomeLib_NF_AwesomeLib_Utilities_mshl.cpp",
+          "bytes": 849,
+          "sha256": "6d190241c989ae251aa34cac9bcb44e3d5b9b4d093f56dc9589599496168169c"
+        },
+        {
+          "path": "samples/Interop/awesome-library/Utilities.cs",
+          "bytes": 792,
+          "sha256": "457f8e212fb1bad2fd26f94b0f8063cd2cb333c90ab2f0c8063999da20a0f84a"
+        },
+        {
+          "path": "samples/Interop/awesome-library/packages.config",
+          "bytes": 156,
+          "sha256": "40311ea4ba44d3348c109b961ec191fff2288818054041404457751a1eda0f63"
+        },
+        {
+          "path": "samples/Interop/test-application/Program.cs",
+          "bytes": 776,
+          "sha256": "1f40afd200afeb7abf13946409cb6d978e9734cabe3ca072f8bfaf36aade4d06"
+        },
+        {
+          "path": "samples/Interop/test-application/Test.Interop.nfproj",
+          "bytes": 2220,
+          "sha256": "d375477150d0b48a10d3d495475af47a1e771a1c3c47c2a492e62d492ee25b47"
+        },
+        {
+          "path": "samples/Interop/test-application/packages.config",
+          "bytes": 156,
+          "sha256": "40311ea4ba44d3348c109b961ec191fff2288818054041404457751a1eda0f63"
+        },
+        {
+          "path": "samples/Json/JsonConfigurationStore/Configuration.cs",
+          "bytes": 488,
+          "sha256": "3c465154a9a6eafbda6a18d73c8ffafb3007ab91efd99e567bd82d2c417883bd"
+        },
+        {
+          "path": "samples/Json/JsonConfigurationStore/ConfigurationStore.cs",
+          "bytes": 1495,
+          "sha256": "119e6b3bf4a5dfedc93d14dda6f4fcc193ee94bfe586060806a99061ca814b84"
+        },
+        {
+          "path": "samples/Json/JsonConfigurationStore/JsonConfigurationStore.nfproj",
+          "bytes": 3832,
+          "sha256": "5c2fe903987c0358943544e2517fcf28d4f350e584e4534e209d72192e24a35e"
+        },
+        {
+          "path": "samples/Json/JsonConfigurationStore/Program.cs",
+          "bytes": 1389,
+          "sha256": "58486c23a9ca11bfa15fad1e8164c160c669edb116ad9f29bbbb8bb6f91610fa"
+        },
+        {
+          "path": "samples/Json/JsonConfigurationStore/packages.config",
+          "bytes": 722,
+          "sha256": "f165258efc0c54498052fcdc7cc305a822cf1ab6ba3d1510de8cbf0a98ffa471"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.Graphics/ManagedResources.Graphics.nfproj",
+          "bytes": 4377,
+          "sha256": "a4e35e425dd57a5fff68e9925fe9d1c2a3a1ef214e191cc2193464776a34cc42"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.Graphics/Program.cs",
+          "bytes": 1523,
+          "sha256": "230dccbdf1841fe2c1bab38f662099ea4e3da6bf29f449162d8c4e99188bdcdf"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.Graphics/Resource.Designer.cs",
+          "bytes": 1816,
+          "sha256": "765d627db1faa16fc4192605361fbb5c23d1b91cc8942c3c961389b45a92ff58"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.Graphics/Resource.resx",
+          "bytes": 7278,
+          "sha256": "0f7986f971e86847efc0d9f15830236f65bf7eef1f053214efa4b16feaf19069"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.Graphics/packages.config",
+          "bytes": 624,
+          "sha256": "9634f5109b58bdbc50b0c42ae3beb3bf23ac00756235626cce231a46d863db51"
+        },
+        {
+          "path": "samples/ManagedResources/ManagedResources.nfproj",
+          "bytes": 2964,
+          "sha256": "83c5c28ee4ed0265a0f510e65c9682746586b36f807c6b370336b5032ed3e629"
+        },
+        {
+          "path": "samples/ManagedResources/Program.cs",
+          "bytes": 1565,
+          "sha256": "27041bba804cc17d0fe52272aa41bf41eaa21ef211b021932ca8eeadce3db605"
+        },
+        {
+          "path": "samples/ManagedResources/README.md",
+          "bytes": 3495,
+          "sha256": "aa8af72ab52aeb6c3b01c05df66dde84b77890d3d47fcbeef76882e49539cdc3"
+        },
+        {
+          "path": "samples/ManagedResources/Resources.Designer.cs",
+          "bytes": 1788,
+          "sha256": "cbbb694261ce86e79db074ef3e8a94dfc9a423e564dbb16c13be1f8bc3cac587"
+        },
+        {
+          "path": "samples/ManagedResources/Resources.resx",
+          "bytes": 7260,
+          "sha256": "da832c5e61771b3866a87d455d3e6ad19f7075b3cbda69733cf716132bf868dc"
+        },
+        {
+          "path": "samples/ManagedResources/packages.config",
+          "bytes": 251,
+          "sha256": "ea95a47c513b8859f61a7cff0601b1b6b6c1d8d94344e9ae86ac0f841aa488d6"
+        },
+        {
+          "path": "samples/NativeEvents/NativeEvents.nfproj",
+          "bytes": 2638,
+          "sha256": "909e6d32612cff0065f17cc26ca776afb6b19ad665de9d3c6893a8830eb8b648"
+        },
+        {
+          "path": "samples/NativeEvents/Program.cs",
+          "bytes": 1435,
+          "sha256": "2665e5b1df26eaa0ac86f66d5ee99e74691e15683505b9d88f518020ea973805"
+        },
+        {
+          "path": "samples/NativeEvents/README.md",
+          "bytes": 1780,
+          "sha256": "2f94dba0bc4cfcc03d46f8fa9a8f86f9518bdd4bcc70c9265f54bf284d9b799e"
+        },
+        {
+          "path": "samples/NativeEvents/packages.config",
+          "bytes": 345,
+          "sha256": "7e070469649c14943a88c0f952c7fdf6d3f3899e57ede6eee74d707811c51a1b"
+        },
+        {
+          "path": "samples/PWM/System.Device.Pwm/Program.cs",
+          "bytes": 1651,
+          "sha256": "854a1466d78f6056ab916bb3b100545bf9b02cade34a5ea31e812241e091f485"
+        },
+        {
+          "path": "samples/PWM/System.Device.Pwm/PwmSample.nfproj",
+          "bytes": 2617,
+          "sha256": "8021f17c9be4033a5fdbccdeaf7b3118fe90093d65fad5c7ba024ef0e9bfc457"
+        },
+        {
+          "path": "samples/PWM/System.Device.Pwm/README.md",
+          "bytes": 2624,
+          "sha256": "458f21d16e997da63a315dee23eab2f13eb98a977ae401166b93ac059bed90dc"
+        },
+        {
+          "path": "samples/PWM/System.Device.Pwm/packages.config",
+          "bytes": 348,
+          "sha256": "357e70b4b100063209b4cf4cb8a77e7ae03c6155bd0f91543d5a31b22532436e"
+        },
+        {
+          "path": "samples/Reflection/CustomAttributes/CustomAttributes.nfproj",
+          "bytes": 2403,
+          "sha256": "9ce81b1c7bb2395c63df0a26fd5167f725db9701e4aea8ba94dc3dba89aa56d7"
+        },
+        {
+          "path": "samples/Reflection/CustomAttributes/Program.cs",
+          "bytes": 4232,
+          "sha256": "68e38642f44f82200358630c520bb3d8f4943eaabd606970b527517d42c60b27"
+        },
+        {
+          "path": "samples/Reflection/CustomAttributes/packages.config",
+          "bytes": 156,
+          "sha256": "40311ea4ba44d3348c109b961ec191fff2288818054041404457751a1eda0f63"
+        },
+        {
+          "path": "samples/SPI/Program.cs",
+          "bytes": 3013,
+          "sha256": "5c1f6759bfe4102dc01c0e599c6fb54d60334a8f0c7e67cafa7e1aef167363b8"
+        },
+        {
+          "path": "samples/SPI/README.md",
+          "bytes": 1423,
+          "sha256": "5ed33187d198ee53fa9e625ce41567aee3294a1884359879a75fef150262f808"
+        },
+        {
+          "path": "samples/SPI/SpiExamples.nfproj",
+          "bytes": 2880,
+          "sha256": "1e5f703fdcd702bcb1c1ae71a56bb193310e87e5700673d4ec2d6809cd1f718e"
+        },
+        {
+          "path": "samples/SPI/packages.config",
+          "bytes": 446,
+          "sha256": "2a3581231d0e100b28754d1d30693e2e1d7dfe2dd17e15a1d540b261d4cd5603"
+        },
+        {
+          "path": "samples/SerialCommunication/README.md",
+          "bytes": 2871,
+          "sha256": "b9bb747c0813b984a0fbd173daba025b85909970c42ee3983e54b3271f9ebc33"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/Scenario1_ConfigureDevice.cs",
+          "bytes": 3821,
+          "sha256": "42b35f318a2dc0ed19fd1b109e42a7b2041ab012270d9b7af68558ee2dca72b7"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/Scenario2_Write.cs",
+          "bytes": 1441,
+          "sha256": "072bf1086e20f7be7064bb47db84dfa7978bc62c4249c3c4299b8445effc2181"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/Scenario3_Read.cs",
+          "bytes": 1701,
+          "sha256": "90c4d0c4e1a1380444e04a75adcff226a3ac076357a854e46f6356c19ae06298"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/Scenario4_DataReceivedEvent.cs",
+          "bytes": 2215,
+          "sha256": "3d68487c2874fc7b5a48a8239f95838c480096c8e96817ca6b49c5ee64bbbdc0"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/SerialCommunication.nfproj",
+          "bytes": 3763,
+          "sha256": "e5cae390fab2563e04473cb689b8a49bfb835480f188a73dddaf9f9196f5bdf2"
+        },
+        {
+          "path": "samples/SerialCommunication/SerialCommunication/packages.config",
+          "bytes": 629,
+          "sha256": "bed3dbb51bdb808c2446b30e076ceb1b8b85b81de2872a5c65481568ce5a1270"
+        },
+        {
+          "path": "samples/Threading/01-Basic Threading/01-Basic Threading.nfproj",
+          "bytes": 2085,
+          "sha256": "1dba94f4a78a6600f097b7f6789db70d879d8782abb04bd036799e3c5ee06e37"
+        },
+        {
+          "path": "samples/Threading/01-Basic Threading/Program.cs",
+          "bytes": 3178,
+          "sha256": "818f8086ed59321f6c69cb8c9a6a55721b3b677b2cc6d1462ac49398df14bbbb"
+        },
+        {
+          "path": "samples/Threading/01-Basic Threading/packages.config",
+          "bytes": 163,
+          "sha256": "f84b3679e9833aeca5cadfa6e400e61cc1a0a5a61cb00f5bcfd97ba2cf09a78b"
+        },
+        {
+          "path": "samples/Timer/Program.cs",
+          "bytes": 2109,
+          "sha256": "2805b4afb1eb5146e930ba9ca63ca1f745dcbdcd09e369cd84f973b3f864eef3"
+        },
+        {
+          "path": "samples/Timer/README.md",
+          "bytes": 1495,
+          "sha256": "0c805d5f1540856afd230ec840ecbc79e6ab1ae4995cdd9879e6af6cc748d8bd"
+        },
+        {
+          "path": "samples/Timer/Timer.nfproj",
+          "bytes": 2608,
+          "sha256": "0a3917bb976af1941fdd78147823c3d30d6c9449cce2382602f1b2c5ac57f586"
+        },
+        {
+          "path": "samples/Timer/packages.config",
+          "bytes": 349,
+          "sha256": "a3528a3b5948b2a904e9a9762f84918df7f660a4b2325d781461cff3af03c6d1"
+        }
+      ]
+    },
+    {
+      "id": "iot-samples",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Ads1115/samples/Ads1115.Samples.nfproj",
+          "bytes": 4197,
+          "sha256": "bf0d50273404cd404ec6a759eaf070366062a8f092ac93c6e5ec5a6cdb229f24"
+        },
+        {
+          "path": "devices/Ads1115/samples/Program.cs",
+          "bytes": 6096,
+          "sha256": "5123158f4e4a99c86c068a5bb3263476f580ae35bbfb5b32b18ac59a200f2cda"
+        },
+        {
+          "path": "devices/Ads1115/samples/packages.config",
+          "bytes": 875,
+          "sha256": "1ca08423e2e74edbcc7fc9bbdef759a6088fa0020d239faf66a49abbd3282b62"
+        },
+        {
+          "path": "devices/At24cxx/samples/At24cxx.samples.nfproj",
+          "bytes": 3302,
+          "sha256": "c1eee5a1e98bdf1346904531c33ac713cc9fff92713be6637bba41516ac19dda"
+        },
+        {
+          "path": "devices/At24cxx/samples/Program.cs",
+          "bytes": 2295,
+          "sha256": "b484195d636e36f2d21a9258ce95ce804053bac9ef8ce11aa194ee0dafa4d45b"
+        },
+        {
+          "path": "devices/At24cxx/samples/packages.config",
+          "bytes": 533,
+          "sha256": "8cd750271c547d299a2818f34a92979be333c2f31a6d49984bb26556d8223d2b"
+        },
+        {
+          "path": "devices/Bh1750fvi/samples/Bh1750fvi.Samples.nfproj",
+          "bytes": 3484,
+          "sha256": "5cad064afaecdd89e97d2e89cee11ead883e80733b662ee7cb56190e5e77c008"
+        },
+        {
+          "path": "devices/Bh1750fvi/samples/Program.cs",
+          "bytes": 823,
+          "sha256": "63f55a3d235c6dc05a89816446aa630e318b5223edaa44b8beb7d45477832b82"
+        },
+        {
+          "path": "devices/Bh1750fvi/samples/packages.config",
+          "bytes": 573,
+          "sha256": "a9b69aab34fa7e73eb1a21446f343a7160f7a78708990e08af0295d65d8444aa"
+        },
+        {
+          "path": "devices/Hcsr04/samples/Hcsr04.Samples.nfproj",
+          "bytes": 3870,
+          "sha256": "6382125ad06566af693c3cfe75fdf519c279acbbc150e7c60ee81b8e4124901f"
+        },
+        {
+          "path": "devices/Hcsr04/samples/Program.cs",
+          "bytes": 629,
+          "sha256": "13a3b063077b953d54aad6fcf3541060ec33136a22d02113ad8a089944d1a7d0"
+        },
+        {
+          "path": "devices/Hcsr04/samples/packages.config",
+          "bytes": 748,
+          "sha256": "042916e0ce0c95dd0c79af5bef92b9039d5536c589cd13b1bf8d411809642f22"
+        },
+        {
+          "path": "devices/Mcp3xxx/samples/Mcp3008.Sample.nfproj",
+          "bytes": 3935,
+          "sha256": "67a46720a81ae0ddbc69a986d589a506ac8c42782174dd49ed36337eea2ba9fb"
+        },
+        {
+          "path": "devices/Mcp3xxx/samples/Program.cs",
+          "bytes": 1132,
+          "sha256": "72c5b199f5d8b89063f526628284dd69bb283f002f4093923b6625cbf60ba942"
+        },
+        {
+          "path": "devices/Mcp3xxx/samples/packages.config",
+          "bytes": 756,
+          "sha256": "7e9dfaeda05511a3cb5832a6326cd7d2ef769cfc2fa793b805e9ca0763ddbdd3"
+        },
+        {
+          "path": "devices/Relay4/samples/Program.cs",
+          "bytes": 1025,
+          "sha256": "ce03035b977236acfa689b03a0a9fd913da0a835b5c2d3a77e05715792a67eb0"
+        },
+        {
+          "path": "devices/Relay4/samples/Relay.Samples.nfproj",
+          "bytes": 2550,
+          "sha256": "60ce52aeee64646d57037a594994752aa338a017f253cf268986a66c330df372"
+        },
+        {
+          "path": "devices/Relay4/samples/packages.config",
+          "bytes": 253,
+          "sha256": "49dd7ceef8e3a71d00586f70425ac3dc4127b47544dd3f1ec934d470415f5cdd"
+        },
+        {
+          "path": "devices/ServoMotor/samples/Program.cs",
+          "bytes": 1503,
+          "sha256": "e421bb70b33f9fea3b24c38c2eec57bbd300081e67e11ae1c101ace196879df5"
+        },
+        {
+          "path": "devices/ServoMotor/samples/ServoMotor.Sample.nfproj",
+          "bytes": 3105,
+          "sha256": "c527a75b2096a22112838d45418287c3c497a4f0de1407737ffd4ca872e98a38"
+        },
+        {
+          "path": "devices/ServoMotor/samples/packages.config",
+          "bytes": 442,
+          "sha256": "22c47f29aaff8901af0e52cac18e5b4539d9ada4708593deb45620ebc1195f96"
+        },
+        {
+          "path": "devices/ShiftRegister/samples/Program.cs",
+          "bytes": 4116,
+          "sha256": "e381ce4ee0e7de78afcd01790fbfb7f99fabe482728a303d5785a66130c43ad6"
+        },
+        {
+          "path": "devices/ShiftRegister/samples/ShiftRegister-driver.nfproj",
+          "bytes": 3655,
+          "sha256": "b0bce6411a23299400ac5ebe25859e986947b00ada61925de548febdb3645d25"
+        },
+        {
+          "path": "devices/ShiftRegister/samples/packages.config",
+          "bytes": 647,
+          "sha256": "f60a42771da1bfb98ad6f49e7f8775275d66b5a442185bbc80bac4162e5deadf"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/BasicFont.cs",
+          "bytes": 10182,
+          "sha256": "5e9f7886bf3db6082bed29c6e5014bda6e8a403e72e51f716dfd6073d8a64b30"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/DoubleByteFont.cs",
+          "bytes": 2977,
+          "sha256": "3b4b9fb0fe9e926147d0367411966460abaa8ea1a5cca6c1d683d1fb7b654d95"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/Program.cs",
+          "bytes": 1594,
+          "sha256": "e625edc01a6c9c35343b479c334e7ebb9ae4b5ab973a841b9afdc566e40e15dc"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/SpanRgba32.cs",
+          "bytes": 6579,
+          "sha256": "c01714eaa2792627e6e7cf67115e16e76238c2e27d1e5128138f3c8384d65bc5"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/Ssd1306Extensions.cs",
+          "bytes": 1556,
+          "sha256": "22c9127ec78db988d16cdfdba5ca1558efc65147c53719baaa93465532f5db6a"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/Ssd13xx.Samples.nfproj",
+          "bytes": 3404,
+          "sha256": "08c961baddc2e0609561a2915aeb5d2e1a06351a1fc4b254406952463fe55cbd"
+        },
+        {
+          "path": "devices/Ssd13xx/samples/packages.config",
+          "bytes": 540,
+          "sha256": "9737b3cd8a96599745469c5f6f86d7c9afeedf7a82783273595aa780ad080731"
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "sample-blink",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/Beginner/BlinkLed/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "Program.<Main>$",
+      "expectedCurrentGate": "blocked-aot",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    },
+    {
+      "id": "sample-spi",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/SPI/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "SpiExamples.Program.Main",
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    },
+    {
+      "id": "sample-gpio-events",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/Gpio/Gpio+Events/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "Gpio_Events.Test.Program.Main",
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    },
+    {
+      "id": "sample-i2c-scanner",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/I2C/NanoI2cScanner/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "Program.<Main>$",
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    },
+    {
+      "id": "sample-timer",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/Timer/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "TimerSample.Program.Main",
+      "expectedCurrentGate": "blocked-aot",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    },
+    {
+      "id": "sample-native-events",
+      "profile": "nanoframework",
+      "repositoryId": "samples",
+      "sources": [
+        "samples/NativeEvents/Program.cs"
+      ],
+      "harness": null,
+      "outputType": "Exe",
+      "entry": "NativeEvents.Program.Main",
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "Resolve observed profile/compiler blockers before model execution"
+    }
+  ],
+  "driverSampleGroups": [
+    "At24cxx",
+    "Mcp3xxx",
+    "Relay4",
+    "Bh1750fvi",
+    "Ads1115",
+    "Ssd13xx",
+    "ShiftRegister",
+    "ServoMotor",
+    "Hcsr04"
+  ]
+}

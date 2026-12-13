@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "families": [
+    {
+      "cube": "STM32CubeG0",
+      "tag": "v1.6.3",
+      "cubeCommit": "878a6fd8ad440c70ee32bc6d7ad526babb6e04f4",
+      "family": "G0",
+      "hal": {
+        "repository": "STMicroelectronics/stm32g0xx-hal-driver",
+        "commit": "a0cf8a8b96183fdcc2e3b1cf0bcf0825f27bd0c9",
+        "directory": "g0-hal"
+      },
+      "device": {
+        "repository": "STMicroelectronics/cmsis-device-g0",
+        "commit": "f576c24e123edf3332988ecd49512c0f35f85186",
+        "directory": "g0-device"
+      }
+    },
+    {
+      "cube": "STM32CubeG4",
+      "tag": "v1.6.3",
+      "cubeCommit": "d11b194a9f05d1b143d154771f3dbc282c8052a5",
+      "family": "G4",
+      "hal": {
+        "repository": "STMicroelectronics/stm32g4xx-hal-driver",
+        "commit": "f5929f431f9effe45fbe18f5337e4753ced9ac92",
+        "directory": "g4-hal"
+      },
+      "device": {
+        "repository": "STMicroelectronics/cmsis-device-g4",
+        "commit": "25664ddc3a7624ae9627ae8c4c672073dc5b2539",
+        "directory": "g4-device"
+      }
+    },
+    {
+      "cube": "STM32CubeH7",
+      "tag": "v1.13.1",
+      "cubeCommit": "4a358b8aad71369e1af744ad54e28235c578882f",
+      "family": "H7",
+      "hal": {
+        "repository": "STMicroelectronics/stm32h7xx-hal-driver",
+        "commit": "65e5c7e40456f4d76d79f972738a16cb3a17762c",
+        "directory": "h7-hal"
+      },
+      "device": {
+        "repository": "STMicroelectronics/cmsis-device-h7",
+        "commit": "277b283ad9ab79ea85ee42920e371b019d7defb0",
+        "directory": "h7-device"
+      }
+    },
+    {
+      "cube": "STM32CubeF4",
+      "tag": "v1.28.1",
+      "cubeCommit": "83778d5c95cb01695c7facbf095db3ab445532ea",
+      "family": "F4",
+      "hal": {
+        "repository": "STMicroelectronics/stm32f4xx-hal-driver",
+        "commit": "c2e1406d7ea4b73aa42b98ddeb75a8670b1a5a16",
+        "directory": "f4-hal"
+      },
+      "device": {
+        "repository": "STMicroelectronics/cmsis-device-f4",
+        "commit": "5f41fb29d22773896c780052bf61e47fc924d524",
+        "directory": "f4-device"
+      }
+    }
+  ]
+}

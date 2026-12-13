@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/nanoframework/nanoFramework.Hardware.Esp32.Rmt.git",
+  "commit": "3606848cfbc2c2cd54c807d98ff456a4a4f130e5",
+  "scope": "selected managed RMT symbols, settings, TX/RX and copy/byte encoders; upstream LedTransmitChannel copied unchanged; optional BSP ownership contract; no physical RMT backend claimed",
+  "files": [
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/ByteEncoderSettings.cs",
+      "sha256": "9003dacb94409e3ce9dac83cafc4be6230112b6d1dee8d56962b71f0bce0c5cf"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/CopyEncoderSettings.cs",
+      "sha256": "99240c9c91e88c490463dc5ad1a8a119b14c2ecc6b451f9741d081fb5c2a5bec"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/EncoderData.cs",
+      "sha256": "47390d2d050f4bf642afaa9dfeaea58ea252656edd72a50bd5d065a2f4138edf"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/EncoderSettings.cs",
+      "sha256": "df330d73230487b098b9219039bdb9b733b7f022340f44a93ca88cf4c666bb3b"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/LedTransmitChannel.cs",
+      "sha256": "51aff00dcb89525feaf5316ad6e232414ab6d5e8f981a06a7efaf5ce4845ee55"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/ReceiverChannel.cs",
+      "sha256": "cbf415d6e8c56e7a6884fe9df9fbd4fc349e5743898c9eeec0c89e28d89c408e"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/ReceiverChannelSettings.cs",
+      "sha256": "9757414a8ba03ccf07ce5089171f327078bb76403b89d29684406dc52f7c7c91"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/RmtChannel.cs",
+      "sha256": "0c7a74249206705b7db0ca4124af0609e0919687d3342c03c392ba346d0f217d"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/RmtChannelSettings.cs",
+      "sha256": "d54f37ad2bd22e3e339ffb4a5494bef15ada5edfe12e2854c68eb1f7e74cd6a7"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/RmtSymbol.cs",
+      "sha256": "8f53249977b2f8ce326484f435997c8fb2b4baac02bc01cf7b35e74ebf097aa9"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/RmtSymbols.cs",
+      "sha256": "61d67e1b1d9ca0e1c996bec4c547ff20eaaa57cdc78fd87c8c019f9bf3ccb462"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/RmtUtils.cs",
+      "sha256": "78be909971fc012a896a2b180dee7dcba0840cd3f889b668dc19867ba005dc3d"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitChannelSettings.cs",
+      "sha256": "9ce50c71f84b700b8df9f9ba85a37795ff250704c671684ff529fb70e56ef2ee"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitSyncManager.cs",
+      "sha256": "c59bd719f7e08bc4d02d5633b8ec2090e96a5f6bb723dfcacdea88440ce1723d"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitterChannel.cs",
+      "sha256": "0bb44eb8b32f20dc96be22ca161ac293c5767829f3f9f424357bfa2e6817c4f7"
+    },
+    {
+      "path": "nanoFramework.Hardware.Esp32.Rmt/TransmitterEncodedChannel.cs",
+      "sha256": "204aa6a1fbbc920adab931c613b55cf003fdaf4eb4c43fc14f4f15f40d06db3a"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "6cd9d0817126af9072b953257ead45e9ea253a3656bdd227173d9969b48ec041"
+    }
+  ]
+}

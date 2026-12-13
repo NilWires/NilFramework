@@ -1,0 +1,25 @@
+<Project>
+  <!-- Graphics, first step: the types of nanoFramework.Graphics.Core, the graphic drivers (command tables of display
+       controllers) and DisplayControl for SPI displays. Bitmap, Font and the Presentation layer are not part of it. -->
+  <PropertyGroup><NoWarn>$(NoWarn);CS0436</NoWarn></PropertyGroup>
+  <!-- NilFrameworkDisplayDriver: the driver DisplayControl uses when ScreenConfiguration names none:
+       Ili9341, Ili9342, St7735, St7789 or Gc9A01. -->
+  <PropertyGroup Condition="'$(NilFrameworkDisplayDriver)' != ''">
+    <DefineConstants>$(DefineConstants);NILFRAMEWORK_DISPLAY_$(NilFrameworkDisplayDriver.ToUpperInvariant())</DefineConstants>
+  </PropertyGroup>
+  <Target Name="NilFrameworkDisplayDriverKnown" BeforeTargets="CoreCompile" Condition="'$(NilFrameworkDisplayDriver)' != '' and !$([System.Text.RegularExpressions.Regex]::IsMatch('$(NilFrameworkDisplayDriver)', '^(?i)(Ili9341|Ili9342|St7735|St7789|Gc9A01)$'))">
+    <Error Text="NilFrameworkDisplayDriver '$(NilFrameworkDisplayDriver)' is not one of Ili9341, Ili9342, St7735, St7789, Gc9A01." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)core/Drawing/*.cs" Link="NilFramework/Graphics/Drawing/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)core/UI/*.cs" Link="NilFramework/Graphics/UI/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)primitive/*.cs" Link="NilFramework/Graphics/Primitive/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)drivers/*.cs" Link="NilFramework/Graphics/Drivers/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)DisplayControl.cs;$(MSBuildThisFileDirectory)Bitmap.cs;$(MSBuildThisFileDirectory)Font.cs;$(MSBuildThisFileDirectory)JpegDecoder.cs;$(MSBuildThisFileDirectory)GifDecoder.cs;$(MSBuildThisFileDirectory)MathInternal.cs" Link="NilFramework/Graphics/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- NilFrameworkPresentation: the windows, controls, input and dispatcher of nanoFramework.Graphics on top of the above. -->
+  <ItemGroup Condition="'$(NilFrameworkPresentation)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)events/*.cs" Link="NilFramework/Graphics/Events/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)presentation/**/*.cs" Link="NilFramework/Graphics/Presentation/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

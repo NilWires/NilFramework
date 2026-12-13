@@ -1,0 +1,124 @@
+/* Generated SDK BSP. Board configuration owns clocks, pins, DMA and IRQs.
+   No managed entry from an ISR; GPIO edges enter the native bounded queue. */
+#include "board_config.h"
+#include "nilframework_stm32_hal.h"
+@DECLARATIONS@
+@CONFIG@
+@BUS_MAP@
+static volatile int board_state;
+
+#if HX_BOARD_HAS_SPI || HX_BOARD_HAS_I2C
+static HAL_StatusTypeDef board_dma_setup(DMA_HandleTypeDef *h,DMA_Channel_TypeDef *channel,uint32_t request,uint32_t direction)
+{
+    h->Instance=channel;h->Init.Request=request;h->Init.Direction=direction;
+    h->Init.PeriphInc=DMA_PINC_DISABLE;h->Init.MemInc=DMA_MINC_ENABLE;
+    h->Init.PeriphDataAlignment=DMA_PDATAALIGN_BYTE;h->Init.MemDataAlignment=DMA_MDATAALIGN_BYTE;
+    h->Init.Mode=DMA_NORMAL;h->Init.Priority=DMA_PRIORITY_LOW;
+    return HAL_DMA_Init(h);
+}
+#endif
+static int board_dma_cleanup(void)
+{
+    int failed=0;
+@DMA_DEINIT@
+    return failed;
+}
+int hex_board_init(void)
+{
+    if(board_state)return board_state==1?HX_BUSY:HX_CLEANUP;
+    if(hex_gpio_count()>0)return HX_BUSY;
+    board_state=-1;
+    if(HAL_Init()!=HAL_OK)return HX_IO;
+    RCC_OscInitTypeDef oscillator={0};RCC_ClkInitTypeDef clocks={0};
+    oscillator.OscillatorType=RCC_OSCILLATORTYPE_HSI;oscillator.HSIState=RCC_HSI_ON;
+    oscillator.HSICalibrationValue=RCC_HSICALIBRATION_DEFAULT;oscillator.PLL.PLLState=RCC_PLL_NONE;
+    if(HAL_RCC_OscConfig(&oscillator)!=HAL_OK)return HX_IO;
+    clocks.ClockType=RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK|RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+    clocks.SYSCLKSource=RCC_SYSCLKSOURCE_HSI;clocks.AHBCLKDivider=RCC_SYSCLK_DIV1;
+    clocks.APB1CLKDivider=RCC_HCLK_DIV1;clocks.APB2CLKDivider=RCC_HCLK_DIV1;
+    if(HAL_RCC_ClockConfig(&clocks,FLASH_LATENCY_0)!=HAL_OK || SystemCoreClock!=HX_BOARD_CLOCK_HZ || HAL_RCC_GetPCLK2Freq()!=HX_BOARD_CLOCK_HZ)return HX_IO;
+    __HAL_RCC_SYSCFG_CLK_ENABLE();
+    __HAL_RCC_PWR_CLK_ENABLE();HAL_PWREx_DisableUCPDDeadBattery();
+@GPIO_CLOCKS@
+#if HX_BOARD_HAS_I2C
+    RCC_PeriphCLKInitTypeDef kernel={0};kernel.PeriphClockSelection=RCC_PERIPHCLK_I2C1;kernel.I2c1ClockSelection=RCC_I2C1CLKSOURCE_HSI;
+    if(HAL_RCCEx_PeriphCLKConfig(&kernel)!=HAL_OK)return HX_IO;
+#endif
+#if HX_BOARD_HAS_SPI || HX_BOARD_HAS_I2C
+    __HAL_RCC_DMAMUX1_CLK_ENABLE();__HAL_RCC_DMA1_CLK_ENABLE();
+@DMA_INIT@
+#endif
+    if(hex_port_init(&hex_board_devices_config))goto failed;
+    CoreDebug->DEMCR|=CoreDebug_DEMCR_TRCENA_Msk;DWT->CTRL|=DWT_CTRL_CYCCNTENA_Msk;
+    __DMB();board_state=1;
+@IRQ_ENABLE@
+    return 0;
+failed:
+    return board_dma_cleanup()?HX_CLEANUP:HX_IO;
+}
+int hex_board_deinit(void)
+{
+    if(board_state!=1)return HX_CLEANUP;
+    int status=hex_port_deinit();if(status)return status;
+    board_state=-1;__DMB();
+@IRQ_DISABLE@
+#if HX_BOARD_HAS_SPI
+    if(board_spi1.State!=HAL_SPI_STATE_RESET && HAL_SPI_DeInit(&board_spi1)!=HAL_OK)return HX_CLEANUP;
+#endif
+#if HX_BOARD_HAS_I2C
+    if(board_i2c1.State!=HAL_I2C_STATE_RESET && HAL_I2C_DeInit(&board_i2c1)!=HAL_OK)return HX_CLEANUP;
+#endif
+    if(board_dma_cleanup())return HX_CLEANUP;
+    board_state=0;return 0;
+}
+#if HX_BOARD_HAS_SPI
+void HAL_SPI_MspInit(SPI_HandleTypeDef *h)
+{
+    if(h!=&board_spi1)return;
+    __HAL_RCC_SPI1_CLK_ENABLE();__HAL_RCC_SPI1_FORCE_RESET();__HAL_RCC_SPI1_RELEASE_RESET();
+    GPIO_InitTypeDef g={0};g.Mode=GPIO_MODE_AF_PP;g.Pull=GPIO_NOPULL;g.Speed=GPIO_SPEED_FREQ_VERY_HIGH;
+@SPI_GPIO_INIT@
+    __HAL_LINKDMA(h,hdmatx,board_spi_tx);__HAL_LINKDMA(h,hdmarx,board_spi_rx);
+    HAL_NVIC_ClearPendingIRQ(SPI1_IRQn);HAL_NVIC_EnableIRQ(SPI1_IRQn);
+}
+void HAL_SPI_MspDeInit(SPI_HandleTypeDef *h)
+{
+    if(h!=&board_spi1)return;
+    HAL_NVIC_DisableIRQ(SPI1_IRQn);__HAL_RCC_SPI1_CLK_DISABLE();
+@SPI_GPIO_DEINIT@
+}
+#endif
+#if HX_BOARD_HAS_I2C
+void HAL_I2C_MspInit(I2C_HandleTypeDef *h)
+{
+    if(h!=&board_i2c1)return;
+    __HAL_RCC_I2C1_CLK_ENABLE();__HAL_RCC_I2C1_FORCE_RESET();__HAL_RCC_I2C1_RELEASE_RESET();
+    GPIO_InitTypeDef g={0};g.Mode=GPIO_MODE_AF_OD;g.Pull=GPIO_PULLUP;g.Speed=GPIO_SPEED_FREQ_VERY_HIGH;
+@I2C_GPIO_INIT@
+    __HAL_LINKDMA(h,hdmatx,board_i2c_tx);__HAL_LINKDMA(h,hdmarx,board_i2c_rx);
+    HAL_NVIC_ClearPendingIRQ(I2C1_EV_IRQn);HAL_NVIC_ClearPendingIRQ(I2C1_ER_IRQn);
+    HAL_NVIC_EnableIRQ(I2C1_EV_IRQn);HAL_NVIC_EnableIRQ(I2C1_ER_IRQn);
+}
+void HAL_I2C_MspDeInit(I2C_HandleTypeDef *h)
+{
+    if(h!=&board_i2c1)return;
+    HAL_NVIC_DisableIRQ(I2C1_EV_IRQn);HAL_NVIC_DisableIRQ(I2C1_ER_IRQn);__HAL_RCC_I2C1_CLK_DISABLE();
+@I2C_GPIO_DEINIT@
+}
+#endif
+void HAL_GPIO_EXTI_Callback(uint16_t pins){if(board_state==1)hex_stm32_gpio_exti(pins);}
+void SysTick_Handler(void){HAL_IncTick();}
+@IRQ_HANDLERS@
+int32_t hex_stm32_delay_us(int32_t microseconds,int32_t allow_yield)
+{
+    /* Bare metal has no second managed task to schedule. Counter-based waits
+       use the configured CPU clock; physical HSI accuracy is not calibrated here. */
+    (void)allow_yield;
+    if(microseconds<0 || __get_IPSR() || __get_PRIMASK())return HX_ARGUMENT;
+    if(board_state!=1 || SystemCoreClock!=HX_BOARD_CLOCK_HZ || !(DWT->CTRL&DWT_CTRL_CYCCNTENA_Msk))return HX_UNSUPPORTED;
+    uint32_t left=(uint32_t)microseconds;
+    while(left){uint32_t part=left>1000000u?1000000u:left;uint32_t cycles=part*(HX_BOARD_CLOCK_HZ/1000000u);uint32_t start=DWT->CYCCNT;
+        while((uint32_t)(DWT->CYCCNT-start)<cycles){}
+        left-=part;}
+    return 0;
+}

@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "repository": "nanoframework/Windows.Storage",
+  "commit": "640aa8c65c78f4497346154f4554d3b09c044ccb",
+  "tag": "v1.5.62",
+  "purpose": "Inspected event API reference; independent native queue/scheduler-backed implementation",
+  "files": [
+    {
+      "path": "Windows.Storage/StorageEventManager.cs",
+      "sha256": "92b1010057777867872301f6b4bcc7ae729d0eb20c122e1667f07ba40f51f4f9"
+    },
+    {
+      "path": "Windows.Storage/RemovableDeviceEventArgs.cs",
+      "sha256": "348de9b2f2ebed4561baf118a05d7b0404f46ec54faa86f9557bf7bd25727527"
+    }
+  ]
+}

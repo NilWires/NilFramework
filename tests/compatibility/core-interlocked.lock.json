@@ -1,0 +1,16 @@
+{
+  "repository": "nanoframework/CoreLibrary",
+  "commit": "fb10709f87d6ec9044c491c70926d58ba1f70f86",
+  "path": "Tests/NFUnitTestThread/UnitTestInterlocTests.cs",
+  "sha256": "7a88a99303085705451adf00774045a730c85b76f0bceb413a4630fef409d8ed",
+  "methods": [
+    {
+      "name": "Interlocked3_Exchange_Boundary_Test",
+      "normalizedMemberSha256": "0f9063d4d27b16f12eb1e3f19afb65048d49f79eff986254e768032eef4e6903"
+    },
+    {
+      "name": "Interlocked4_CompareExchange_Boundary_Test",
+      "normalizedMemberSha256": "429dd272949911516d6e83161425d11790545c3fa58f4025eacb52bf538be1a6"
+    }
+  ]
+}

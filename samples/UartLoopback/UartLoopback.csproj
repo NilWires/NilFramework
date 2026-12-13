@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <NilFrameworkRoot Condition="'$(NilFrameworkRoot)' == ''">$(MSBuildThisFileDirectory)../..</NilFrameworkRoot>
+    <NilFrameworkOutputName>UartLoopback</NilFrameworkOutputName>
+    <NilFrameworkEntryPoint>NilFramework.Samples.UartLoopback.Program.Run</NilFrameworkEntryPoint>
+    <NilFrameworkExpectedResult>255</NilFrameworkExpectedResult>
+    <NilFrameworkHeapBytes>8192</NilFrameworkHeapBytes>
+    <NilFrameworkStackBytes>8192</NilFrameworkStackBytes>
+    <NilFrameworkStressGc>true</NilFrameworkStressGc>
+    <NilFrameworkPlatform>STM32</NilFrameworkPlatform>
+    <NilFrameworkTarget>model-arm</NilFrameworkTarget>
+    <RestoreSources>$(NilFrameworkFrameworkFeed)</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NilFramework.Framework.STM32" Version="0.1.0-preview.108.pins" />
+  </ItemGroup>
+  <Import Project="$(NilFrameworkRoot)/sdk/NilFramework.Native.targets" />
+</Project>

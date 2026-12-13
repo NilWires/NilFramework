@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><DebugType>portable</DebugType>
+    <NilFrameworkEntryPoint>NilFrameworkUserApp.Program.Main</NilFrameworkEntryPoint>
+    <NilFrameworkOutputName>NilFrameworkApp</NilFrameworkOutputName>
+    <NilFrameworkTarget Condition="'$(NilFrameworkTarget)' == ''">model-arm</NilFrameworkTarget>
+    <NilFrameworkExpectedResult>42</NilFrameworkExpectedResult><NilFrameworkStressGc>true</NilFrameworkStressGc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(NilFrameworkRoot)/framework/interop/NativeCallback.cs" /><Compile Include="$(NilFrameworkRoot)/framework/interop/NativeMarshalling.cs" />
+    <NilFrameworkNativeSource Include="driver.c;driver.cpp" />
+  </ItemGroup>
+  <Import Project="$(NilFrameworkRoot)/sdk/NilFramework.Native.targets" />
+</Project>

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup><NilFrameworkStringAlgorithmsImported>true</NilFrameworkStringAlgorithmsImported></PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)StringAlgorithms.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)CompositeFormatting.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)IntegerFormat.cs;$(MSBuildThisFileDirectory)FloatingFormat.cs" /></ItemGroup>
+</Project>

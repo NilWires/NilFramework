@@ -1,0 +1,17 @@
+{
+  "scope": "Read-only behavior review; no interpreter/runtime implementation imported into NilFramework",
+  "repository": "https://github.com/nanoframework/nf-interpreter.git",
+  "commit": "5b8e6b1fbf9e70d882f3fc2e7688163d42ba9ed4",
+  "files": [
+    {
+      "path": "src/CLR/CorLib/corlib_native_System_Convert.cpp",
+      "sha256": "54a213a1156d6405784de035e6b07776f17cb3c445f49980b8acf2a14deb2180",
+      "bytes": 31356
+    },
+    {
+      "path": "src/CLR/CorLib/corlib_native_System_DateTime.cpp",
+      "sha256": "3fccbc713053c29a27b1c4c30644c812cd4db6366541d0525aad971f1255e42e",
+      "bytes": 8123
+    }
+  ]
+}

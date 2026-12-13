@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "rp2350b-uart-example",
+  "kind": "example",
+  "description": "UART application model for RP2350B: UART0 TX GPIO0, RX GPIO1; not a verified physical board pinout",
+  "chip": "RP2350", "package": "B", "crystalHz": 12000000,
+  "flashBytes": 2097152, "flashPart": "W25Q16JV",
+  "exposed": [0,1], "reserved": {}, "gpio": {}, "aliases": {},
+  "spi": [], "i2c": [],
+  "timeouts": {"spiUs":100000,"i2cUs":100000}
+}

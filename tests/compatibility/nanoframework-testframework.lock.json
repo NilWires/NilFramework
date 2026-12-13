@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scope": "nanoFramework TestFramework v3.0.80 assert and attribute sources; excludes reflection Helper, desktop adapter and runtime-reflection launcher",
+  "repositories": [
+    {
+      "id": "testframework",
+      "repository": "nanoframework/nanoFramework.TestFramework",
+      "commit": "7b25699acadd1726a2a54fe7db00f601d39eaaf3",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "source/TestFramework/Assert.AreEqual.cs",
+          "bytes": 15980,
+          "sha256": "869badcc6327b1d74e26cbb60bcd30c9b97aea75e05c1a96d1aa7c6082ac9814"
+        },
+        {
+          "path": "source/TestFramework/Assert.AreNotEqual.cs",
+          "bytes": 16684,
+          "sha256": "87850c46f746d699c8105b13ecdec5d71d5a2b63f00ea1b4bcb8dde8e62f5556"
+        },
+        {
+          "path": "source/TestFramework/Assert.Obsolete.cs",
+          "bytes": 40113,
+          "sha256": "3018652ff30e40be2d547622bf654f5fc3ea9d35913ac2829d3561d2766a9acb"
+        },
+        {
+          "path": "source/TestFramework/Assert.cs",
+          "bytes": 18212,
+          "sha256": "3287fd91a3330d64fea77b34d28f12a8ccd8713184246b160b92b71e51074bc4"
+        },
+        {
+          "path": "source/TestFramework/CollectionAssert.cs",
+          "bytes": 7613,
+          "sha256": "7135654cdbd9a2ca853dab1e79e117b4405cc5ef15327262ee75743ed8db265c"
+        },
+        {
+          "path": "source/TestFramework/OutputHelper.cs",
+          "bytes": 861,
+          "sha256": "a4d912e8dc6659b9453345132fb365321ac0ad8671494cfcb1bb4240cf0022c5"
+        },
+        {
+          "path": "source/TestFramework/TestExtensions.cs",
+          "bytes": 4322,
+          "sha256": "a37413e7c433e7b47f2289a159492f46f551fcf542c5c7cb00fe1af52a5eb676"
+        },
+        {
+          "path": "source/TestFrameworkShared/AssertFailedException.cs",
+          "bytes": 1206,
+          "sha256": "381593cf37eeeaff45d5ec3aaf86db25a8699e62a59ae4ce34023d5fd5e00734"
+        },
+        {
+          "path": "source/TestFrameworkShared/CleanupAttribute.cs",
+          "bytes": 500,
+          "sha256": "04950a9efd03519c79c2f0a3cc1e7621ebf4922d4aabab87c4d6fbc665a196a6"
+        },
+        {
+          "path": "source/TestFrameworkShared/DataRowAttribute.cs",
+          "bytes": 1501,
+          "sha256": "2ae4b56a8b10f483904e5dd7805e72687c941127e10eae539328ef3c8329e77f"
+        },
+        {
+          "path": "source/TestFrameworkShared/SetupAttribute.cs",
+          "bytes": 514,
+          "sha256": "8682f5ece75c40f4f600baf5bfb5cde9cb22947ec4381c22320e50ba15ff2aeb"
+        },
+        {
+          "path": "source/TestFrameworkShared/SkipTestException.cs",
+          "bytes": 890,
+          "sha256": "16ac14b50a008254f72e5f0015b14a2c57daea63c5f7b419f2f3dffc57bc9ab4"
+        },
+        {
+          "path": "source/TestFrameworkShared/TestClassAttribute.cs",
+          "bytes": 1121,
+          "sha256": "b8461ea1316315fbd8c9dd7e14b0e06ee994d9ba07fb846f8f5786bae60549c3"
+        },
+        {
+          "path": "source/TestFrameworkShared/TestMethodAttribute.cs",
+          "bytes": 400,
+          "sha256": "b9020cdba6324e28af3a85b05be4464917a94cde42e5166c76dc863aa6cf3cd6"
+        }
+      ]
+    }
+  ]
+}

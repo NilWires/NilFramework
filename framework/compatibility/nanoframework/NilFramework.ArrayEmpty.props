@@ -1,0 +1,1 @@
+<Project><PropertyGroup><NilFrameworkArrayEmptyImported>true</NilFrameworkArrayEmptyImported></PropertyGroup><ItemGroup><Compile Include="$(MSBuildThisFileDirectory)ArrayEmpty.cs" /></ItemGroup></Project>

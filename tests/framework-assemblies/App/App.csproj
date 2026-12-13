@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><NilFrameworkEntryPoint>FrameworkConsumer.Program.Run</NilFrameworkEntryPoint><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult><NilFrameworkMaxMethods>320</NilFrameworkMaxMethods><NilFrameworkHeapBytes>65536</NilFrameworkHeapBytes><NilFrameworkStressGc>true</NilFrameworkStressGc></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../LibraryA/LibraryA.csproj" /><ProjectReference Include="../LibraryB/LibraryB.csproj" /><NilFrameworkNativeSource Include="Model.c" /></ItemGroup>
+  <Import Project="../../../sdk/NilFramework.Native.targets" />
+</Project>

@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <NilFrameworkPlatform Condition="'$(NilFrameworkPlatform)' == ''">RP2354</NilFrameworkPlatform>
+    <NilFrameworkEspTarget Condition="'$(NilFrameworkEspTarget)' == ''">esp32c3</NilFrameworkEspTarget>
+    <DefineConstants Condition="'$(NilFrameworkPlatform)' == 'ESP32' And '$(NilFrameworkEspTarget)' == 'esp32c6'">$(DefineConstants);NILFRAMEWORK_ESP32_C6</DefineConstants>
+    <NilFrameworkBackend Condition="'$(NilFrameworkBackend)' == ''">Native</NilFrameworkBackend>
+    <DefineConstants>$(DefineConstants);NILFRAMEWORK_$(NilFrameworkPlatform)</DefineConstants>
+    <!-- Set by the firmware build of a board whose platform provides hex_console_write. CPU models and host builds do not have it. -->
+    <DefineConstants Condition="'$(NilFrameworkBoardConsole)' == 'true'">$(DefineConstants);NILFRAMEWORK_BOARD_CONSOLE</DefineConstants>
+    <DefineConstants Condition="'$(NilFrameworkBackend)' == 'Model'">$(DefineConstants);NILFRAMEWORK_MODEL;NILFRAMEWORK_MODEL_BACKEND</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)platforms/PlatformSelection.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)platforms/$(NilFrameworkPlatform)/Pins.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)interop/NativeCallback.cs" Link="NilFramework/Interop/NativeCallback.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)interop/NativeMarshalling.cs" Link="NilFramework/Interop/NativeMarshalling.cs" /></ItemGroup>
+  <Target Name="ValidateNilFrameworkPlatform" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NilFrameworkPlatform)' != 'RP2354' And '$(NilFrameworkPlatform)' != 'ESP32' And '$(NilFrameworkPlatform)' != 'STM32' And '$(NilFrameworkPlatform)' != 'NRF54L15'" Text="Unsupported NilFrameworkPlatform: $(NilFrameworkPlatform)" />
+    <Error Condition="'$(NilFrameworkPlatform)' == 'ESP32' And '$(NilFrameworkEspTarget)' != 'esp32c3' And '$(NilFrameworkEspTarget)' != 'esp32c6'" Text="Unsupported NilFrameworkEspTarget: $(NilFrameworkEspTarget)" />
+    <Error Condition="'$(NilFrameworkBackend)' != 'Native' And '$(NilFrameworkBackend)' != 'Model'" Text="Unsupported NilFrameworkBackend: $(NilFrameworkBackend)" />
+  </Target>
+</Project>

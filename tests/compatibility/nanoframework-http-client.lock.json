@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "scope": "HTTP client managed source module; excludes listener/WebSocketContext, shared Uri/HttpUtility and upstream build targets; explicit cooperative/disposal port",
+  "repositories": [
+    {
+      "id": "http-client",
+      "repository": "nanoframework/System.Net.Http",
+      "commit": "2d5871ad09dfb704573c3069da9f04268dc0523c",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/ByteArrayContent.cs",
+          "bytes": 3670,
+          "sha256": "d5cf10f3e5b56dc43c29203879b2db337e70d089c5451f9c92706d98adceeb82"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/ClientCertificateOption.cs",
+          "bytes": 749,
+          "sha256": "f64b9457d54ec46298eff68006bd843aed523f86c5c952d5cf3bd803390369f1"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HeaderDescriptor.cs",
+          "bytes": 1349,
+          "sha256": "c224b4050623cda53d8e5dcb6f65fffe01dfc5bad94f2f007978e6be86c5a64f"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpContentHeaders.cs",
+          "bytes": 2745,
+          "sha256": "f8a4d3cf4d61caea1e6fcd2a9a88df7ace434d6f81658790eb187f90d699d843"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpGeneralHeaders.cs",
+          "bytes": 707,
+          "sha256": "47b2834ff97a90c9b4e57e9002460c841cb987cd0fce5907459fb2171119ca00"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpHeaderType.cs",
+          "bytes": 535,
+          "sha256": "ce0f86a1436c7f981bc9a1c1ed4e5870e83052d56e568b5cdcfc7f3ad8d999e5"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpHeaders.cs",
+          "bytes": 2611,
+          "sha256": "3830156e6e2890fb0bee01c1d158935bbaede0d61365ba858bd7ad4e9c90f9ef"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpRequestHeaders.cs",
+          "bytes": 3021,
+          "sha256": "00d356b88651fff4af29413b183e459a226a30b1acccfc3b79a614742d7f5945"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/HttpResponseHeaders.cs",
+          "bytes": 435,
+          "sha256": "e1d57866b90d4644973fe4bf3e9ee4e9a6f2d1d62cec8db1b928fb6cff4edfcd"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/KnownHeader.cs",
+          "bytes": 927,
+          "sha256": "bb3a02b69e90657d3dc2e5abf18847f51df0b8806dcf9abaa2884a410ff52ef0"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/Headers/MediaTypeHeaderValue.cs",
+          "bytes": 4625,
+          "sha256": "583c1abf9233a753fb472c62061ebd8a4623665ed6dd1510418010f599ed0162"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpClient.cs",
+          "bytes": 24109,
+          "sha256": "1b25b00c067f870328d6775d92e87fb5baf057af821c86f5fdc473a865db6041"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpClientHandler.cs",
+          "bytes": 14568,
+          "sha256": "e62c3fd8027cf6e6492b9c757d4e6df227490439cf0ee73f61d078e21a993918"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpCompletionOption.cs",
+          "bytes": 893,
+          "sha256": "99a8f9769bd0406ea733a1192cc572b77bd0ceccabfbee948da310844c6f2dce"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpContent.cs",
+          "bytes": 7274,
+          "sha256": "b4903dd970ec0b539d063c9f7904a6744313b575c3f4274f33434198d26cfda8"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpMessageHandler.cs",
+          "bytes": 1869,
+          "sha256": "f6c317083debda517f55865348ea65a9519ee2a94be8d7cf085377ec4ede1e90"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpMessageInvoker.cs",
+          "bytes": 3193,
+          "sha256": "d20c57f9c173c0774dd30ad4d0bb009b5dc330b714622c567e4c5c933a53a0fc"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpMethod.cs",
+          "bytes": 3347,
+          "sha256": "e3de0197a1527b86395a17de450d796d4cc178d20766dea7563131d025b2911d"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpRequestException.cs",
+          "bytes": 1338,
+          "sha256": "d7a1c31373799bbc24e1c9ab452947dbe81161281a64da99f1289da31f7f698c"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpRequestMessage.cs",
+          "bytes": 5144,
+          "sha256": "9c36df328c2213ee0a2529905561297428b61d36a738d7567c4ef41633c6539d"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/HttpResponseMessage.cs",
+          "bytes": 6700,
+          "sha256": "58430bad09872fda825423082987ea0388a237791e25413f19a5536adcad28b3"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/ReadOnlyStream.cs",
+          "bytes": 4329,
+          "sha256": "ee888a1f9934433a2db50e3accca4482ca8c557e1a87103260516de881e8027c"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/StreamContent.cs",
+          "bytes": 5905,
+          "sha256": "98c6fee1b186a5e38a792e1d809134dca863e7dc8d33aa8b6d2bbd53eea67e00"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/StringContent.cs",
+          "bytes": 3406,
+          "sha256": "1c055303fda293c51f014839156502aa8085711db5d4ef85bfab1a80844cc181"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.AuthenticationType.cs",
+          "bytes": 603,
+          "sha256": "c3b292c38c4ca4332e92160095307fb88ee5ee7f7c426ffac3cc893d66fab1ed"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.Http.Constants.cs",
+          "bytes": 602,
+          "sha256": "e745534ae1962f077a6d16b4b7b973a70899a470729e096853993967acd825bc"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.HttpStatusCode.cs",
+          "bytes": 18725,
+          "sha256": "f209065ccd7c06a875095118b20c1a3f3060d98f4e46f42eb5154ecebb352593"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.HttpVersion.cs",
+          "bytes": 821,
+          "sha256": "3e48fe93417c44ee6dcb96f6ac8153284c01fb31fcf987808d4f975b657e56d6"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.HttpWebRequest.cs",
+          "bytes": 78775,
+          "sha256": "9ed8d562b6d99b55b45419fea153de1ee2fce64dec1bbd2acf99ede4af9c09c7"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.HttpWebResponse.cs",
+          "bytes": 12121,
+          "sha256": "bb02832a32f2ba64319972df3021bfb69c2dcb225941c1540e92cd8f1ba08844"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.IKnowWhenDone.cs",
+          "bytes": 574,
+          "sha256": "aa350d3d3ae8180ae564bf95bf198eae8a4444fdcb2a876a350710bb66171d2d"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.IWebRequestCreate.cs",
+          "bytes": 862,
+          "sha256": "830146a7b43f78b93a38687622b451aa130ea5d22c59574780e4f422fc57b3e7"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.Internal.WebRequestPrefixElement.cs",
+          "bytes": 490,
+          "sha256": "461abc8dcdcbd2704fe5e1da02971dd3b2254b024bc65f7e876d117d5e5d2c2f"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.Internal.cs",
+          "bytes": 14058,
+          "sha256": "585f01a4861150e8bf7e686da99d8da409bcafad0a47e31f9b3e057024ff097a"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.NetworkCredential.cs",
+          "bytes": 2591,
+          "sha256": "cee49a52033dc8fd8bcd640b034293295ec19a414bd5ff9e54a5a1b2b0b1d404"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.ProtocolViolationException.cs",
+          "bytes": 1057,
+          "sha256": "38de8b37ee9fef267b804a77a1c51d3a461f15f4e4ddffea9404a3a0b5879487"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.WebException.cs",
+          "bytes": 4108,
+          "sha256": "2cf21523b64dd4d12d45386c50022cf95e20a28ea7e1ab55b01d27406d7e9ec5"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.WebHeaders.cs",
+          "bytes": 25320,
+          "sha256": "2223ddd6a360b7a421c3359932c9f6bc493f54b0a416c43161801ba37b2af5bc"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.WebRequest.cs",
+          "bytes": 14057,
+          "sha256": "ae3f69ea72f1a5aaf8fb639949377cd8fd41862e32268558e0aaec587c9334d6"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.WebResponse.cs",
+          "bytes": 3989,
+          "sha256": "7401da72436b3c514170e299f7953cc5a6c295425bcbe9ce9dd3c1e6e980be81"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.WebStatus.cs",
+          "bytes": 2660,
+          "sha256": "45c0de7ade9a7fd8631a314a2728393510d1e27cc857e7a3843b663f37fe74aa"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._HeaderInfo.cs",
+          "bytes": 1101,
+          "sha256": "85e42670b7bea860b5726054dccb6bde736159e2eecaed9221339a9e91a4133d"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._HeaderInfoTable.cs",
+          "bytes": 8721,
+          "sha256": "b42a1302b87259dfbfc4499d41d2efd34802011a0b509f1a73663c7f0d70c8d4"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._HttpDateParse.cs",
+          "bytes": 16950,
+          "sha256": "ee9150845d826f21517e619042fb4547b0ea395c70596d0c0723af1b53f9d2d3"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._InputNetworkStreamWrapper.cs",
+          "bytes": 31567,
+          "sha256": "f1d45d259d8d5e8bb4898a2642e2262e375428b9dcca1d21a5d990ed616ddc1f"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._OutputNetworkStreamWrapper.cs",
+          "bytes": 9544,
+          "sha256": "80679149d872257d675ed8dd417b6101473edc4f63aeca93715398fd75aec58c"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net._ValidationHelper.cs",
+          "bytes": 3414,
+          "sha256": "35e207b828903b261267451fed845c816876e58c626993167caa103fb988f9eb"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.iwebproxy.cs",
+          "bytes": 1180,
+          "sha256": "f5180078051f28e717030dbf6324a716f366e18c36818241accbc1e9652d822d"
+        },
+        {
+          "path": "nanoFramework.System.Net.Http/Http/System.Net.webproxy.cs",
+          "bytes": 7908,
+          "sha256": "28f94636ff7ae16e615c78eee48b4a24e5656ff315c7ad65545c1dd0ce254c32"
+        }
+      ]
+    }
+  ]
+}

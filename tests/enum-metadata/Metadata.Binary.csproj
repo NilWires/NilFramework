@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><NilFrameworkOutputName>MetadataBinary</NilFrameworkOutputName>
+    <NilFrameworkEntryPoint>EnumMetadata.Cases.Names</NilFrameworkEntryPoint><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult>
+    <NilFrameworkStressGc>true</NilFrameworkStressGc><NilFrameworkHeapBytes>65536</NilFrameworkHeapBytes><RestoreSources>$(NilFrameworkFrameworkFeed)</RestoreSources><NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="NilFramework.Framework.RP2354" Version="0.1.0-preview.30" /></ItemGroup>
+  <Import Project="../../sdk/NilFramework.Native.targets" />
+</Project>

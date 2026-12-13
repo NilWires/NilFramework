@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="ILRepack.Lib" Version="2.0.48" /><None Update="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  <PropertyGroup>
+    <NilFrameworkTypeSystemRoot Condition="'$(NilFrameworkTypeSystemRoot)' == '' and '$(LOCALAPPDATA)' == ''">$(HOME)/.cache/NilFramework/dependencies/dotnet-typesystem-v10</NilFrameworkTypeSystemRoot>
+    <NilFrameworkTypeSystemRoot Condition="'$(NilFrameworkTypeSystemRoot)' == ''">$(LOCALAPPDATA)/NilFramework/dependencies/dotnet-typesystem-v10</NilFrameworkTypeSystemRoot>
+    <NilFrameworkPrepareTypeSystem Condition="'$(UpstreamTypeSystemLibrary)' == ''">true</NilFrameworkPrepareTypeSystem>
+    <UpstreamTypeSystemLibrary Condition="'$(UpstreamTypeSystemLibrary)' == ''">$(NilFrameworkTypeSystemRoot)/bin/Release/net10.0/NilFramework.Upstream.TypeSystem.dll</UpstreamTypeSystemLibrary>
+    <NilFrameworkPython Condition="'$(NilFrameworkPython)' == ''">python</NilFrameworkPython>
+    <NilFrameworkDotNetHost Condition="'$(NilFrameworkDotNetHost)' == '' and '$(DotNetHostPath)' != ''">$(DotNetHostPath)</NilFrameworkDotNetHost>
+    <NilFrameworkDotNetHost Condition="'$(NilFrameworkDotNetHost)' == ''">dotnet</NilFrameworkDotNetHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../NilFramework.DotNetResolver/Provider.cs" Link="DotNetResolver.cs" />
+    <Compile Include="../../experiments/DotNetTypeSystem/ResolverContext.cs" Link="ResolverContext.cs" />
+    <Reference Include="NilFramework.Upstream.TypeSystem"><HintPath>$(UpstreamTypeSystemLibrary)</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="PrepareTypeSystem" BeforeTargets="ResolveAssemblyReferences" Condition="'$(NilFrameworkPrepareTypeSystem)' == 'true'">
+    <Exec Command="&quot;$(NilFrameworkPython)&quot; &quot;$(MSBuildProjectDirectory)/../../tooling/prepare-dotnet-typesystem.py&quot; --output &quot;$(NilFrameworkTypeSystemRoot)&quot; --dotnet &quot;$(NilFrameworkDotNetHost)&quot;" />
+  </Target>
+  <Target Name="RequireTypeSystem" BeforeTargets="ResolveAssemblyReferences" DependsOnTargets="PrepareTypeSystem">
+    <Error Condition="!Exists('$(UpstreamTypeSystemLibrary)')" Text="Pinned host TypeSystem dependency is missing. Run prepare-dotnet-typesystem.py or set UpstreamTypeSystemLibrary." />
+  </Target>
+</Project>

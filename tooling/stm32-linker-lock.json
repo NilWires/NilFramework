@@ -1,0 +1,73 @@
+[
+  {
+    "chip": "G071RB",
+    "family": "G0",
+    "repository": "STMicroelectronics/STM32CubeG0",
+    "commit": "878a6fd8ad440c70ee32bc6d7ad526babb6e04f4",
+    "path": "Projects/NUCLEO-G071RB/Examples/GPIO/GPIO_IOToggle/STM32CubeIDE/STM32G071RBTX_FLASH.ld",
+    "sha256": "adc05cc8082b247f296d5305cbd82e6ff931c87cc6034bb8d5aa375218e799c0",
+    "bytes": 5034
+  },
+  {
+    "chip": "G431RB",
+    "family": "G4",
+    "repository": "STMicroelectronics/STM32CubeG4",
+    "commit": "d11b194a9f05d1b143d154771f3dbc282c8052a5",
+    "path": "Projects/NUCLEO-G431RB/Examples/GPIO/GPIO_IOToggle/STM32CubeIDE/STM32G431RBTX_FLASH.ld",
+    "sha256": "cc2360d203553613c6c8ad2fc03fc4a774723eea75d1ebf86b8bc3cb9c91eb00",
+    "bytes": 6530
+  },
+  {
+    "chip": "G491RE",
+    "family": "G4",
+    "repository": "STMicroelectronics/STM32CubeG4",
+    "commit": "d11b194a9f05d1b143d154771f3dbc282c8052a5",
+    "path": "Projects/NUCLEO-G491RE/Examples/GPIO/GPIO_IOToggle/STM32CubeIDE/STM32G491RETX_FLASH.ld",
+    "sha256": "5d1aeed5de82b1a5d0a2f626647ea1f606914cb10293f39a282eadfe1b0628ed",
+    "bytes": 5036
+  },
+  {
+    "chip": "H723ZG",
+    "family": "H7",
+    "repository": "STMicroelectronics/STM32CubeH7",
+    "commit": "4a358b8aad71369e1af744ad54e28235c578882f",
+    "path": "Projects/NUCLEO-H723ZG/Applications/FreeRTOS/FreeRTOS_Semaphore/STM32CubeIDE/STM32H723ZGTX_FLASH.ld",
+    "sha256": "25de17260f1586566de5b6a2cdf7d7f51fa8cf2f600acfb5c1fc8df18fa33103",
+    "bytes": 5146
+  },
+  {
+    "chip": "F412ZG",
+    "family": "F4",
+    "repository": "STMicroelectronics/STM32CubeF4",
+    "commit": "83778d5c95cb01695c7facbf095db3ab445532ea",
+    "path": "Projects/STM32F412ZG-Nucleo/Templates/STM32CubeIDE/STM32F412ZGJX_FLASH.ld",
+    "bytes": 5275,
+    "sha256": "87b9cb4ec96351fd2be91f0c583bcd935a1028e254874931a86cfe39034808f0",
+    "define": "STM32F412Zx",
+    "startup": "startup_stm32f412zx.s"
+  },
+  {
+    "chip": "F405RG",
+    "family": "F4",
+    "repository": "STMicroelectronics/STM32CubeF4",
+    "commit": "83778d5c95cb01695c7facbf095db3ab445532ea",
+    "path": "Projects/STM324xG_EVAL/Templates/STM32CubeIDE/STM32F407IGHX_FLASH.ld",
+    "bytes": 5827,
+    "sha256": "47e57d73e0cf9f5a640ae4ef89e4a5ecb1a6902cb879e7388e1451a557c00dcf",
+    "define": "STM32F405xx",
+    "startup": "startup_stm32f405xx.s",
+    "layoutCompatibility": "F407IG template memory geometry: 1 MiB Flash, 128 KiB main SRAM, 64 KiB CCM; F405 device/startup selected separately; CCM unused"
+  },
+  {
+    "chip": "H743VI",
+    "family": "H7",
+    "repository": "STMicroelectronics/STM32CubeH7",
+    "commit": "4a358b8aad71369e1af744ad54e28235c578882f",
+    "path": "Projects/NUCLEO-H743ZI/Templates/STM32CubeIDE/STM32H743ZITx_FLASH_DTCMRAM.ld",
+    "bytes": 5406,
+    "sha256": "942eb74c066151ca35faccf4388309c271410af12eeab884aee376c05df7b9b8",
+    "define": "STM32H743xx",
+    "startup": "startup_stm32h743xx.s",
+    "layoutCompatibility": "H743ZI template memory geometry: 2 MiB Flash; the same die as H743VI in another package; RAM window replaced by the board profile"
+  }
+]

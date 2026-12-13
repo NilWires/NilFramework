@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT; generated UnitsNet files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Bmxx80/Bme280.cs",
+          "bytes": 7068,
+          "sha256": "f8e0981476eb913a21a033ba9d007b81a8e7373f503131247751e55864f68387"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680.cs",
+          "bytes": 29969,
+          "sha256": "89ef62b60a26e044f837e0bf104f65b571d72f37b77a52b955b4ad5849438d12"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfile.cs",
+          "bytes": 1353,
+          "sha256": "f0de39123470a99b76ee9bc0114cd8b71eb635a848c05b755c5bcf476542c353"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfileConfig.cs",
+          "bytes": 2243,
+          "sha256": "284bf40bcf11637dee9d5596c145e225d1d981e29e0a6b5d7fd1532269f7cbb3"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680Mask.cs",
+          "bytes": 604,
+          "sha256": "7de81841a0d530fb36f3307d523c9b6d9d93e981c528c89a5e97bdb5f9105aff"
+        },
+        {
+          "path": "devices/Bmxx80/Bmp280.cs",
+          "bytes": 1678,
+          "sha256": "8a2879b0e9aafc53b1204214069e4a1d6413e0643992e6ab99e29029be634357"
+        },
+        {
+          "path": "devices/Bmxx80/Bmx280Base.cs",
+          "bytes": 12817,
+          "sha256": "905d3e09a6384f1577f2d36b68157f0145a7f2b54be55357ddf15da7f995bb54"
+        },
+        {
+          "path": "devices/Bmxx80/Bmxx80Base.cs",
+          "bytes": 13484,
+          "sha256": "6e7394bb36c6f9f411eb5f0ca14b6aa20b30ae34334b2ab528de9b6c83b48fbb"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bme280CalibrationData.cs",
+          "bytes": 1713,
+          "sha256": "0b0b0848360465e464a30f8212a474ed238675492cd819f2e661585e995ca43a"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bme680CalibrationData.cs",
+          "bytes": 4171,
+          "sha256": "532c8fa4e8af696fbbfb4c5ffc79f5de4a9c728a654cfbc0193fe8b3ae14fc11"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bmp280CalibrationData.cs",
+          "bytes": 1846,
+          "sha256": "96ea251c76ebac0cdf9859930a694a75d22d86daa2b11b9833621b24159bb3c1"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bmxx80CalibrationData.cs",
+          "bytes": 1116,
+          "sha256": "e5f88dce14fab04a7069cb8359a451d8b74594f4d2ae28bf37eada1eb2ddbb13"
+        },
+        {
+          "path": "devices/Bmxx80/DeviceStatus.cs",
+          "bytes": 839,
+          "sha256": "2a3d672280887ebc4cfe0e4bcc4be0571465035a3a4c6e8a730b30348e3329d0"
+        },
+        {
+          "path": "devices/Bmxx80/FilteringMode/Bme680FilteringMode.cs",
+          "bytes": 1221,
+          "sha256": "1e95a108e32500503b285dafdf81118ebe948258cd9e773ecfaa63b934a65822"
+        },
+        {
+          "path": "devices/Bmxx80/FilteringMode/Bmx280FilteringMode.cs",
+          "bytes": 1239,
+          "sha256": "c2d48dc4155e65a9c57ca69de9dad76911234c46c0f78bb131d52d994f19bbd8"
+        },
+        {
+          "path": "devices/Bmxx80/ListBme680HeaterProfileConfig.cs",
+          "bytes": 25152,
+          "sha256": "a7213d0267d34b158fc68236d671e87dd1ef3131e57b506ea2cdd6069b0b16ff"
+        },
+        {
+          "path": "devices/Bmxx80/PowerMode/Bme680PowerMode.cs",
+          "bytes": 856,
+          "sha256": "9d3febc4e48d7a95180b80f54732c3c70f23682f5781204ee5f4890fc0ddbcea"
+        },
+        {
+          "path": "devices/Bmxx80/PowerMode/Bmx280PowerMode.cs",
+          "bytes": 840,
+          "sha256": "0dd731fb2340e6eabb7a2749f732d92adf453907ac1dfab388184c38b7c40aaa"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bme280ReadResult.cs",
+          "bytes": 1685,
+          "sha256": "f6c44d583fc5ad22d060f25c984b5f11d143ef7e7fdb9c392fe490644403841e"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bme680ReadResult.cs",
+          "bytes": 2032,
+          "sha256": "46f5c7dcffa3ed4b2d72dd4a396a837893d809ff01b33ff3f4c5611adea07364"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bmp280ReadResult.cs",
+          "bytes": 1794,
+          "sha256": "ca5787ff9705ac2d5027168b4e43c82e3bc1ccf37976c80d52a60273e9846b34"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bme280Register.cs",
+          "bytes": 508,
+          "sha256": "6f3548420429bb6e13a3a53336c17becf1bffeee0eb0b39606ed39e416d85776"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bme680Register.cs",
+          "bytes": 1443,
+          "sha256": "9c10a6bb8080c6221ca4251ad8d277ec1383f818ea5fc487b5be055d689cbca2"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bmx280Register.cs",
+          "bytes": 723,
+          "sha256": "7b187ee8c09779d437cf0d925bf39d18fb5b6223bbe49aa3e4f4f8cd34fbda29"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bmxx80Register.cs",
+          "bytes": 359,
+          "sha256": "4c9d0449b4f8383d7386287cb9f97cf682864a24041941560fd6ea4e44feba4a"
+        },
+        {
+          "path": "devices/Bmxx80/Sampling.cs",
+          "bytes": 1016,
+          "sha256": "7eaf7658263ce244fff2bcaf6da6dd34b375c9da4212e468ba8ed16f2888aa64"
+        },
+        {
+          "path": "devices/Bmxx80/StandbyTime.cs",
+          "bytes": 1124,
+          "sha256": "4e8c8a30800c67823a39d09e5c20744b85601c8d8c8f3bece7bbce2d2c572b66"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/BinaryPrimitives.cs",
+          "bytes": 27214,
+          "sha256": "1a7f1f1e4be0a84143aa9d137daf8fb78bd62727578a96701bff119559959a03"
+        },
+        {
+          "path": "devices/System.Device.Model/CommandAttribute.cs",
+          "bytes": 1702,
+          "sha256": "c9d0769d1389c9a4feda9a9fe435906e4777cb567ae7e04898ff0971727add5f"
+        },
+        {
+          "path": "devices/System.Device.Model/ComponentAttribute.cs",
+          "bytes": 1076,
+          "sha256": "4f19ed4eecf8857b16e9e2b950fdedc7703e8b3bdd49333053f61649e6a8ff8e"
+        },
+        {
+          "path": "devices/System.Device.Model/InterfaceAttribute.cs",
+          "bytes": 846,
+          "sha256": "d7e3cf1ba3c5e7e3d852b2974d271c6b3f983e0175d416d9f6d83910bb57dd4c"
+        },
+        {
+          "path": "devices/System.Device.Model/PropertyAttribute.cs",
+          "bytes": 1796,
+          "sha256": "b070b5e6f8cedd69d0c81d1ef65ac7e8099a735915d678c87759fc14f1fb922e"
+        },
+        {
+          "path": "devices/System.Device.Model/TelemetryAttribute.cs",
+          "bytes": 1997,
+          "sha256": "9c3989596052ae80b480ce1d694c04dde1bf8e81f2fc70676e226fda7f4e5201"
+        },
+        {
+          "path": "devices/WeatherHelper/WeatherHelper.cs",
+          "bytes": 20018,
+          "sha256": "9b26414da45b56a7d221469c94116476f6ff39d2769d4a3db0803f7095b11dc8"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT; generated UnitsNet files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Duration.g.cs",
+          "bytes": 13568,
+          "sha256": "c827cd890ec3b60e124214b205daff12f49ca3a5e960a000459691b6d705b647"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/ElectricResistance.g.cs",
+          "bytes": 11596,
+          "sha256": "179a70037daf193d7318f9036021b742032a149b8fba64765ed06a3590e6d2b9"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Length.g.cs",
+          "bytes": 31357,
+          "sha256": "f397bc08ea2756976d905589e6f79a1cce5bb1e93836f2cf6acae7b46cc6d6e4"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Pressure.g.cs",
+          "bytes": 41124,
+          "sha256": "20b7260e9027696244b0b1236ec0e112a4711e65ea6b534e22156961e8e8a757"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/RelativeHumidity.g.cs",
+          "bytes": 6463,
+          "sha256": "210dd8755f278378a9f19ffb8734d9a9b5cb4dcadddb250ec511954fd18c1519"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Temperature.g.cs",
+          "bytes": 12984,
+          "sha256": "8c1329d4c7b662b225516818453089120e66e51be676a3f65137338fa98ecb2b"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/DurationUnit.g.cs",
+          "bytes": 1509,
+          "sha256": "f25dbfaae3cc322a73b6333bdd224bf0e3ea4c01b0a369979578ae2910178069"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/ElectricResistanceUnit.g.cs",
+          "bytes": 1409,
+          "sha256": "fd6ee740a0281039eb531c6a19b5b9b7c48bd0ac7a7e4910a027a32bf06380c6"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/LengthUnit.g.cs",
+          "bytes": 8331,
+          "sha256": "6230460da34b1ef88dec2d03b61842ed1367b23cfe87e5a2dd8d8c1eaaad90c3"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/PressureUnit.g.cs",
+          "bytes": 6785,
+          "sha256": "8833ec262820f86e49be9fe9f8543a22183b76f38a50ce65e5c0bcbd78296dd3"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/RelativeHumidityUnit.g.cs",
+          "bytes": 1260,
+          "sha256": "4ec37df6116a938e9842a557271631f3fdfd96bc17bc395abf5b57989f7a247d"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/TemperatureUnit.g.cs",
+          "bytes": 1507,
+          "sha256": "3adf36eb6c92ac50b67742c7ebacc5d0225481c38025296df4909b250157f780"
+        }
+      ]
+    }
+  ]
+}

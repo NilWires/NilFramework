@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "rp2350b-analog-example",
+  "kind": "example",
+  "description": "ADC/PWM application model for RP2350B: ADC0 GPIO40, PWM GPIO2; not a verified physical board pinout",
+  "chip": "RP2350", "package": "B", "crystalHz": 12000000,
+  "flashBytes": 2097152, "flashPart": "W25Q16JV",
+  "exposed": [2,40], "reserved": {}, "gpio": {}, "aliases": {},
+  "spi": [], "i2c": [],
+  "timeouts": {"spiUs":100000,"i2cUs":100000}
+}

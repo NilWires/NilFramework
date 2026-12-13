@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <NilFrameworkReferenceProfileDirectory Condition="'$(NilFrameworkReferenceProfileDirectory)' == ''">$(MSBuildThisFileDirectory)../profile</NilFrameworkReferenceProfileDirectory>
+  </PropertyGroup>
+  <Target Name="NilFrameworkSelectReferenceProfile" BeforeTargets="CoreCompile">
+    <Error Condition="'$(TargetFramework)' != 'net10.0'" Text="This NilFramework binary reference profile requires net10.0." />
+    <Error Condition="'$(NilFrameworkCollectionsSourcesImported)' == 'true' Or '$(NilFrameworkNanoFrameworkSourcesImported)' == 'true'" Text="Do not mix source System.* profiles with NilFramework.Framework binary references." />
+    <Error Condition="!Exists('$(NilFrameworkReferenceProfileDirectory)/profile.json')" Text="NilFramework compile-time reference profile is missing; restore the matching NilFramework.Framework package." />
+    <GetFileHash Files="@(NilFrameworkFrameworkFile)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_NilFrameworkVerifiedFrameworkFile" />
+    </GetFileHash>
+    <Error Condition="'%(_NilFrameworkVerifiedFrameworkFile.FileHash)' != '%(_NilFrameworkVerifiedFrameworkFile.ExpectedHash)'" Text="NilFramework package file hash mismatch: %(_NilFrameworkVerifiedFrameworkFile.Identity)" />
+    <ItemGroup>
+      <_NilFrameworkDesktopReference Include="@(ReferencePathWithRefAssemblies)" Condition="Exists('$(NilFrameworkReferenceProfileDirectory)/%(Filename)%(Extension)')" />
+      <ReferencePathWithRefAssemblies Remove="@(_NilFrameworkDesktopReference)" />
+      <ReferencePathWithRefAssemblies Include="@(_NilFrameworkDesktopReference->'$(NilFrameworkReferenceProfileDirectory)/%(Filename)%(Extension)')">
+        <Private>false</Private>
+      </ReferencePathWithRefAssemblies>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,42 @@
+{
+  "legacy": {
+    "repository": "https://github.com/nanoframework/Windows.Storage",
+    "commit": "640aa8c65c78f4497346154f4554d3b09c044ccb"
+  },
+  "modern": {
+    "repository": "https://github.com/nanoframework/System.IO.FileSystem",
+    "commit": "f0956cf00a03ef58af2c7957a0c741e4e3db69cc"
+  },
+  "files": [
+    {
+      "source": "legacy",
+      "path": "Windows.Storage/StorageDevices.cs",
+      "sha256": "c2a53bfef6fcbebb0a4455d8aeeaab54b7490b5db3cb205a0c04b5f7bb3a58b9"
+    },
+    {
+      "source": "modern",
+      "path": "System.IO.FileSystem/nanoFramework/SDCard.cs",
+      "sha256": "0004d2ff639d7cbbfd0391da521bd1ba63d66b73e5e0d63b758f773b548112b6"
+    },
+    {
+      "source": "modern",
+      "path": "System.IO.FileSystem/nanoFramework/SDCardSpiParameters.cs",
+      "sha256": "d98ae792807144dad4c65f4e86f30f422ba53c59862eb5c9f7032026ebd45f3f"
+    },
+    {
+      "source": "modern",
+      "path": "System.IO.FileSystem/nanoFramework/SDCardMmcParameters.cs",
+      "sha256": "444ff5785bc9f47c57820670228ee1787642936a05248262dcd8572d5ec3bf09"
+    },
+    {
+      "source": "modern",
+      "path": "System.IO.FileSystem/nanoFramework/CardDetectParameters.cs",
+      "sha256": "b8004977d7ce91da1498e367b26731dc006e08c798ed0e7c33656843601a0321"
+    },
+    {
+      "source": "modern",
+      "path": "System.IO.FileSystem/nanoFramework/CardDetectChangedEventArgs.cs",
+      "sha256": "2f1ac48da43b8404f63b7fdc0a4451adba8f6eb20c27b98729f0ea9a4e5d0eb1"
+    }
+  ]
+}

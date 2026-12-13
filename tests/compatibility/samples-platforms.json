@@ -1,0 +1,7 @@
+{
+  "Archive/Windows.Devices.Pwm/PWM.nfproj": "STM32",
+  "samples/Hardware.Stm32/Stm32.BackupMemory/Stm32BackupMemory.nfproj": "STM32",
+  "samples/Hardware.Stm32/Stm32.PowerMode/Stm32.PowerMode.nfproj": "STM32",
+  "samples/Hardware.Stm32/Stm32.ReadDeviceIDs/Stm32.ReadDeviceIDs.nfproj": "STM32",
+  "samples/Hardware.Stm32/Stm32.TestAlarms/Stm32.TestAlarms.nfproj": "STM32"
+}

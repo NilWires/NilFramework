@@ -1,0 +1,1 @@
+using System;using System.Collections;public static class Join {static Array Select(ArrayList list,bool flag)=>list.ToArray(flag?typeof(string):typeof(object));public static int Run(){var list=new ArrayList();list.Add("one");if(!(Select(list,true) is string[]) || Select(list,false) is string[] || !(Select(list,false) is object[]))return 1;return 255;}}

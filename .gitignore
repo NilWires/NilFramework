@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.tools/
+artifacts/
+*.user
+**/nilframework.local.props
+samples/.vscode/settings.json
+__pycache__/
+
+samples/.vscode/tasks.json
+samples/UartLoopback/NUCLEO-G491RE.code-workspace
+.vscode/settings.json

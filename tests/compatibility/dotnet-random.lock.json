@@ -1,0 +1,16 @@
+{
+  "repository": "dotnet/runtime",
+  "commit": "60629d14374c56f1cb51819049ad1fa529307f8d",
+  "files": [
+    {
+      "path": "src/libraries/System.Private.CoreLib/src/System/Random.CompatImpl.cs",
+      "sha256": "eefcd7de2ac1baee18c2145701a94fb45c6b45eb5b906416267c3a5a13e76477"
+    },
+    {
+      "path": "LICENSE.TXT",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+    }
+  ],
+  "scope": "adapted CompatPrng and seeded scalar/byte-array API; default seed is noncryptographic clock plus per-context serial, not OS entropy",
+  "schemaVersion": 1
+}

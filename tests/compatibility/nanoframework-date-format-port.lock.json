@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/nanoframework/CoreLibrary.git",
+  "commit": "fb10709f87d6ec9044c491c70926d58ba1f70f86",
+  "scope": "Managed invariant formatting port; no interpreter native implementation copied",
+  "files": [
+    {
+      "path": "nanoFramework.CoreLibrary/System/Globalization/DateTimeFormat.cs",
+      "upstreamSha256": "f74d1478c88944b05cd82624361ab69ff1a8536220a63af068b4644abd1c0353",
+      "target": "framework/compatibility/nanoframework/DateTimeFormat.cs",
+      "compiledSha256": "03ae614546e74025e61c9782f3ecc6ddd217ffef2680d821623cf18b72a02d9b",
+      "adjustments": [
+        "Replace the only native digit formatter with managed decimal padding.",
+        "Use the existing TimeSpan tick constant; DateTime layout is unchanged.",
+        "Use explicit one-character string construction at two concatenation sites to avoid desktop ReadOnlySpan lowering.",
+        "Use FormatException for invalid formats and unmatched quotes, preserving the established NilFramework/.NET error contract.",
+        "Normalize trailing comment whitespace; no executable statement changes."
+      ]
+    },
+    {
+      "path": "nanoFramework.CoreLibrary/System/Globalization/DateTimeFormatInfo.cs",
+      "upstreamSha256": "e02138f7f5d2c96bac9056241653875217a545555f02e652fb7daedec619d6d5",
+      "target": "framework/compatibility/nanoframework/DateTimeFormatInfo.cs",
+      "compiledSha256": "f3611d4d2501064d374653338db5e9efe1d5a477eca899ce3f5d9f69209519e7",
+      "adjustments": [
+        "Normalize trailing comment whitespace; no executable statement changes."
+      ]
+    },
+    {
+      "path": "nanoFramework.CoreLibrary/System/Globalization/NumberFormatInfo.cs",
+      "upstreamSha256": "c46a06a94cf39fe5f03b9b2ec17067a9b483818a6eb86fa37c274fe2af1893d2",
+      "target": "framework/compatibility/nanoframework/NumberFormatInfo.cs",
+      "compiledSha256": "3679262762a0c1ab84c9902bcf2a6a2d4a695afe3c528202f679a54ffccbab4f",
+      "adjustments": [
+        "Return a defensive NumberGroupSizes copy, preserving the invariant read-only culture policy."
+      ]
+    }
+  ],
+  "compiledContentNormalization": "CRLF-to-LF; UTF-8 bytes otherwise unchanged"
+}

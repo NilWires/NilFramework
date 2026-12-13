@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "zephyrVersion": "4.2.0",
+  "board": "nrf54l15dk/nrf54l15/cpuapp",
+  "repositories": [
+    {"path":"zephyr","commit":"413b789deb391d3a37d06b463288a5fe765ee57e","url":"https://github.com/zephyrproject-rtos/zephyr"},
+    {"path":"modules/hal/cmsis","commit":"512cc7e895e8491696b61f7ba8066b4a182569b8","url":"https://github.com/zephyrproject-rtos/cmsis"},
+    {"path":"modules/hal/cmsis_6","commit":"06d952b6713a2ca41c9224a62075e4059402a151","url":"https://github.com/zephyrproject-rtos/CMSIS_6"},
+    {"path":"modules/hal/nordic","commit":"9587b1dcb83d24ab74e89837843a5f7d573f7059","url":"https://github.com/zephyrproject-rtos/hal_nordic"},
+    {"path":"modules/debug/segger","commit":"cf56b1d9c80f81a26e2ac5727c9cf177116a4692","url":"https://github.com/zephyrproject-rtos/segger"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "target": "model-arm",
+  "configuration": "Release",
+  "scope": "CoreCollections, standalone runtime, LLVM 20.1.8, ARM32 softfp; regression ceilings, not minimum MCU requirements",
+  "maximum": {
+    "storedImageBytes": 23000,
+    "staticRamBytes": 18000,
+    "reachableMethods": 40,
+    "constructedGenericTypes": 40,
+    "heapReservationBytes": 16384
+  }
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+    <AssemblyName>NilFramework.Framework</AssemblyName><AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <NilFrameworkCollections>true</NilFrameworkCollections><NilFrameworkTasks>true</NilFrameworkTasks>
+    <NilFrameworkDeviceTasks Condition="'$(NilFrameworkDeviceTasks)' == ''">false</NilFrameworkDeviceTasks><NoWarn>$(NoWarn);CS0436</NoWarn>
+    <DefineConstants>$(DefineConstants);NILFRAMEWORK_BINARY</DefineConstants>
+    <FrameworkSourceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</FrameworkSourceRoot>
+    <PathMap>$(FrameworkSourceRoot)=/_/NilFramework/framework,$(ArtifactsPath)=/_/artifacts</PathMap>
+  </PropertyGroup>
+  <Import Project="../compatibility/nanoframework/NilFramework.nanoFramework.props" />
+</Project>

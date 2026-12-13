@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/nanoframework/System.Net.git",
+  "commit": "a5c86761a5ebfa8e77003a721ac485bfcb4e5626",
+  "scope": "selected SslStream/source enum surface; explicit CA, TLS1.2 DNS client; no certificate store, mutual TLS or TLS server engine; negative BearSSL diagnostics are not mbedTLS verify flags",
+  "files": [
+    {
+      "path": "nanoFramework.System.Net/Security/SslStream.cs",
+      "sha256": "5462fc53698a2efeb4de06821fe2b40d19d89e1b7ce63350f9c69c696234480b"
+    },
+    {
+      "path": "nanoFramework.System.Net/Security/NetworkSecurity.cs",
+      "sha256": "ba7cb1d29f87e86642bda3423d7c76367a037fa16b68e2eafe0693a89658a801"
+    },
+    {
+      "path": "nanoFramework.System.Net/Security/SslError.cs",
+      "sha256": "821481762b42da5e76537372a7df636557c7968243af26869c62439eee1c1cad"
+    }
+  ]
+}

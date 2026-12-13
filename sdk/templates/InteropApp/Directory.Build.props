@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup><NilFrameworkRoot Condition="'$(NilFrameworkRoot)' == ''">$(NILFRAMEWORK_SDK_ROOT)</NilFrameworkRoot></PropertyGroup>
+  <Import Project="nilframework.local.props" Condition="Exists('nilframework.local.props') And '$(NilFrameworkRoot)' == ''" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <NilFrameworkOutput Condition="'$(NilFrameworkOutput)' == ''">$(LOCALAPPDATA)/NilFramework/builds/$(MSBuildProjectName)/$(Configuration)</NilFrameworkOutput>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath Condition="'$(ArtifactsPath)' == ''">$(NilFrameworkOutput)/managed</ArtifactsPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,1 @@
+using System;using System.Collections;public static class Generic {static Array Convert<T>(ArrayList list)=>list.ToArray(typeof(T));public static int Run(){var list=new ArrayList();list.Add(17);list.Add(31);var values=(int[])Convert<int>(list);return values.Length==2 && values[0]==17 && values[1]==31?255:1;}}

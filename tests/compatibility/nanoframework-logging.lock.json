@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual managed Logging, Serial and Stream sources; explicit pinned revision substitution; no Syslog transport",
+  "repositories": [
+    {
+      "id": "logging",
+      "repository": "nanoframework/nanoFramework.Logging",
+      "commit": "3ab6680e5555d129ea4b56ec2b2853d83c63f3c9",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.Logging.Serial/SerialLogger.cs",
+          "bytes": 2221,
+          "sha256": "d84a07f2a5a60761e6b929d495504cff06a43be4ecaaa5b5efaa7d958a758bf3"
+        },
+        {
+          "path": "nanoFramework.Logging.Serial/SerialLoggerFactory.cs",
+          "bytes": 2193,
+          "sha256": "75d632a75e4374cb60674ff8f914462f74202dc3f25ff0df12e28b290ba11513"
+        },
+        {
+          "path": "nanoFramework.Logging.Stream/StreamLogger.cs",
+          "bytes": 2275,
+          "sha256": "74784fe4a88d943532d8f83a848492aa41d07591bc7f1f866f659b96d1674ca3"
+        },
+        {
+          "path": "nanoFramework.Logging.Stream/StreamLoggerFactory.cs",
+          "bytes": 1477,
+          "sha256": "14271b909284b6fa549ba3c557ff9f1ed67c576d49adee04e1483d95a9fa7b2f"
+        },
+        {
+          "path": "nanoFramework.Logging/DebugLogger.cs",
+          "bytes": 1798,
+          "sha256": "ea57865ee9ca31757868679b36e76beb02017be2385f524727a484f59b8d149e"
+        },
+        {
+          "path": "nanoFramework.Logging/DebugLoggerFactory.cs",
+          "bytes": 617,
+          "sha256": "065d2b610ff4a0e31038523e24cba6a466ce0a44b9a5305112487c9b6fab179b"
+        },
+        {
+          "path": "nanoFramework.Logging/EventId.cs",
+          "bytes": 2920,
+          "sha256": "cca10b142e1ac4d85aa1526ba858e2a1fa1aad0eb7c3196853c221d7f32e8f1a"
+        },
+        {
+          "path": "nanoFramework.Logging/ILogger.cs",
+          "bytes": 1214,
+          "sha256": "815fe9dcc0f71a2785beb262f0356e7aa5cf710ffe5d3bb751c907bada47fe0f"
+        },
+        {
+          "path": "nanoFramework.Logging/ILoggerFactory.cs",
+          "bytes": 761,
+          "sha256": "eb3cb474cd91fe5b7ba9209e648c0950c3250ee83df5901983f92ee5bc90e3b4"
+        },
+        {
+          "path": "nanoFramework.Logging/IMessageFormatter.cs",
+          "bytes": 798,
+          "sha256": "be6f1617d928a22bc55c25b1ba178f62fc20f8fb01dba4459303c4ce99fb64f4"
+        },
+        {
+          "path": "nanoFramework.Logging/LogDispatcher.cs",
+          "bytes": 2124,
+          "sha256": "03dba7603b6c70ec65855e2ce4b644c718efbcdb7dadde2f1873ecf8d01ff9c3"
+        },
+        {
+          "path": "nanoFramework.Logging/LogLevel.cs",
+          "bytes": 1893,
+          "sha256": "185e3c0c3165fd55c0389922ffdf2f769c83e29bf9c37b5100be5619d26e770d"
+        },
+        {
+          "path": "nanoFramework.Logging/LoggerExtensions.cs",
+          "bytes": 25248,
+          "sha256": "90577ed24a6d7e9a6ffc2432da1de9b532ff9b0d7d36391e1c06fc3b705d088b"
+        }
+      ]
+    }
+  ]
+}

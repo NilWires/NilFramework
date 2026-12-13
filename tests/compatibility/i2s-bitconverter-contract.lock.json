@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "scope": "selected I2S managed surface, ESP32 I2S pin function constants, scalar BitConverter; optional BSP required; no physical I2S validation",
+  "sources": [
+    {
+      "repository": "https://github.com/nanoframework/System.Device.I2s.git",
+      "commit": "65acf2be10c04e0c4863ba0d767f46f78ac60751",
+      "files": [
+        {
+          "path": "System.Device.I2s/I2sBitsPerSample.cs",
+          "sha256": "02dc3fafdce3ee396b1fc7912aac0fba70c502d11bb32ec666762ca8c447ff35"
+        },
+        {
+          "path": "System.Device.I2s/I2sChannelFormat.cs",
+          "sha256": "282a0da78563cfa42d656a9856dfd751011f685c163ba1acff437ae303865594"
+        },
+        {
+          "path": "System.Device.I2s/I2sCommunicationFormat.cs",
+          "sha256": "79d5a077f9e1314fcbf90298775a5710715537d3b8de5f144db2aada4cc1c474"
+        },
+        {
+          "path": "System.Device.I2s/I2sConnectionSettings.cs",
+          "sha256": "146ef81519ab0a351ef64e9c151f5ceaa9f022546b7eaeb992245ff00cdec040"
+        },
+        {
+          "path": "System.Device.I2s/I2sDevice.cs",
+          "sha256": "3344e950fab4e1d99370602dec73c4cd5f8107641268db645f2ab502a3714a52"
+        },
+        {
+          "path": "System.Device.I2s/I2sMode.cs",
+          "sha256": "f030634423a14dada34ef663edc4a3600a1c6b219c1197e856f9b1ff86446bbc"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/nanoframework/CoreLibrary.git",
+      "commit": "fb10709f87d6ec9044c491c70926d58ba1f70f86",
+      "files": [
+        {
+          "path": "nanoFramework.CoreLibrary/System/BitConverter.cs",
+          "sha256": "1beb8a2a5811420d0f41ca5afea1fe1e213a63682a0949d0ede298da25812950"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/nanoframework/nanoFramework.Hardware.Esp32.git",
+      "commit": "0848d91286a99df26eadd041c2626cc383500784",
+      "files": [
+        {
+          "path": "nanoFramework.Hardware.Esp32/DeviceTypePins.cs",
+          "sha256": "962b3840471b4a1a2b959bbb88299e249654c6b4fa104279ab528251753c37ca"
+        }
+      ]
+    }
+  ]
+}

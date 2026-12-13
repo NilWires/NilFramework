@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "RP2350",
+  "packages": {
+    "A": {
+      "gpioCount": 30
+    },
+    "B": {
+      "gpioCount": 48
+    }
+  },
+  "crystalHz": [
+    12000000
+  ],
+  "flashBytes": [
+    2097152,
+    4194304
+  ],
+  "pinmux": "rp2350-sdk-2.2.0",
+  "flashParts": {
+    "W25Q16JV": {
+      "bytes": 2097152,
+      "bootStage2": "W25Q080",
+      "spiClkDiv": 4
+    },
+    "PICO2_SDK": {
+      "bytes": 4194304,
+      "bootStage2": "W25Q080",
+      "spiClkDiv": 2
+    }
+  }
+}

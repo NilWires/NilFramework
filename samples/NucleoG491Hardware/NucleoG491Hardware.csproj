@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DebugType>portable</DebugType>
+    <NoWarn>0436</NoWarn>
+    <NilFrameworkRoot Condition="'$(NilFrameworkRoot)' == ''">$(MSBuildThisFileDirectory)../..</NilFrameworkRoot>
+    <NilFrameworkPlatform>STM32</NilFrameworkPlatform>
+    <NilFrameworkEntryPoint>G491Qualification.Program.Main</NilFrameworkEntryPoint>
+    <NilFrameworkOutputName>G491Qualification</NilFrameworkOutputName>
+    <NilFrameworkExpectedResult>255</NilFrameworkExpectedResult>
+    <NilFrameworkStressGc>true</NilFrameworkStressGc>
+    <NilFrameworkNativeCallbacks>true</NilFrameworkNativeCallbacks>
+    <NilFrameworkHeapBytes>16384</NilFrameworkHeapBytes>
+    <NilFrameworkStackBytes>12288</NilFrameworkStackBytes>
+    <NilFrameworkTasks>true</NilFrameworkTasks>
+    <NilFrameworkDeviceTasks>true</NilFrameworkDeviceTasks>
+    <QualificationTest Condition="'$(QualificationTest)' == ''">Led</QualificationTest>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Button'">$(DefineConstants);QUALIFY_BUTTON</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Uart'">$(DefineConstants);QUALIFY_UART</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Spi'">$(DefineConstants);QUALIFY_SPI</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Irq'">$(DefineConstants);QUALIFY_IRQ</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Analog'">$(DefineConstants);QUALIFY_ANALOG</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Recovery'">$(DefineConstants);QUALIFY_RECOVERY</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'I2c'">$(DefineConstants);QUALIFY_I2C</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Gy273'">$(DefineConstants);QUALIFY_GY273</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Soak'">$(DefineConstants);QUALIFY_SOAK</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Coexistence'">$(DefineConstants);QUALIFY_COEXISTENCE</DefineConstants>
+    <NilFrameworkMaxMethods Condition="'$(QualificationTest)' == 'Coexistence'">512</NilFrameworkMaxMethods>
+    <DefineConstants Condition="'$(QualificationTest)' == 'I2cfault'">$(DefineConstants);QUALIFY_I2CFAULT</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Loader'">$(DefineConstants);QUALIFY_LOADER</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Uarterror'">$(DefineConstants);QUALIFY_UARTERROR</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'I2cstuck'">$(DefineConstants);QUALIFY_I2CSTUCK</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Ads1115'">$(DefineConstants);QUALIFY_ADS1115</DefineConstants>
+    <DefineConstants Condition="'$(QualificationTest)' == 'Adsirq'">$(DefineConstants);QUALIFY_ADSIRQ</DefineConstants>
+  </PropertyGroup>
+  <Import Project="$(NilFrameworkRoot)/framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <ItemGroup><NilFrameworkNativeSource Include="trace.c" /></ItemGroup>
+  <Import Project="$(NilFrameworkRoot)/sdk/NilFramework.Native.targets" />
+</Project>

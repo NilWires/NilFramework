@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "stlink": {
+    "vid": "0483",
+    "pids": [
+      "3744",
+      "3748",
+      "374b",
+      "374d",
+      "374e",
+      "374f",
+      "3752",
+      "3753",
+      "3754",
+      "3755",
+      "3757"
+    ]
+  },
+  "boards": [
+    {
+      "id": "nucleo-g071rb",
+      "chip": "STM32G071RB",
+      "labels": [
+        "NOD_G071RB",
+        "NODE_G071RB"
+      ],
+      "verification": {
+        "family": "STM32G07x/G08x",
+        "deviceId": 1120,
+        "flashKiB": 128,
+        "cpuPart": 3168,
+        "idAddress": 1073829888,
+        "flashAddress": 536835552
+      }
+    },
+    {
+      "id": "nucleo-g491re",
+      "chip": "STM32G491RE",
+      "labels": [
+        "NOD_G491RE",
+        "NODE_G491RE"
+      ],
+      "verification": {
+        "family": "STM32G491/G4A1",
+        "deviceId": 1145,
+        "flashKiB": 512
+      }
+    },
+    {
+      "id": "nucleo-h723zg",
+      "chip": "STM32H723ZG",
+      "labels": [
+        "NOD_H723ZG",
+        "NODE_H723ZG"
+      ],
+      "verification": {
+        "family": "STM32H72x/H73x",
+        "deviceId": 1155,
+        "flashKiB": 1024,
+        "cpuPart": 3111,
+        "idAddress": 1543507968,
+        "flashAddress": 535947392
+      }
+    },
+    {
+      "id": "nucleo-f412zg",
+      "chip": "STM32F412ZG",
+      "labels": [
+        "NOD_F412ZG",
+        "NODE_F412ZG"
+      ],
+      "verification": {
+        "family": "STM32F412",
+        "deviceId": 1089,
+        "flashKiB": 1024,
+        "cpuPart": 3108,
+        "idAddress": 3758366720,
+        "flashAddress": 536836642
+      }
+    },
+    {
+      "id": "sparkfun-thing-plus-stm32",
+      "chip": "STM32F405RG",
+      "labels": [],
+      "verification": {
+        "family": "STM32F405/407",
+        "deviceId": 1043,
+        "flashKiB": 1024,
+        "cpuPart": 3108,
+        "idAddress": 3758366720,
+        "flashAddress": 536836642
+      }
+    },
+    {
+      "id": "stm32h743-dev",
+      "chip": "STM32H743VI",
+      "labels": [],
+      "verification": {
+        "family": "STM32H74x/H75x",
+        "deviceId": 1104,
+        "flashKiB": 2048,
+        "cpuPart": 3111,
+        "idAddress": 1543507968,
+        "flashAddress": 535947392
+      }
+    }
+  ]
+}

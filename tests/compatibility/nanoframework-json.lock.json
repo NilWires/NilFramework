@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "scope": "All managed JSON parser/converter sources; explicit closed class-schema adapter, no general reflection or runtime loader",
+  "repositories": [
+    {
+      "id": "json",
+      "repository": "nanoframework/nanoFramework.Json",
+      "commit": "f3155e9777fb6249cfedd31d0eb425abe927a63d",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.Json/Configuration/ConvertersMapping.cs",
+          "bytes": 2931,
+          "sha256": "bcca9e1dcdf8fb1b813f73661908666649137ac193efd1b85771e9e638306de6"
+        },
+        {
+          "path": "nanoFramework.Json/Configuration/Settings.cs",
+          "bytes": 1675,
+          "sha256": "bb0dfb0f892d194e8e2bf4b3b079cfe17cbc97a2c63753eb25eb836041b6c6c6"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/BoolConverter.cs",
+          "bytes": 591,
+          "sha256": "a9f87dd3530b62e6ae9985f76d2aa98dd13dada79ae2081eb02d59bed0d27680"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/ByteConverter.cs",
+          "bytes": 613,
+          "sha256": "f77729da3de15a52e5e3820300ceadf864b49532d38a12d498aacd4652ac9a48"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/CharConverter.cs",
+          "bytes": 599,
+          "sha256": "5b8ff09944acf34cfd5f9e990f5e9709e2e99c7fe40924fc07e79ae6aab2ff0c"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/DateTimeConverter.cs",
+          "bytes": 705,
+          "sha256": "128557924a228de643d59325c2a0c38e12b333cd08d15e229b4731d13e6326da"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/DictionaryEntryConverter.cs",
+          "bytes": 869,
+          "sha256": "a5efafb2fabf34af5c28af3827b4e6030e1a1ca40d989feda272a731f41a28a3"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/DoubleConverter.cs",
+          "bytes": 889,
+          "sha256": "3fd46e61e34de19669a4bd90f8abb4ec13b4c6e64d80c571a116028f175ada35"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/FloatConverter.cs",
+          "bytes": 885,
+          "sha256": "5acc63899eb6144892703a15bec5d8fc98bdf97ddbe64dc17059babcc906491d"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/GuidConverter.cs",
+          "bytes": 621,
+          "sha256": "7193a7146d71d019f8e0f4cd0a2cdbe09b3b378c53d14493718db4cd2a1d7baa"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/IConverter.cs",
+          "bytes": 796,
+          "sha256": "f406b38a4897142f8b6e46e2a180af5b8a9b0aaaa04bdf6a3e4e4c282fc51e3f"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/IntConverter.cs",
+          "bytes": 613,
+          "sha256": "0de5ecb6c194294194ee2ff204e84be921dbd14b52bd3b8e781971184d089883"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/LongConverter.cs",
+          "bytes": 614,
+          "sha256": "7682a8cf541a10ce83b76ca1ff60b71f00817b7d71c775df6f5baee88a331db6"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/SByteConverter.cs",
+          "bytes": 615,
+          "sha256": "9e0cc7459628651053598413e6229c063c7b10dcd1bbfb320340e2191ac08bf8"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/ShortConverter.cs",
+          "bytes": 615,
+          "sha256": "25997cae90a992d337177328ea9057ad35a23ade7a7093f5d6c96aade2ee917c"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/StringConverter.cs",
+          "bytes": 4856,
+          "sha256": "dbfb044a2259a065b65da300dcb3da0ee6e2fde8250d2f80ff79f2316737e2cb"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/TimeSpanConverter.cs",
+          "bytes": 5566,
+          "sha256": "4a59115e5462dc8585c515ad07649c6e481fcfddf48c8109ecb68b3f1110d1c9"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/UIntConverter.cs",
+          "bytes": 615,
+          "sha256": "14e8c76ac4d3b6d437b290184fa40d7831f672ea1fad705fbd65f0dcf8ed615d"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/ULongConverter.cs",
+          "bytes": 616,
+          "sha256": "aa51b9fe81b4145be763c2e1143d1b096aaca9a1c67aaa83c9ef23cae707a66b"
+        },
+        {
+          "path": "nanoFramework.Json/Converters/UShortConverter.cs",
+          "bytes": 617,
+          "sha256": "9619b98cae0b857cb858b3aa21b98ad502a60664c9dde3840d3b7aeb8acce740"
+        },
+        {
+          "path": "nanoFramework.Json/DeserializationException.cs",
+          "bytes": 471,
+          "sha256": "f0e5c36d7a7e07e401afa17a202375fde40274ba00a10c294eadf8e68fc56b34"
+        },
+        {
+          "path": "nanoFramework.Json/Input/ByteJsonInput.cs",
+          "bytes": 2322,
+          "sha256": "3e38a79c1b983d77d2ce91c0f7e9af81221055103b82ec0087c56a6d0bc34ffb"
+        },
+        {
+          "path": "nanoFramework.Json/Input/IJsonInput.cs",
+          "bytes": 292,
+          "sha256": "79b3de78a6f312e92f437d814e55ab145eeede6e8ea7b55924ca72e3bcfe8b40"
+        },
+        {
+          "path": "nanoFramework.Json/Input/StreamJsonInput.cs",
+          "bytes": 3489,
+          "sha256": "364199d1e810160d312d985d391f67fb46b94c9f3c92cda81ab2bc0b1135f122"
+        },
+        {
+          "path": "nanoFramework.Json/Input/StreamReaderJsonInput.cs",
+          "bytes": 852,
+          "sha256": "9d994e980d3a4eea88b097c4292f5eba10f54a3fa9a87dd9a5f426032f823b8d"
+        },
+        {
+          "path": "nanoFramework.Json/JsonArray.cs",
+          "bytes": 979,
+          "sha256": "6b312f8279d5bc715da8bca46d5089ee03bc052e664152dc888e817fac3a04c9"
+        },
+        {
+          "path": "nanoFramework.Json/JsonConvert.cs",
+          "bytes": 49297,
+          "sha256": "48decd32d061ca8f8014b25a3b7a35557249e23864b49a00efdec8d9463df3c0"
+        },
+        {
+          "path": "nanoFramework.Json/JsonObject.cs",
+          "bytes": 1377,
+          "sha256": "b72e74ef69d16808ceacf39830f79e797b60a45f7a73c5a349149c02459046d0"
+        },
+        {
+          "path": "nanoFramework.Json/JsonProperty.cs",
+          "bytes": 1003,
+          "sha256": "a78a1a86dddc71855871d9014abe169df6e237aa036ec05ac5fa7e77dce2f8a1"
+        },
+        {
+          "path": "nanoFramework.Json/JsonSerializer.cs",
+          "bytes": 5692,
+          "sha256": "54672d116c3a0783998ebf04e967bcddb1695a6926f97f52f8eb4ad1024d8423"
+        },
+        {
+          "path": "nanoFramework.Json/JsonSerializerDefaults.cs",
+          "bytes": 954,
+          "sha256": "f44d07adf14c96e088e089a5cdaed457dcd80f1388cf3f03a24c02c0741d1107"
+        },
+        {
+          "path": "nanoFramework.Json/JsonSerializerOptions.cs",
+          "bytes": 2888,
+          "sha256": "df7140b559a6cb199d5d64977cbabfa1ebe2f2396c61a08e8c326665b8ca0566"
+        },
+        {
+          "path": "nanoFramework.Json/JsonToken.cs",
+          "bytes": 393,
+          "sha256": "1795a03053ab033aa2eadef88842f34bfb57f97237524ca42c526f8fd8ffb453"
+        },
+        {
+          "path": "nanoFramework.Json/JsonValue.cs",
+          "bytes": 1172,
+          "sha256": "7625a5fefef8c8b136665e5ff49206bbe49b5e9b442f18794fe09d60a5873fb2"
+        },
+        {
+          "path": "nanoFramework.Json/Resolvers/IMemberResolver.cs",
+          "bytes": 1011,
+          "sha256": "d4572e7f28c8e50fe428d6db2296bd862c890ffab6e617f13e399c092b1a5b83"
+        },
+        {
+          "path": "nanoFramework.Json/Resolvers/MemberResolver.cs",
+          "bytes": 3786,
+          "sha256": "2663f3d64d0133aa9f7dac012a7327eb74bfcec99e262570e58ad06a2c63b9ac"
+        },
+        {
+          "path": "nanoFramework.Json/Resolvers/MemberSet.cs",
+          "bytes": 2005,
+          "sha256": "f7e12c541b8e5a203b5efdc1072b849c8d91ad71cdcd9462281cadd51ed4d9a2"
+        },
+        {
+          "path": "nanoFramework.Json/SerializationException.cs",
+          "bytes": 467,
+          "sha256": "1e10acc6b67b09c588c3cb9ecba5bdf52c067deba40f86a09e3366055e036175"
+        },
+        {
+          "path": "nanoFramework.Json/TimeExtensions.cs",
+          "bytes": 7173,
+          "sha256": "8bdcc3dace1d6731e8a34c3231ccdb319943f2f02d9e41e7211439cc7a1dae66"
+        },
+        {
+          "path": "nanoFramework.Json/TypeUtils.cs",
+          "bytes": 803,
+          "sha256": "83ac29b106fc1e50233157dffe8b12dc22675139618b2afd5c3f58e36b09e90a"
+        }
+      ]
+    }
+  ]
+}

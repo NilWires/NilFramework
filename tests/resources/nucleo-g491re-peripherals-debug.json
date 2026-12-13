@@ -1,0 +1,14 @@
+{
+  "target": "stm32",
+  "boardId": "nucleo-g491re",
+  "workload": "peripherals",
+  "configuration": "Debug",
+  "runtimeAbi": 5,
+  "flashCapacityBytes": 524288,
+  "mainRamCapacityBytes": 98304,
+  "maximum": {
+    "flashLoadBytes": 360000,
+    "mainRamAddressExtentBytes": 61000,
+    "flashStoredSegmentBytes": 360000
+  }
+}

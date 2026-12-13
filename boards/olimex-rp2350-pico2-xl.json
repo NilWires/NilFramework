@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "olimex-rp2350-pico2-xl",
+  "kind": "board",
+  "description": "Olimex RP2350-PICO2-XL: RP2350B, 12 MHz, W25Q16JV 2 MiB; LED GPIO25, SPI0 RX4/SCK6/TX7 loopback",
+  "chip": "RP2350",
+  "package": "B",
+  "crystalHz": 12000000,
+  "flashBytes": 2097152,
+  "flashPart": "W25Q16JV",
+  "exposed": [4,5,6,7,25],
+  "reserved": {},
+  "gpio": { "Led": 25 },
+  "aliases": {},
+  "spi": [{ "name": "Loopback", "controller": 0, "sck": 6, "mosi": 7, "miso": 4,
+    "devices": [{ "name": "Wire", "cs": -1, "clockHz": 1000000, "mode": 0, "bits": 8 }] }],
+  "i2c": [],
+  "timeouts": { "spiUs": 100000, "i2cUs": 100000 }
+}

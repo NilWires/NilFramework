@@ -1,0 +1,363 @@
+{
+  "name": "nilframework-debug",
+  "displayName": "NilFramework Debug",
+  "description": "Mixed C# AOT and native C debugging over GDB/MI: Cortex-M33 models, SWD targets and Debug-only USB agent.",
+  "version": "0.8.11",
+  "publisher": "nilframework",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NilWires/NilFramework.git"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:nilframework.showPinout",
+    "onDebugResolve:nilframework",
+    "onCommand:nilframework.debugModel",
+    "onCommand:nilframework.buildProject",
+    "onCommand:nilframework.detectDevices",
+    "onCommand:nilframework.createProject",
+    "onCommand:nilframework.refreshDevices",
+    "onCommand:nilframework.selectDevice",
+    "onCommand:nilframework.loadProject",
+    "onCommand:nilframework.debugProject",
+    "onCommand:nilframework.showDeviceLogs",
+    "onCommand:nilframework.checkTools",
+    "onCommand:nilframework.updateCatalog",
+    "workspaceContains:nilframework.project.json",
+    "onCommand:nilframework.prepareTools"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {"command": "nilframework.showPinout", "title": "NilFramework: Show Board Pinout", "icon": "$(circuit-board)"},
+      {
+        "command": "nilframework.detectDevices",
+        "title": "NilFramework: Detect Connected Devices"
+      },
+      {
+        "command": "nilframework.debugModel",
+        "title": "NilFramework: Debug ELF in Cortex-M33 Model"
+      },
+      {
+        "command": "nilframework.buildProject",
+        "title": "NilFramework: Build C# Project"
+      },
+      {
+        "command": "nilframework.createProject",
+        "title": "NilFramework: New Project"
+      },
+      {
+        "command": "nilframework.refreshDevices",
+        "title": "NilFramework: Refresh Devices"
+      },
+      {
+        "command": "nilframework.selectDevice",
+        "title": "NilFramework: Select Device"
+      },
+      {
+        "command": "nilframework.loadProject",
+        "title": "NilFramework: Load Project"
+      },
+      {
+        "command": "nilframework.debugProject",
+        "title": "NilFramework: Debug Project"
+      },
+      {
+        "command": "nilframework.showDeviceLogs",
+        "title": "NilFramework: Device Logs"
+      },
+      {
+        "command": "nilframework.checkTools",
+        "title": "NilFramework: Check Tools"
+      },
+      {
+        "command": "nilframework.updateCatalog",
+        "title": "NilFramework: Update Board Catalog"
+      },
+      {
+        "command": "nilframework.prepareTools",
+        "title": "NilFramework: Prepare Tools"
+      }
+    ],
+    "configuration": {
+      "title": "NilFramework",
+      "properties": {
+        "nilframework.openocdPath": {
+          "type": "string",
+          "default": "",
+          "description": "OpenOCD executable for explicit ST-LINK MCU verification; auto-detects PATH or the Pico SDK installation. No flash/reset/halt commands are sent."
+        },
+        "nilframework.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable; model mode requires Unicorn."
+        },
+        "nilframework.gdbPath": {
+          "type": "string",
+          "default": "arm-none-eabi-gdb",
+          "description": "Arm GDB executable."
+        },
+        "nilframework.llvmBin": {
+          "type": "string",
+          "default": "",
+          "description": "LLVM bin directory for models."
+        },
+        "nilframework.sdkRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Installed NilFramework SDK directory."
+        },
+        "nilframework.project": {
+          "type": "string",
+          "default": "",
+          "description": "C# project path, relative to the workspace folder."
+        },
+        "nilframework.board": {
+          "type": "string",
+          "default": "",
+          "description": "Board profile ID or JSON path; validated during build."
+        },
+        "nilframework.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "External build directory; defaults to the user build cache."
+        },
+        "nilframework.dotnetPath": {
+          "type": "string",
+          "default": "dotnet",
+          "description": ".NET SDK host executable."
+        },
+        "nilframework.buildTarget": {
+          "type": "string",
+          "enum": [
+            "auto",
+              "model",
+            "model-arm",
+            "model-host",
+            "rp2350"
+          ],
+          "default": "auto",
+            "description": "Device projects build for their locked board. Choose model for CPU-only execution using that board's architecture. model-host is for legacy SDK projects only."
+        },
+        "nilframework.buildConfiguration": {
+          "type": "string",
+          "enum": [
+            "Debug",
+            "Release"
+          ],
+          "default": "Debug"
+        },
+        "nilframework.catalogUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Optional HTTPS Git registry for shared board/product profiles. Empty uses the bundled catalog. Project locks are not updated automatically."
+        },
+        "nilframework.catalogs": {
+          "type": "array",
+          "default": [],
+          "description": "Additional public or private HTTPS Git board registries. Authentication uses Git Credential Manager.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "debuggers": [
+      {
+        "type": "nilframework",
+        "label": "NilFramework (C# AOT / GDB)",
+        "languages": [
+          "csharp",
+          "c"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to a NilFramework ELF with DWARF.",
+                "default": "${workspaceFolder}/artifacts/app.elf"
+              },
+              "debugMap": {
+                "type": "string",
+                "description": "Compiler .nilframework.json with managed method names (optional)."
+              },
+              "gdbPath": {
+                "type": "string",
+                "default": "arm-none-eabi-gdb",
+                "description": "Path to Arm GDB executable."
+              },
+              "pythonPath": {
+                "type": "string",
+                "default": "python",
+                "description": "Python 3.10+; model mode also requires unicorn==2.1.4."
+              },
+              "model": {
+                "type": "boolean",
+                "default": true,
+                "description": "Start an isolated Cortex-M33 model on loopback. Never connects to hardware."
+              },
+              "usbAgentModel": {
+                "type": "boolean",
+                "default": false,
+                "description": "Execute the real ARM USB agent in an isolated instrumented model fixture; requires model=true and a model-transport ELF. No hardware."
+              },
+              "llvmBin": {
+                "type": "string",
+                "description": "LLVM bin directory containing llvm-nm (model mode)."
+              },
+              "entry": {
+                "type": "string",
+                "default": "ha_entry",
+                "description": "ELF symbol at which the model starts."
+              },
+              "modelArguments": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "default": [
+                  7,
+                  5
+                ],
+                "maxItems": 4,
+                "description": "Initial r0-r3. Managed profile entries require a native model harness that initializes HaContext."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": true
+              },
+              "sourceFileMap": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Build-machine source prefix to local source prefix."
+              },
+              "miLog": {
+                "type": "string",
+                "description": "Optional local GDB/MI transcript file."
+              },
+              "target": {
+                "type": "string",
+                "description": "Explicit GDB server host:port, used only when model=false. Adapter never flashes/resets the target."
+              },
+              "usbPort": {
+                "type": "string",
+                "description": "Explicit serial port of a USB Debug firmware (COM3 or /dev/ttyACM0); requires pyserial==3.5. Cooperative C# breakpoints and source steps. No SWD probe."
+              },
+              "buildReport": {
+                "type": "string",
+                "description": "Successful build-report.json; ELF identity is checked before launching."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "NilFramework: Cortex-M33 model",
+            "type": "nilframework",
+            "request": "launch",
+            "program": "${workspaceFolder}/artifacts/app.elf",
+            "model": true,
+            "pythonPath": "${config:nilframework.pythonPath}",
+            "gdbPath": "${config:nilframework.gdbPath}",
+            "llvmBin": "${config:nilframework.llvmBin}",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "NilFramework: model",
+            "description": "Debug C# AOT ELF in the model.",
+            "body": {
+              "type": "nilframework",
+              "request": "launch",
+              "name": "NilFramework: model",
+              "program": "^\"${workspaceFolder}/artifacts/app.elf\"",
+              "model": true,
+              "stopOnEntry": true
+            }
+          }
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "csharp"
+      },
+      {
+        "language": "c"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nilframework",
+          "title": "NilFramework",
+          "icon": "resources/device.svg"
+        }
+      ]
+    },
+    "views": {
+      "nilframework": [
+        {
+          "id": "nilframework.devices",
+          "name": "Devices"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {"command": "nilframework.showPinout", "when": "view == nilframework.devices", "group": "navigation@5"},
+        {
+          "command": "nilframework.createProject",
+          "when": "view == nilframework.devices",
+          "group": "navigation@1"
+        },
+        {
+          "command": "nilframework.refreshDevices",
+          "when": "view == nilframework.devices",
+          "group": "navigation@2"
+        },
+        {
+          "command": "nilframework.loadProject",
+          "when": "view == nilframework.devices",
+          "group": "navigation@3"
+        },
+        {
+          "command": "nilframework.debugProject",
+          "when": "view == nilframework.devices",
+          "group": "navigation@4"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-11-14",
+  "hardwareValidated": false,
+  "repositories": [
+    {
+      "id": "nanoframework",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae",
+          "bytes": 1084
+        },
+        {
+          "path": "devices/At24cxx/At24Base.cs",
+          "sha256": "50d4c4db0c2b5a4ec0afa33634e41ab6bc17d2fc6d83c264e4abed2966f8e8d0",
+          "bytes": 7960
+        },
+        {
+          "path": "devices/At24cxx/At24c32.cs",
+          "sha256": "19e80658bd2a6b8146e94a8d3fc38c7181e48bd527c61b96d22389ca0e0aef44",
+          "bytes": 736
+        },
+        {
+          "path": "devices/At24cxx/packages.config",
+          "sha256": "27ccfb0043c74d24fef606e6288a910123f756aa1284871279c674bf0c6e776c",
+          "bytes": 481
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3Base.cs",
+          "sha256": "c95d29d515d450e03214402b9a069a19911e4d9181e763495acc539d3637a2bd",
+          "bytes": 5670
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3xxx.cs",
+          "sha256": "ea4b88441ff78e225cbc53f32dbd8370874e22c327dc10cf5d4905a0df9a60f6",
+          "bytes": 8825
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3008.cs",
+          "sha256": "4845d1b04247bf748946241dcf178e4b40d25e6a70a146e5b1e9d204dd063170",
+          "bytes": 624
+        },
+        {
+          "path": "devices/Mcp3xxx/packages.config",
+          "sha256": "34b85c7973af27d7f8178cc3fe7eca629c57079eb795d155b3655b55f29c761b",
+          "bytes": 683
+        }
+      ]
+    },
+    {
+      "id": "tinyclr",
+      "repository": "ghi-electronics/TinyCLR-Drivers",
+      "commit": "ec92c137d61ff24914523737443fd6ad481fc8a0",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "000b4962e6b27176a0ff89cce4be555b16472cafb5671eb2804a8fdac6854793",
+          "bytes": 11357
+        },
+        {
+          "path": "TexasInstruments/SNx4HC595/SNx4HC595.cs",
+          "sha256": "4ca8057753adb9802e38a60e8e8308d0b2ee4cdbd9ca3610461ebc2b5c358863",
+          "bytes": 1645
+        },
+        {
+          "path": "TexasInstruments/SNx4HC595/packages.config",
+          "sha256": "24d9a022b45c46d26109e14aee0225bed7d5fab7359eb8d02526a8a76d10842a",
+          "bytes": 676
+        },
+        {
+          "path": "SolomonSystech/SSD1306/SSD1306.cs",
+          "sha256": "af4260bb17e0aa2f71e6ef4fab304036a4cc7abd0a3b976f7e19898d62b22ac6",
+          "bytes": 4110
+        },
+        {
+          "path": "SolomonSystech/SSD1306/packages.config",
+          "sha256": "4e4b6fbe2097b3d98124f488f25d113bdcc224190071aa1c4ed0e3b7fd8124ff",
+          "bytes": 676
+        },
+        {
+          "path": "Nxp/PCA9685/PCA9685.cs",
+          "sha256": "f8229e1c14538b1bd7bb8ca2e4bd96acd936e91ff6f04b46029c7ccc6715926a",
+          "bytes": 3191
+        }
+      ]
+    }
+  ],
+  "scope": "Pinned source audit and compile probes, not certified hardware or binary compatibility.",
+  "apiReferences": [
+    {
+      "repository": "nanoframework/System.Device.Gpio",
+      "commit": "bf9537f82232241978356506315a525a64937a4c"
+    },
+    {
+      "repository": "nanoframework/System.Device.Spi",
+      "commit": "99d44a3b68b6363e981c9b7414b63381168e2fe4"
+    },
+    {
+      "repository": "nanoframework/System.Device.I2c",
+      "commit": "a7cc8311ff9e2f69df55acfc0ee685c1edff8499"
+    }
+  ],
+  "tinyClrReference": {
+    "family": "v3, classic GHIElectronics and standard System.Device facades",
+    "driverPackageDependency": "3.0.2.3000",
+    "evidence": "TexasInstruments/SNx4HC595/packages.config",
+    "documentationObservedOn": "2026-11-14",
+    "documentation": "https://www.ghielectronics.com/docs/tinyclr/migration/",
+    "runtimeOrSdkBinariesPinned": false
+  },
+  "fixtures": [
+    {
+      "id": "nf-at24c32",
+      "profile": "nanoframework",
+      "repositoryId": "nanoframework",
+      "sources": [
+        "devices/At24cxx/At24Base.cs",
+        "devices/At24cxx/At24c32.cs"
+      ],
+      "entry": "NilFramework.Compatibility.Probes.At24.ReadWrite",
+      "expectedCurrentGate": "aot-compile",
+      "nextGate": "EEPROM transaction model; source-owned error/boundary audit"
+    },
+    {
+      "id": "nf-mcp3008",
+      "profile": "nanoframework",
+      "repositoryId": "nanoframework",
+      "sources": [
+        "devices/Mcp3xxx/Mcp3Base.cs",
+        "devices/Mcp3xxx/Mcp3xxx.cs",
+        "devices/Mcp3xxx/Mcp3008.cs"
+      ],
+      "entry": "NilFramework.Compatibility.Probes.Mcp.Read",
+      "expectedCurrentGate": "aot-compile",
+      "nextGate": "IL switch (first observed blocker), Int64 shifts, interpolated exception messages"
+    },
+    {
+      "id": "tiny-snx4hc595",
+      "profile": "tinyclr-classic",
+      "repositoryId": "tinyclr",
+      "sources": [
+        "TexasInstruments/SNx4HC595/SNx4HC595.cs"
+      ],
+      "entry": null,
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "TinyCLR classic GPIO/SPI facade; SPI CS=None, ordered latch/reset trace"
+    },
+    {
+      "id": "tiny-ssd1306",
+      "profile": "tinyclr-classic",
+      "repositoryId": "tinyclr",
+      "sources": [
+        "SolomonSystech/SSD1306/SSD1306.cs"
+      ],
+      "entry": null,
+      "expectedCurrentGate": "blocked-csharp",
+      "nextGate": "TinyCLR classic I2C facade plus Array.Copy and framebuffer trace"
+    }
+  ]
+}

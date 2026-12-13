@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "chip": "STM32G491RE",
+  "platform": "STM32",
+  "family": "G4",
+  "packages": {
+    "LQFP64": {"ports": {"A": 65535, "B": 65535, "C": 65535, "D": 4, "F": 3, "G": 1024}}
+  },
+  "reserved": {"PA13": "SWDIO", "PA14": "SWCLK", "PC14": "LSE crystal", "PC15": "LSE crystal", "PF0": "board HSE oscillator", "PF1": "board HSE oscillator", "PG10": "NRST; option bytes are not changed"},
+  "clock": {"source": "HSI16", "frequencyHz": 16000000},
+  "memory": {"flashBytes": 524288, "mainRamBytes": 98304, "ccmBytes": 16384, "dmaUsesMainRamOnly": true},
+  "spi": {"SPI1": {"busId": 1, "sck": {"PA5": 5, "PB3": 5}, "mosi": {"PA7": 5, "PB5": 5}, "miso": {"PA6": 5, "PB4": 5}, "txRequest": "DMA_REQUEST_SPI1_TX", "rxRequest": "DMA_REQUEST_SPI1_RX"}},
+  "i2c": {"I2C1": {"busId": 1, "scl": {"PB8": 4}, "sda": {"PB7": 4, "PB9": 4}, "kernel": "HSI16", "timings": {"100000": "0x00303D5B"}, "txRequest": "DMA_REQUEST_I2C1_TX", "rxRequest": "DMA_REQUEST_I2C1_RX"}},
+  "dma": ["DMA1_Channel1", "DMA1_Channel2", "DMA1_Channel3", "DMA1_Channel4"],
+  "sources": [
+    {"url": "https://www.st.com/resource/en/datasheet/stm32g491re.pdf", "revision": "DS13122 Rev 4", "scope": "LQFP64 package, SRAM regions, AF4 I2C1 and AF5 SPI1 pin table"},
+    {"url": "https://www.st.com/resource/en/user_manual/dm00556337.pdf", "revision": "UM2505 Rev 7", "scope": "MB1367 board, SWD, oscillators and on-board connections"},
+    {"repository": "STMicroelectronics/STM32CubeG4", "commit": "d11b194a9f05d1b143d154771f3dbc282c8052a5", "path": "Projects/NUCLEO-G431RB/Examples/I2C/I2C_WakeUpFromStop", "scope": "HSI16 kernel with TIMINGR 0x00303D5B and analog filter enabled; not copied board firmware"}
+  ]
+}

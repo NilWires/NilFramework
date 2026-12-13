@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unchanged Ssd13xx source group; selected SSD1306 execution only",
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Retro8x16.cs",
+          "bytes": 12941,
+          "sha256": "cf654a347f9679cadda4834173b67608ffee1e3e70f229f587bb682ec7df0f82"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Sinclair8x8.cs",
+          "bytes": 8336,
+          "sha256": "740f1a27407a7caa13e9e9b6d84c4cc60128c1c4983ce1e5e350192ace9e4eb4"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Thick8x8.cs",
+          "bytes": 8330,
+          "sha256": "4d7786f43e1408bf82a024c15931b58620f3d31ccf166580f172be18349c377f"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Thin8x8.cs",
+          "bytes": 8328,
+          "sha256": "1500320c157a309a95550ee0b2419886cc34b4afb873d8d90e27851651915553"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Westminster8x8.cs",
+          "bytes": 8270,
+          "sha256": "f7fe6b1df813d746d58952626902bcf9079f21eb2cb73e8377d9ee299418cfee"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/lbitalic16.cs",
+          "bytes": 32483,
+          "sha256": "a84c7fb241059ad1e9984648ed301506c9983f8dc719a3e1c7e9e639cd5f1caa"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/mykefont8x9.cs",
+          "bytes": 8912,
+          "sha256": "df63c2601532e7335a26c96fc1dda609da68c58c7a28249b6a25c424c8471c38"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ActivateScroll.cs",
+          "bytes": 1224,
+          "sha256": "52a856a50aae1f048afdd60ed4ca95c927065bf7a3257760b68aeaaabc779c07"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/DeactivateScroll.cs",
+          "bytes": 1065,
+          "sha256": "361a086baa9596a18e5d46b6fae14d6c4b08b5b7f9b6f436875c9b3af8918808"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ICommand.cs",
+          "bytes": 626,
+          "sha256": "68c4e2a7390eab87511038d0b95881887e9bb92eb616b422aad05b04aecb9e95"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISharedCommand.cs",
+          "bytes": 327,
+          "sha256": "0fa4035243dedcf68621396dfda46323c7d4da3f71ffbd7b1ff8a000050257bb"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISsd1306Command.cs",
+          "bytes": 321,
+          "sha256": "bb3b94698e8d4eac91f02270758750a0aacf384109c6f3524f54ced6b797b40e"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISsd1327Command.cs",
+          "bytes": 321,
+          "sha256": "8c038e76e306611c18a3bd75a0d05d7d94960df4cb36334c0b38e66b795e49ac"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetContrastControlForBank0.cs",
+          "bytes": 1480,
+          "sha256": "5a3829b45c365388c62e57d90bad48106b83df326e71d4c9c7740e48b8ca47fa"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetDisplayOff.cs",
+          "bytes": 945,
+          "sha256": "0eedc3be5922ab3d6776a3f6edeed94b0c27a2c64264e8bd0373274b46e6ffee"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetDisplayOn.cs",
+          "bytes": 940,
+          "sha256": "71a5a8e2c1a0da8ff2a389b271d96c4cc14ab260fff45ac329e56424b3d83130"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetInverseDisplay.cs",
+          "bytes": 1008,
+          "sha256": "2dc4b30522525922f03782f77056f8ba40e8d6ccce8abfcaec819c8cd9141dfd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetMultiplexRatio.cs",
+          "bytes": 1633,
+          "sha256": "6c02466f4cbb7417e9e9cddefbcd2de47dba0cf36436603cc9032c15434aee02"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/ContinuousVerticalAndHorizontalScrollSetup.cs",
+          "bytes": 3704,
+          "sha256": "2d4f908e7b1e06131af530b50db7f76f23a484301265579b1f1e59ca3850c5ec"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/EntireDisplayOn.cs",
+          "bytes": 1404,
+          "sha256": "4f8509d65160853b3d6b8e8cf9f83c8f6b2143febfc43b067be8df08326b673d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/HorizontalScrollSetup.cs",
+          "bytes": 3579,
+          "sha256": "f933382e0b2f7726b497eba92b20bfd21433e00b3251b1c4fb2d8ba6f87e705b"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/NoOperation.cs",
+          "bytes": 947,
+          "sha256": "1a5a992ab60a539869e96c3427f11434b76ccc9e6406d13a912984904f44021c"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetChargePump.cs",
+          "bytes": 1520,
+          "sha256": "1afb5741f0bf150811eb294441b4309565647717d0c6ea3ff0626576225a5b7a"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetColumnAddress.cs",
+          "bytes": 2620,
+          "sha256": "b216f0b5c2339a4c73ba0440241a8e1bbe5860599d5c7dcd5ff9dbd34386c530"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetComOutputScanDirection.cs",
+          "bytes": 1824,
+          "sha256": "a730e2996c2b5a711e3b8dc585ffe9741adaea35a31f89e8a69075e8c9b4f488"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetComPinsHardwareConfiguration.cs",
+          "bytes": 2169,
+          "sha256": "634049be26be0ae0a057dbeca8ed640c6b08bdb3e3e6605a9aa6dcfbf2bc54ad"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayClockDivideRatioOscillatorFrequency.cs",
+          "bytes": 2449,
+          "sha256": "97a185ba661d5c994dfdcb3602135bf946f6c3eeba7195aa01910759db3ff562"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayOffset.cs",
+          "bytes": 1596,
+          "sha256": "dea9423aeab3f76a480ce1e935e6a86111b491620dcef7aed013cade28d06c48"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayStartLine.cs",
+          "bytes": 1725,
+          "sha256": "40c3f6a934fb702c18633ff2c8d2c4f24548c4048de998f98dca1d9bdb889526"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetHigherColumnStartAddressForPageAddressingMode.cs",
+          "bytes": 1913,
+          "sha256": "35cd5fcb6911a5054833bfab75275018de41741c25163770aa56b94748cbc1b1"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetLowerColumnStartAddressForPageAddressingMode.cs",
+          "bytes": 1883,
+          "sha256": "b00ba07bc5e68a6aa75480f97e95efccb48d932034f5ec281b9b103caddcff78"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetMemoryAddressingMode.cs",
+          "bytes": 3224,
+          "sha256": "d2678478dcf17780be664a732e634680937ce2403eb1bbb1dfc9bae7dbd0538d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetNormalDisplay.cs",
+          "bytes": 1020,
+          "sha256": "fc27ae02df4daf1d292cc2e52a7690c7129b8080382ea66615e1e10140c27e82"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPageAddress.cs",
+          "bytes": 2896,
+          "sha256": "c8b4282ae3ed6ee398c65351deece9996f1eac4d8dd7ee09b9d24ed7fced75fd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPageStartAddressForPageAddressingMode.cs",
+          "bytes": 1472,
+          "sha256": "39ce73e3ab0320986b28af6d905e76f3d5bcd8a82a3c4d0aaf5213c1f5bded0f"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPreChargePeriod.cs",
+          "bytes": 2110,
+          "sha256": "9358e68ffecbe59d28d62b87a19c8763913812b4fa0cd58ecb135ef336bff399"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetSegmentReMap.cs",
+          "bytes": 1647,
+          "sha256": "cb03f932f3aa24db3483372979c854f11a5bd032e8e8d6f09804fd34d6c612bd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetVcomhDeselectLevel.cs",
+          "bytes": 1995,
+          "sha256": "fd2cb340e42c3b504edfbeb75457a7b9aa2fc61b1ea887f6a4191b9ad48d96de"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetVerticalScrollArea.cs",
+          "bytes": 2188,
+          "sha256": "cbea1e06e1f59e4ff5b78f25703831408dac23468d5aa701f69756950c888282"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SelectDefaultLinearGrayScaleTable.cs",
+          "bytes": 1067,
+          "sha256": "104b332bdf6fb023232c3b25d06dd4fd87dfa3a2f06f31f9c7a9192777fac1d0"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetColumnAddress.cs",
+          "bytes": 2003,
+          "sha256": "2d715e81d57884c8ab2522f72c296f2ee3c49e33bfe735e6e5647040d7f05f33"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetComDeselectVoltageLevel.cs",
+          "bytes": 1420,
+          "sha256": "35a8ddeb81b283db4413f7cbb3f359aa675200dedffbc038e69d74a3b4ddf16d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayClockDivideRatioOscillatorFrequency.cs",
+          "bytes": 2552,
+          "sha256": "857680901634a7dbfb0467623a8e2de5a9a2ccce46fadda26221a63f8de640dc"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayOffset.cs",
+          "bytes": 1599,
+          "sha256": "385b7b27a24cd314bee8820fc177898b5776573547f99d385b55178763cdead7"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayStartLine.cs",
+          "bytes": 1718,
+          "sha256": "32cf5f7e329d3cc67a7185cf6482895ceb66597a171a99843924d8fe56f23182"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetInternalVddRegulator.cs",
+          "bytes": 1394,
+          "sha256": "ce0dd069fc9df2c8c5bd1078234a62b10aa88a80eeffcc8b56741e4f25c4fd7d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetNormalDisplay.cs",
+          "bytes": 971,
+          "sha256": "8e2ee279f68fa5cb059f854054bb636aa02bfc28aac5d23e42546855244c6faf"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetPhaseLength.cs",
+          "bytes": 2743,
+          "sha256": "17665e8b457c63d56e20f8f445ca43b3a8acab46ba249ca3c00c4ce0a5115173"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetPreChargeVoltage.cs",
+          "bytes": 1634,
+          "sha256": "bf7731f18a823b253ce2121006c7eb36e8581c890b4ee2feb9be21fa1086d459"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetReMap.cs",
+          "bytes": 2198,
+          "sha256": "bf2163bc35801d3d9815e7d6af13f62e84eaed99bc2315d03572a09f6b883f56"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetRowAddress.cs",
+          "bytes": 1828,
+          "sha256": "a53bef45e40346b2b78561beaa66ab6c8841fa2f1c9530291bc8275c42d1c0ee"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetSecondPreChargePeriod.cs",
+          "bytes": 1423,
+          "sha256": "03569845c154f13451a5f654ef89ab6f8aa0f31b575c140b7056fa1564b502d6"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetSecondPreChargeVsl.cs",
+          "bytes": 1566,
+          "sha256": "07931f238878d6c310694c8fc72e2431e75982ad3a265a728691cb40d9006314"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetUnlockDriver.cs",
+          "bytes": 1305,
+          "sha256": "a85c445baa7dbf29c755e5fe57351db6544688c18f53d2416f21a615be9afbd6"
+        },
+        {
+          "path": "devices/Ssd13xx/DisplayOrientation.cs",
+          "bytes": 719,
+          "sha256": "afe247b6f94255bb9370568590d03cdf5c43abe1a4fafd27e63ce758c5e5ad5d"
+        },
+        {
+          "path": "devices/Ssd13xx/IFont.cs",
+          "bytes": 1002,
+          "sha256": "29d1988a2be0467317b82f9b21e8e0873b85d95c79d7bf1315c092ae37dccc48"
+        },
+        {
+          "path": "devices/Ssd13xx/ListByte.cs",
+          "bytes": 24341,
+          "sha256": "6d8de9b16ed431575da05c035110f3e89724a8ff2c7b1dd6d21fbd55c3644f31"
+        },
+        {
+          "path": "devices/Ssd13xx/Sh1106.cs",
+          "bytes": 2489,
+          "sha256": "de17a71f4c5e3c75f0efb4141ac733ce342a82908ca71bb580e001ee0ee2be50"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd1306.cs",
+          "bytes": 4515,
+          "sha256": "321836a6f8c143dc93e5e8fdd6286e4a69d4a5f29f46c85857ea5ec49806df8b"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd1327.cs",
+          "bytes": 3597,
+          "sha256": "56e4ea274d01b7d8cc25d1e5479eb20c26eca732a2ec46b623ca1a915ca2b466"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd13xx.cs",
+          "bytes": 29015,
+          "sha256": "481e7b1cfe804f40d5577bd86f0235db8bcddcd69afa21cbf38d9ac2ac7bd3ef"
+        }
+      ]
+    }
+  ]
+}

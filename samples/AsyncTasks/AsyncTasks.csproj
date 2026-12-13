@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><NilFrameworkTasks>true</NilFrameworkTasks><NilFrameworkDeviceTasks>true</NilFrameworkDeviceTasks><DebugType>portable</DebugType></PropertyGroup>
+  <PropertyGroup>
+    <NilFrameworkEntryPoint>NilFramework.Samples.AsyncTasks.Bootstrap.Main</NilFrameworkEntryPoint>
+    <NilFrameworkTarget>rp2350</NilFrameworkTarget><NilFrameworkHeapBytes>65536</NilFrameworkHeapBytes><NilFrameworkStackBytes>32768</NilFrameworkStackBytes>
+  </PropertyGroup>
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <ItemGroup><NilFrameworkNativeSource Include="native/pico.c" /></ItemGroup>
+  <Import Project="../../sdk/NilFramework.Native.targets" />
+</Project>

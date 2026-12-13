@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><DebugType>portable</DebugType>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="Cases.cs;Oracle.cs" /></ItemGroup>
+  <Import Project="../../framework/collections/NilFramework.Collections.props" Condition="'$(NilFrameworkCollections)' == 'true'" />
+</Project>

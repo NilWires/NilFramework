@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <NilFrameworkRoot>$(MSBuildThisFileDirectory)../..</NilFrameworkRoot>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <DebugType>portable</DebugType>
+    <NoWarn>0436</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NilFrameworkPlatform>ESP32</NilFrameworkPlatform>
+    <NilFrameworkEntryPoint>SimpleWpf.MySimpleWPFApplication.Main</NilFrameworkEntryPoint>
+    <NilFrameworkOutputName>PresentationSoak</NilFrameworkOutputName>
+    <NilFrameworkStressGc>false</NilFrameworkStressGc>
+    <NilFrameworkParkOnInfiniteSleep>true</NilFrameworkParkOnInfiniteSleep>
+    <NilFrameworkGraphics>true</NilFrameworkGraphics><NilFrameworkPresentation>true</NilFrameworkPresentation><DefineConstants>$(DefineConstants);ESP32</DefineConstants>
+    <NilFrameworkHeapBytes>340000</NilFrameworkHeapBytes><NilFrameworkMaxMethods>2048</NilFrameworkMaxMethods><NilFrameworkDisplayDriver>Ili9341</NilFrameworkDisplayDriver><NilFrameworkCollections>true</NilFrameworkCollections>
+    <NilFrameworkTasks>true</NilFrameworkTasks>
+
+    <NilFrameworkStackBytes>16384</NilFrameworkStackBytes>
+    <NilFrameworkEspTarget>esp32c6</NilFrameworkEspTarget>
+    <NilFrameworkNativeCallbacks>true</NilFrameworkNativeCallbacks>
+  </PropertyGroup>
+  <ItemGroup>
+
+    <Compile Include="*.cs" Exclude="Resource.Designer.cs" />
+    <NilFrameworkResource Include="Resource.resx" Designer="Resource.Designer.cs" />
+  <NilFrameworkNativeSource Include="diagnostics.c" />
+  <NilFrameworkNativeDefine Include="NILFRAMEWORK_HEAP_DIAGNOSTICS=1" /></ItemGroup>
+  <Import Project="$(NilFrameworkRoot)/framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <Import Project="$(NilFrameworkRoot)/sdk/NilFramework.Native.targets" />
+</Project>

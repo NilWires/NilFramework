@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/nanoframework/System.Net",
+  "commit": "a5c86761a5ebfa8e77003a721ac485bfcb4e5626",
+  "files": [
+    {
+      "path": "nanoFramework.System.Net/X509Certificates/X509Certificate.cs",
+      "sha256": "02dfaf60cfdd652b47dc34378a29d28f2378dd9b471473537ba1d796a264d6ca"
+    },
+    {
+      "path": "nanoFramework.System.Net/X509Certificates/X509Certificate2.cs",
+      "sha256": "83449c242ae5c0c8cb9e4dcefccf40eebf9b0258a38f8ab3c46d74560b1870d5"
+    }
+  ]
+}

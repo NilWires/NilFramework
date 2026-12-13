@@ -1,0 +1,26 @@
+INTEROP pinvoke-add ns=156 count=1000000 check=1783293664
+INTEROP c-call-add ns=100 count=1000000 check=1783293664
+INTEROP empty-loop ns=25 count=1000000 check=500000
+INTEROP pinvoke-array-64 ns=3484 count=100000 check=201600000
+INTEROP callback-through-c ns=8676 count=100000 check=705582704
+INTEROP pinvoke-add ns=156 count=1000000 check=1783293664
+INTEROP c-call-add ns=100 count=1000000 check=1783293664
+INTEROP empty-loop ns=25 count=1000000 check=500000
+INTEROP pinvoke-array-64 ns=3484 count=100000 check=201600000
+INTEROP callback-through-c ns=8675 count=100000 check=705582704
+INTEROP pinvoke-add ns=156 count=1000000 check=1783293664
+INTEROP c-call-add ns=100 count=1000000 check=1783293664
+INTEROP empty-loop ns=25 count=1000000 check=500000
+INTEROP pinvoke-array-64 ns=3483 count=100000 check=201600000
+INTEROP callback-through-c ns=8674 count=100000 check=705582704
+INTEROP pinvoke-add ns=156 count=1000000 check=1783293664
+INTEROP c-call-add ns=100 count=1000000 check=1783293664
+INTEROP empty-loop ns=25 count=1000000 check=500000
+INTEROP pinvoke-array-64 ns=3519 count=100000 check=201600000
+INTEROP callback-through-c ns=8674 count=100000 check=705582704
+INTEROP pinvoke-add ns=156 count=1000000 check=1783293664
+INTEROP c-call-add ns=100 count=1000000 check=1783293664
+INTEROP empty-loop ns=25 count=1000000 check=500000
+INTEROP pinvoke-array-64 ns=3483 count=100000 check=201600000
+INTEROP callback-through-c ns=8674 count=100000 check=705582704
+BENCH interop done

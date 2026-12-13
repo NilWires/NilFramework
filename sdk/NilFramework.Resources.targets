@@ -1,0 +1,32 @@
+<Project>
+  <PropertyGroup>
+    <NilFrameworkRoot Condition="'$(NilFrameworkRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</NilFrameworkRoot>
+    <NilFrameworkPython Condition="'$(NilFrameworkPython)' == ''">python</NilFrameworkPython>
+    <NilFrameworkResourceRoot Condition="'$(NilFrameworkResourceRoot)' == ''">$(MSBuildProjectDirectory)</NilFrameworkResourceRoot>
+  </PropertyGroup>
+  <!-- Explicitly opt in per catalog: NilFrameworkResource Include=... Designer=...
+       GeneratedName is needed when several catalogs share the same filename. -->
+  <Target Name="NilFrameworkCompileResources" BeforeTargets="PrepareResourceNames;ResolveReferences;CoreCompile" Condition="'@(NilFrameworkResource)' != ''">
+    <ItemGroup>
+      <_NilFrameworkResx Include="@(NilFrameworkResource)">
+        <GeneratedName Condition="'%(NilFrameworkResource.GeneratedName)' == ''">%(NilFrameworkResource.Filename)</GeneratedName>
+      </_NilFrameworkResx>
+      <_NilFrameworkResx Update="@(_NilFrameworkResx)">
+        <Generated>$(IntermediateOutputPath)NilFrameworkResources/%(_NilFrameworkResx.GeneratedName).g.cs</Generated>
+        <Manifest>$(IntermediateOutputPath)NilFrameworkResources/%(_NilFrameworkResx.GeneratedName).json</Manifest>
+      </_NilFrameworkResx>
+      <_NilFrameworkResourceOutputs Include="@(_NilFrameworkResx->'%(Generated)')" />
+    </ItemGroup>
+    <RemoveDuplicates Inputs="@(_NilFrameworkResourceOutputs)"><Output TaskParameter="Filtered" ItemName="_NilFrameworkUniqueResourceOutputs" /></RemoveDuplicates>
+    <Error Condition="'@(_NilFrameworkResourceOutputs->Count())' != '@(_NilFrameworkUniqueResourceOutputs->Count())'" Text="Resource catalogs need distinct GeneratedName metadata." />
+    <Error Condition="'%(_NilFrameworkResx.Designer)' == ''" Text="NilFrameworkResource requires the original nanoFramework Designer path." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('%(_NilFrameworkResx.GeneratedName)', '^[A-Za-z0-9_][A-Za-z0-9_.-]*$'))" Text="Resource GeneratedName must be a filename stem without directories." />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="&quot;$(NilFrameworkPython)&quot; &quot;$(NilFrameworkRoot)/tooling/compile-resources.py&quot; --resx &quot;%(_NilFrameworkResx.FullPath)&quot; --designer &quot;%(_NilFrameworkResx.Designer)&quot; --root &quot;$(NilFrameworkResourceRoot)&quot; --output &quot;%(_NilFrameworkResx.Generated)&quot; --manifest &quot;%(_NilFrameworkResx.Manifest)&quot;" />
+    <ItemGroup>
+      <Compile Remove="@(_NilFrameworkResx->'%(Designer)')" />
+      <EmbeddedResource Remove="@(NilFrameworkResource)" />
+      <Compile Include="@(_NilFrameworkResourceOutputs)" />
+      <FileWrites Include="@(_NilFrameworkResourceOutputs);@(_NilFrameworkResx->'%(Manifest)')" />
+    </ItemGroup>
+  </Target>
+</Project>

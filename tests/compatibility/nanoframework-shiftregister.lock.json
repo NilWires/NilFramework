@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scope": "Production ShiftRegister/Sn74hc595/Multiplexing closure; duplicate Shared copies and upstream tests excluded",
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Multiplexing/GpioOutputSegment.cs",
+          "bytes": 4238,
+          "sha256": "a1ba25810e79b1482419faecd2b85adb8768d5cb852aa39e671bfeab71af2341"
+        },
+        {
+          "path": "devices/Multiplexing/IOutputSegment.cs",
+          "bytes": 1850,
+          "sha256": "2e25dabf02fa75ea31f216ae65758c887ed6e3789d367ad9acbfd091f402f48e"
+        },
+        {
+          "path": "devices/Multiplexing/VirtualOutputSegment.cs",
+          "bytes": 4123,
+          "sha256": "e518cf0e39c6b6b7ba369db87de0e464764b796ab4266643a097c3c8c2392c6b"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.cs",
+          "bytes": 12418,
+          "sha256": "50dedc6bee056fc68285025f36ebb1c0eb5c5ff75f93bd1fb5bf3836cb6455df"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegisterPinMapping.cs",
+          "bytes": 2939,
+          "sha256": "44933cae49daa6e75a02e660b1541f9b6f11ca8b14998fa1180ccf0973d2a575"
+        },
+        {
+          "path": "devices/Sn74hc595/Sn74hc595.cs",
+          "bytes": 2471,
+          "sha256": "dfc41b2203107c155f2f9fb4914f98f474cb4a719866885d4a4e924b3b2881be"
+        },
+        {
+          "path": "devices/Sn74hc595/Sn74hc595PinMapping.cs",
+          "bytes": 3094,
+          "sha256": "144f713cf397b51b5c4e6aca8c597fa9eabe67e79db9fb41e443fe13f226badd"
+        }
+      ]
+    }
+  ]
+}

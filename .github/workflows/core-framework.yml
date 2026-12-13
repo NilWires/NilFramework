@@ -1,0 +1,456 @@
+name: Core framework host models
+
+# Runs only when started by hand. The project does not use hosted runs: the steps below are run on a
+# development computer with tooling/run-ci-locally.py, which reads this file.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still in progress.
+concurrency:
+  group: core-framework-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host models / ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        suite: [foundation, bcl, peripherals, drivers]
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.404'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare pinned LLVM and CPU-model dependency
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lock = Get-Content tooling/toolchain-lock.json -Raw | ConvertFrom-Json
+          $archive = Join-Path $env:RUNNER_TEMP 'llvm.tar.xz'
+          Invoke-WebRequest -Uri $lock.llvm.url -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $lock.llvm.archiveSha256) { throw 'LLVM archive hash mismatch' }
+          $destination = Join-Path $env:RUNNER_TEMP 'llvm'
+          New-Item -ItemType Directory -Path $destination | Out-Null
+          tar -xf $archive -C $destination
+          if ($LASTEXITCODE -ne 0) { throw 'LLVM extraction failed' }
+          $clang = Get-ChildItem $destination -Recurse -Filter clang.exe | Select-Object -First 1
+          "LLVM_BIN=$($clang.DirectoryName)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          python -m pip install unicorn==2.1.4
+          if ($LASTEXITCODE -ne 0) { throw 'CPU model dependency installation failed' }
+      - name: Unified board snapshot and connector contracts
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: |
+          python tooling/sync-board-profiles.py
+          if ($LASTEXITCODE -ne 0) { throw 'Board snapshots are stale' }
+          python tooling/generate-pins.py
+          if ($LASTEXITCODE -ne 0) { throw 'Pin constants are stale' }
+          python -m unittest discover -s tests/device-workflow -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Device/profile contracts failed' }
+          node tests/debugger/pinout.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Pinout rendering contracts failed' }
+      - name: Build compiler with the default bundled resolver
+        shell: pwsh
+        run: dotnet build compiler/NilFramework.Compiler -c Release --nologo
+      - name: Prepare binary framework for independent peripheral and driver jobs
+        if: matrix.suite == 'peripherals' || matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          $pack = Get-ChildItem "$env:DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" -Directory | Where-Object Name -Like '10.*' | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          python tooling/package-framework.py --output "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --reference-pack "$($pack.FullName)/ref/net10.0"
+          if ($LASTEXITCODE -ne 0) { throw 'Independent framework package failed' }
+      - name: Physical pin constants and GPIO models
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-pins.py --output "$env:RUNNER_TEMP/core/pins" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Pinned linker offline and integrity contracts
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-stm32-linker-inputs.py --output "$env:RUNNER_TEMP/core/linker-inputs"
+      - name: Foundation board ownership and SDK installation contracts
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-foundation.py --output "$env:RUNNER_TEMP/core/foundation-tools" --gates boards installer
+      - name: nRF54L15 production peripheral adapters on host models
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: python tooling/test-nrf54l15.py --output "$env:RUNNER_TEMP/core/nrf54" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Purchased-board peripheral profiles and safe dispatch
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-peripheral-profiles.py --output "$env:RUNNER_TEMP/core/peripheral-profiles"
+      - name: Concurrent peripheral ownership, callbacks and GC on host SDK doubles
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: python tooling/test-peripheral-boards.py --output "$env:RUNNER_TEMP/core/coexistence" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --boards esp32-c6-devkitc-1-n8 --entries Coexistence ExtraPins --managed-repeats 32 --max-methods 512 --host-model
+      - name: Editor contracts for devices and projects (no hardware or UI)
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: |
+          node tests/debugger/extension.contract.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tests/debugger/devices.test.js
+          exit $LASTEXITCODE
+      - name: Device workflow, cancellation and retry contracts
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests/device-workflow -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tests/debugger/workflow.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tests/debugger/sdk-concurrency.test.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # The publisher and the public export belong to the development repository only.
+          if (Test-Path tests/test_preview_publisher.py) {
+            python tests/test_preview_publisher.py
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          if (Test-Path tooling/export-public.py) {
+            python tooling/export-public.py --allow-dirty --output "$env:RUNNER_TEMP/core/public-copy"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          node tests/debugger/process.test.js
+          exit $LASTEXITCODE
+      - name: Device tool protocol models (C#, no hardware)
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: dotnet run --project tests/NilFramework.Device.Tests -c Release --artifacts-path "$env:RUNNER_TEMP/core/device-tool"
+      - name: Board build dispatch without hardware (legacy)
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-board-dispatch.py --output "$env:RUNNER_TEMP/core/board-dispatch"
+      - name: Purchased board bootstrap dispatch and capability refusals
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-board-bootstrap.py --output "$env:RUNNER_TEMP/core/board-bootstrap"
+      - name: Generated board identity and tamper rejection
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-project-board.py --output "$env:RUNNER_TEMP/core/board-inputs"
+      - name: New project source and binary ownership contracts
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-new-project.py --output "$env:RUNNER_TEMP/core/project-generation"
+      - name: SDK callback startup selection
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-sdk-callback-selection.py --output "$env:RUNNER_TEMP/core/callback-selection" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: CPU model return outside executable ELF regions
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-model-return.py --output "$env:RUNNER_TEMP/core/model-return" --llvm-bin "$env:LLVM_BIN"
+      - name: Pinned upstream metadata oracle
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-dotnet-typesystem.py --output "$env:RUNNER_TEMP/core/typesystem" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Resolver adapter and identical target IR
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-resolver-adapter.py --output "$env:RUNNER_TEMP/core/resolver" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --upstream-library "$env:RUNNER_TEMP/core/typesystem/bin/Release/net10.0/NilFramework.Upstream.TypeSystem.dll"
+      - name: Differential source-profile models with default resolver
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-collections.py --output "$env:RUNNER_TEMP/core/default-collections" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Differential source-profile models with shadow binding
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-collections.py --output "$env:RUNNER_TEMP/core/collections" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --resolver shadow --resolver-plugin "$env:RUNNER_TEMP/core/resolver/managed/bin/NilFramework.DotNetResolver/release/NilFramework.DotNetResolver.dll"
+      - name: Compiler budget boundaries
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: python tooling/test-compilation-limits.py --output "$env:RUNNER_TEMP/core/limits" --dotnet dotnet
+      - name: Bounded diagnostic text and string-array concatenation
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-debug-log.py --output "$env:RUNNER_TEMP/core/debug-log" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Seeded Random compatibility and small integer text
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-random.py --output "$env:RUNNER_TEMP/core/random" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Guid values and explicit entropy capability
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-guid.py --output "$env:RUNNER_TEMP/core/guid" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Base64 and static NF symbol contracts
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          python tooling/test-sample-project-symbols.py --output "$env:RUNNER_TEMP/core/sample-symbols"
+          if ($LASTEXITCODE -ne 0) { throw 'Static NF symbol translation failed' }
+          python tooling/test-base64.py --output "$env:RUNNER_TEMP/core/base64" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Integer parsing and pinned Samples tables
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          $snapshot = "$env:RUNNER_TEMP/core/samples-input"
+          git init $snapshot
+          if ($LASTEXITCODE -ne 0) { throw 'Samples init failed' }
+          git -C $snapshot remote add origin https://github.com/nanoframework/Samples.git
+          git -C $snapshot fetch --depth=1 origin 33488311b6c09aa7e019eba41822c57ef0939925
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Samples fetch failed' }
+          git -C $snapshot -c core.hooksPath=NUL checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Samples checkout failed' }
+          python tooling/test-integer-parsing.py --snapshot $snapshot --output "$env:RUNNER_TEMP/core/integer-parsing" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --entries Comparisons Byte UInt64 PinnedFloatRun
+      - name: Standalone SDK installation and new STM32 project
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          python tooling/package-native-sdk.py --output "$env:RUNNER_TEMP/core/standalone-sdk" --dotnet dotnet
+          if ($LASTEXITCODE -ne 0) { throw 'Standalone SDK packaging failed' }
+          python tooling/test-installed-device-project.py --sdk "$env:RUNNER_TEMP/core/standalone-sdk" --output "$env:RUNNER_TEMP/core/installed-project" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --compile-only
+          if ($LASTEXITCODE -ne 0) { throw 'Installed SDK project acceptance failed' }
+      - name: Binary framework package and transitive consumer
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          $pack = Get-ChildItem "$env:DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" -Directory | Where-Object Name -Like '10.*' | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          python tooling/package-framework.py --output "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --reference-pack "$($pack.FullName)/ref/net10.0"
+          if ($LASTEXITCODE -ne 0) { throw 'Framework package failed' }
+          python tooling/test-framework-assemblies.py --output "$env:RUNNER_TEMP/core/framework" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Streaming text, char casing and actual JSON source models
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          $pack = Get-ChildItem "$env:DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" -Directory | Where-Object Name -Like '10.*' | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          $feed = "$env:RUNNER_TEMP/core/framework-esp-feed"
+          python tooling/package-framework.py --output $feed --dotnet dotnet --reference-pack "$($pack.FullName)/ref/net10.0" --platform ESP32
+          if ($LASTEXITCODE -ne 0) { throw 'ESP shared framework package failed' }
+          python tooling/test-char-case.py --output "$env:RUNNER_TEMP/core/char-case" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Exhaustive char casing failed' }
+          python tooling/test-text-reader.py --output "$env:RUNNER_TEMP/core/text-reader" --feed $feed --framework-version 0.1.0-preview.30 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Streaming text contracts failed' }
+          python tooling/test-stringbuilder-insert.py --output "$env:RUNNER_TEMP/core/string-insert" --feed $feed --framework-version 0.1.0-preview.30 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'String insertion failed' }
+          python tooling/test-json-contracts.py --output "$env:RUNNER_TEMP/core/json-schema" --feed $feed --framework-version 0.1.0-preview.30 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned JSON schema models failed' }
+          python tooling/test-json-contracts.py --output "$env:RUNNER_TEMP/core/json-config" --configuration-sample "$env:RUNNER_TEMP/core/samples-input" --sources-cache "$env:RUNNER_TEMP/core/json-schema/sources" --feed $feed --framework-version 0.1.0-preview.30 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Original JSON configuration Main failed' }
+      - name: Enum identity CLR oracle and host models
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-enum-identity.py --output "$env:RUNNER_TEMP/core/enums" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Nullable array interfaces and enum formatting
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-profile-values.py --output "$env:RUNNER_TEMP/core/profile-values" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Array covariance and copy conversions
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: python tooling/test-array-conversions.py --output "$env:RUNNER_TEMP/core/array-conversions" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: Calendar and UTF-8 through the binary framework
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          python tooling/test-calendar.py --output "$env:RUNNER_TEMP/core/calendar" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Calendar models failed' }
+          python tooling/test-utf8.py --output "$env:RUNNER_TEMP/core/utf8" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'UTF-8 models failed' }
+      - name: Native integers and unsafe boundaries
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          python tooling/test-native-integers.py --output "$env:RUNNER_TEMP/core/native-integers" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Native integer models failed' }
+          python tooling/test-unsafe-gates.py --output "$env:RUNNER_TEMP/core/unsafe" --dotnet dotnet
+          if ($LASTEXITCODE -ne 0) { throw 'Unsafe gates failed' }
+      - name: Cooperative cancellation and task waiting
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-cancellation-oracle.py --output "$env:RUNNER_TEMP/core/cancellation-clr" --dotnet dotnet
+          if ($LASTEXITCODE -ne 0) { throw 'Cancellation oracle failed' }
+          python tooling/test-tasks.py --output "$env:RUNNER_TEMP/core/cancellation" --cases CancellationCallbacks CancellationFaults CancellationLinked CancellationTimers CancellationCapacity TaskCancellationIdentity WaitingCompletion WaitingTimeout WaitingCancellation WaitingFaults --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --resolver shadow
+          if ($LASTEXITCODE -ne 0) { throw 'Cancellation/waiting models failed' }
+      - name: Critical audit regressions for deferred cancellation and constrained GC
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-tasks.py --output "$env:RUNNER_TEMP/core/deferred-cancel" --cases DeviceBackendFaults DeferredDeviceFailures DeviceFailures --max-methods 512 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Deferred cancellation models failed' }
+          python tooling/test-framework-backlog.py --output "$env:RUNNER_TEMP/core/constrained-gc" --entries ConstrainedObjects --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Constrained boxing GC models failed' }
+      - name: High-priority audit regressions on host models
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-tasks.py --output "$env:RUNNER_TEMP/core/continuation-capacity" --cases ContinuationCapacityFinally ContinuationCapacityMixed ContinuationCapacityFullThenAsync --max-methods 512 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --skip-compiler-build
+          if ($LASTEXITCODE -ne 0) { throw 'Continuation capacity models failed' }
+          python tooling/test-framework-backlog.py --output "$env:RUNNER_TEMP/core/nullable-culture" --entries NullableBoxing CultureNumerics BooleanFormatting --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Nullable boxing / numeric lowering models failed' }
+          python tooling/test-compiler-culture.py --output "$env:RUNNER_TEMP/core/compiler-culture" --dotnet dotnet --llvm-bin "$env:LLVM_BIN"
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler output depends on the host culture' }
+          python tooling/test-sdk-ports.py --output "$env:RUNNER_TEMP/core/sdk-ports" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --skip-compiler-build
+          if ($LASTEXITCODE -ne 0) { throw 'ESP32/STM32 port contracts failed' }
+          python tooling/test-pico-adapter-models.py --output "$env:RUNNER_TEMP/core/pico-adapters" --llvm-bin "$env:LLVM_BIN"
+          if ($LASTEXITCODE -ne 0) { throw 'RP adapter contracts failed' }
+          python -B tests/debugger/test_protocol.py
+          if ($LASTEXITCODE -ne 0) { throw 'Debugger protocol restrictions failed' }
+          python tooling/test-heap-lookup.py --output "$env:RUNNER_TEMP/core/heap-lookup" --llvm-bin "$env:LLVM_BIN"
+          if ($LASTEXITCODE -ne 0) { throw 'Heap ownership lookup exceeded its instruction budget' }
+      - name: GPIO pin events and capture-time debounce through binary framework
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: python tooling/test-gpio-events.py --output "$env:RUNNER_TEMP/core/gpio-events" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+      - name: ADC and PWM with production adapters and SDK doubles
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-analog.py --output "$env:RUNNER_TEMP/core/analog-rp" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'RP ADC/PWM models failed' }
+          python tooling/test-analog.py --output "$env:RUNNER_TEMP/core/analog-esp" --platform ESP32 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'ESP ADC/PWM models failed' }
+          python tooling/test-analog.py --output "$env:RUNNER_TEMP/core/analog-stm" --platform STM32 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'STM ADC/PWM models failed' }
+      - name: UART with production adapters and SDK doubles
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-uart.py --output "$env:RUNNER_TEMP/core/uart-rp" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'RP UART models failed' }
+          python tooling/test-uart.py --output "$env:RUNNER_TEMP/core/uart-esp" --platform ESP32 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'ESP UART models failed' }
+          python tooling/test-uart.py --output "$env:RUNNER_TEMP/core/uart-stm" --platform STM32 --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'STM UART models failed' }
+      - name: System services, persistent settings and retained faults
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          foreach ($platform in @('RP2354','ESP32','STM32')) {
+            python tooling/test-system-services.py --output "$env:RUNNER_TEMP/core/system-$platform" --platform $platform --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+            if ($LASTEXITCODE -ne 0) { throw "System services failed: $platform" }
+            python tooling/test-settings-providers.py --output "$env:RUNNER_TEMP/core/settings-$platform" --platform $platform --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+            if ($LASTEXITCODE -ne 0) { throw "Settings providers failed: $platform" }
+          }
+          python tooling/test-faults.py --output "$env:RUNNER_TEMP/core/faults" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Fault diagnostics failed' }
+          python tooling/test-settings-powercuts.py --output "$env:RUNNER_TEMP/core/settings-cuts" --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Journal power cuts failed' }
+          python tooling/test-array-empty.py --output "$env:RUNNER_TEMP/core/array-empty" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Array.Empty failed' }
+      - name: Network models of sockets, Wi-Fi, SNTP, HTTP and MQTT clients over scripted peers
+        if: matrix.suite == 'peripherals'
+        shell: pwsh
+        run: |
+          python tooling/test-sockets.py --output "$env:RUNNER_TEMP/core/net-sockets" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Socket models failed' }
+          python tooling/test-wifi.py --output "$env:RUNNER_TEMP/core/net-wifi" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Wi-Fi models failed' }
+          python tooling/test-sntp.py --output "$env:RUNNER_TEMP/core/net-sntp" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'SNTP models failed' }
+          python tooling/test-mqtt.py --output "$env:RUNNER_TEMP/core/net-mqtt" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'MQTT models failed' }
+          python tooling/test-http-project.py --output "$env:RUNNER_TEMP/core/net-http" --pinned-sources "$env:RUNNER_TEMP/core/net-http-sources" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'HTTP project models failed' }
+      - name: Real pinned RTC and Servo source and binary consumers
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-rtc-servo.py --output "$env:RUNNER_TEMP/core/rtc-servo-source" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'RTC/Servo source failed' }
+          python tooling/test-rtc-servo.py --output "$env:RUNNER_TEMP/core/rtc-servo-binary" --source-cache "$env:RUNNER_TEMP/core/rtc-servo-source/upstream" --offline --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'RTC/Servo binary failed' }
+      - name: Debug views, DMA cache contract and SDK installer without UI
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: |
+          python tests/debugger/managed_views.py
+          if ($LASTEXITCODE -ne 0) { throw 'Managed debugger views failed' }
+          python tests/debugger/native_views.py
+          if ($LASTEXITCODE -ne 0) { throw 'Native debugger views failed' }
+          python tooling/test-h7-cache.py --output "$env:RUNNER_TEMP/core/h7-cache" --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'H7 cache boundary contracts failed' }
+          python tooling/test-sdk-install.py --output "$env:RUNNER_TEMP/core/install-contracts"
+          if ($LASTEXITCODE -ne 0) { throw 'SDK installer contracts failed' }
+          node tests/debugger/extension.contract.js
+          if ($LASTEXITCODE -ne 0) { throw 'Extension contracts failed' }
+          node tests/debugger/project.test.js "$env:RUNNER_TEMP/core/node-project"
+          if ($LASTEXITCODE -ne 0) { throw 'Project discovery contracts failed' }
+      - name: Bounded sleep and native libm IEEE contracts
+        if: matrix.suite == 'bcl'
+        shell: pwsh
+        run: |
+          python tooling/test-thread-sleep.py --output "$env:RUNNER_TEMP/core/thread-sleep" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Finite sleep contracts failed' }
+          python tooling/test-math-oracle.py --output "$env:RUNNER_TEMP/core/math-clr" --dotnet dotnet
+          if ($LASTEXITCODE -ne 0) { throw 'CLR math oracle failed' }
+          python tooling/test-math-transcendentals.py --output "$env:RUNNER_TEMP/core/math-models" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Math models failed' }
+      - name: Pinned HCSR04 GPIO timing paths and managed clock APIs
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-hcsr04.py --output "$env:RUNNER_TEMP/core/hcsr-source" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'HCSR04 source failed' }
+          python tooling/test-hcsr04.py --output "$env:RUNNER_TEMP/core/hcsr-binary" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --source-cache "$env:RUNNER_TEMP/core/hcsr-source/upstream" --offline
+          if ($LASTEXITCODE -ne 0) { throw 'HCSR04 binary failed' }
+      - name: DisplayControl, Bitmap and Font with the ILI9341 graphic driver on the SPI model
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          dotnet build samples/PresentationSoak/PresentationSoak.csproj -c Release --nologo -p:NilFrameworkSkipNativeBuild=true "-p:ArtifactsPath=$env:RUNNER_TEMP/core/presentation-sample"
+          if ($LASTEXITCODE -ne 0) { throw 'Presentation soak sample compilation failed' }
+          python tooling/test-graphics.py --output "$env:RUNNER_TEMP/core/graphics" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Graphics display model failed' }
+          python tooling/test-graphics.py --presentation --heap-bytes 131072 --output "$env:RUNNER_TEMP/core/presentation" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Presentation pixel and controls model failed' }
+          python tooling/test-exception-console.py --output "$env:RUNNER_TEMP/core/exception-console" --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Exception console model failed' }
+          python tooling/test-heap-diagnostics.py --output "$env:RUNNER_TEMP/core/heap-diagnostics" --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Logical heap diagnostics model failed' }
+      - name: Unchanged NF shift registers and cooperative cancellation handles
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-shiftregister.py --output "$env:RUNNER_TEMP/core/shift-source" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'NF shift register source failed' }
+          python tooling/test-shiftregister.py --output "$env:RUNNER_TEMP/core/shift-binary" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --source-cache "$env:RUNNER_TEMP/core/shift-source/upstream" --offline
+          if ($LASTEXITCODE -ne 0) { throw 'NF shift register binary failed' }
+      - name: Unchanged SSD1306 source and binary driver plus Array.Clear contracts
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-ssd1306.py --output "$env:RUNNER_TEMP/core/ssd-source" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'SSD1306 source failed' }
+          python tooling/test-ssd1306.py --output "$env:RUNNER_TEMP/core/ssd-binary" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host --source-cache "$env:RUNNER_TEMP/core/ssd-source/upstream" --offline
+          if ($LASTEXITCODE -ne 0) { throw 'SSD1306 binary failed' }
+      - name: Real pinned BMP280 and WeatherHelper separate library
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-bmp280.py --max-methods 512 --output "$env:RUNNER_TEMP/core/bmp280" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'BMP280/WeatherHelper failed' }
+      - name: Compiled compact API inventory and canonical reference ownership
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-profile-manifest.py --output "$env:RUNNER_TEMP/core/profile-surface" --dotnet dotnet --inspector "$env:RUNNER_TEMP/core/framework-feed/tool/bin/NilFramework.ReferenceProfile/release/NilFramework.ReferenceProfile.dll" --implementation "$env:RUNNER_TEMP/core/framework-feed/normalized/lib/NilFramework.Framework.dll" --reference "$env:RUNNER_TEMP/core/framework-feed/profile/NilFramework.Framework.reference.dll"
+          if ($LASTEXITCODE -ne 0) { throw 'Compact API surface failed' }
+      - name: Explicit GC collection source and binary contracts
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: |
+          python tooling/test-gc-api.py --output "$env:RUNNER_TEMP/core/gc-source" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Source GC API failed' }
+          python tooling/test-gc-api.py --output "$env:RUNNER_TEMP/core/gc-binary" --feed "$env:RUNNER_TEMP/core/framework-feed" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --architectures host
+          if ($LASTEXITCODE -ne 0) { throw 'Binary GC API failed' }
+      - name: Private source package restore and execution
+        if: matrix.suite == 'drivers'
+        shell: pwsh
+        run: python tooling/test-collections-package.py --output "$env:RUNNER_TEMP/core/package" --dotnet dotnet --llvm-bin "$env:LLVM_BIN" --target model-host
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-framework-${{ matrix.suite }}-evidence
+          path: ${{ runner.temp }}/core
+          retention-days: 7

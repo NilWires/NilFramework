@@ -1,0 +1,7 @@
+--- a/samples/Converter.Base64/Base64TestingShared/TestCode.cs
++++ b/samples/Converter.Base64/Base64TestingShared/TestCode.cs
+@@ -60,3 +60,3 @@
+ #if (NANOFRAMEWORK_1_0)
+-            if (base64DecodeConvertionResult.GetHashCode() != base64TestDecode.GetHashCode())
++            if (!Base64SamplePort.Check.Equal(base64DecodeConvertionResult, base64TestDecode))
+ #else

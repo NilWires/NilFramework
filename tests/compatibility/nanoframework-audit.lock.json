@@ -1,0 +1,1872 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-11-14",
+  "priority": "primary",
+  "scope": "Curated runtime sources and dependency manifests; excludes samples/tests/tools. Not full repository coverage.",
+  "driverGroups": [
+    "At24cxx",
+    "Mcp3xxx",
+    "Sn74hc595",
+    "ShiftRegister",
+    "Relay4",
+    "Bh1750fvi",
+    "Bmxx80",
+    "Ads1115",
+    "Button",
+    "Mcp23xxx",
+    "Ssd13xx",
+    "Rtc",
+    "ServoMotor",
+    "Hcsr04",
+    "Ws28xx",
+    "Ws28xx.Esp32",
+    "GnssDevice",
+    "Ds18b20"
+  ],
+  "supportGroups": [
+    "Multiplexing",
+    "System.Buffers.Binary.BinaryPrimitives",
+    "System.Buffers.Helpers",
+    "System.Device.Model",
+    "System.Diagnostics.Stopwatch",
+    "System.Drawing",
+    "System.Numerics",
+    "NumberHelper"
+  ],
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/Ads1115/Ads1115.cs",
+          "bytes": 28611,
+          "sha256": "30f70e1482e260a6d7f75ac945ed2ac434d15a0b083e2e64dd69ba602dbfa442"
+        },
+        {
+          "path": "devices/Ads1115/Ads1115.nfproj",
+          "bytes": 7080,
+          "sha256": "ca41d45dd7298c11eacc5d5433bb96f70bc4676b1bd88dcab8731f8c48d333cd"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorLatching.cs",
+          "bytes": 445,
+          "sha256": "c8735db4cce911ab03e63ef6826917066e1d414e13d9b3b0eafadfc478fd9de5"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorMode.cs",
+          "bytes": 434,
+          "sha256": "c70395070da93185581235c1d0cbd3c56a2a1e885e8c45c9d14e9bf582a7080e"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorPolarity.cs",
+          "bytes": 435,
+          "sha256": "105af3f848a80acba46e29c059d1f3c9f510ae10abfb098daeb921e55918b543"
+        },
+        {
+          "path": "devices/Ads1115/ComparatorQueue.cs",
+          "bytes": 593,
+          "sha256": "9afe6d7025f8f586f79832e4d7dec1a57cca659fa2e7a090e0f791b7364830d9"
+        },
+        {
+          "path": "devices/Ads1115/DataRate.cs",
+          "bytes": 1014,
+          "sha256": "26d09fcb52061dd2e44b1f8d11be815e68df7d72bc472612a8edf8cd81352174"
+        },
+        {
+          "path": "devices/Ads1115/DeviceMode.cs",
+          "bytes": 482,
+          "sha256": "b82f3560077ae534051ce112a77d1fbc2865f3a7406d6464a8788f3e52535ea9"
+        },
+        {
+          "path": "devices/Ads1115/I2cAddress.cs",
+          "bytes": 738,
+          "sha256": "c2d0e0287d37ec66f07233ed2aeb1b5481f6a923297e0eb5cd838cb19771544a"
+        },
+        {
+          "path": "devices/Ads1115/InputMultiplexer.cs",
+          "bytes": 1778,
+          "sha256": "e38c2e39a5fb2e31fa9ed60fdc7b11d3e69ad005970524b64c7b61de03c8b275"
+        },
+        {
+          "path": "devices/Ads1115/MeasuringRange.cs",
+          "bytes": 1217,
+          "sha256": "f4721360fc9d54cd62b2ab95fd51d14b71f15dac389ed6ce881957bdf80c6ffb"
+        },
+        {
+          "path": "devices/Ads1115/Register.cs",
+          "bytes": 441,
+          "sha256": "ad4e8c40ebd76a72828d3a48e52791422789e170bc20f0b89fc73a27b9f67efd"
+        },
+        {
+          "path": "devices/Ads1115/packages.config",
+          "bytes": 1291,
+          "sha256": "3ecb7a89aa5346828d01afcc5992ab0a7d382b1bc2abc63caec4a0bb3cbf0430"
+        },
+        {
+          "path": "devices/Ads1115/packages.lock.json",
+          "bytes": 3263,
+          "sha256": "7c6c0c4b1ee3ed575a80036b02399d5df67d3c0586d91d33256acb51226205d4"
+        },
+        {
+          "path": "devices/Ads1115/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/At24cxx/At24Base.cs",
+          "bytes": 7960,
+          "sha256": "50d4c4db0c2b5a4ec0afa33634e41ab6bc17d2fc6d83c264e4abed2966f8e8d0"
+        },
+        {
+          "path": "devices/At24cxx/At24c128.cs",
+          "bytes": 741,
+          "sha256": "97e963161a0cc3a506f55f2ec04aeaa18952e8e16ab4a522151a58d09fb3114a"
+        },
+        {
+          "path": "devices/At24cxx/At24c256.cs",
+          "bytes": 741,
+          "sha256": "a8389904a44e8fa5777ea4ed65632d7f22996fb62b372ebba0f09779962d163f"
+        },
+        {
+          "path": "devices/At24cxx/At24c32.cs",
+          "bytes": 736,
+          "sha256": "19e80658bd2a6b8146e94a8d3fc38c7181e48bd527c61b96d22389ca0e0aef44"
+        },
+        {
+          "path": "devices/At24cxx/At24c64.cs",
+          "bytes": 734,
+          "sha256": "f03211aad318855a660a1a323a4c475540838bc838c70aefe9ab0ea1697a80b6"
+        },
+        {
+          "path": "devices/At24cxx/At24cxx.nfproj",
+          "bytes": 4769,
+          "sha256": "7e0060fadcc45bbb4e0f0d0a82a2ad9702d16e10d32ed9fe1a07d51322c7a132"
+        },
+        {
+          "path": "devices/At24cxx/packages.config",
+          "bytes": 481,
+          "sha256": "27ccfb0043c74d24fef606e6288a910123f756aa1284871279c674bf0c6e776c"
+        },
+        {
+          "path": "devices/At24cxx/packages.lock.json",
+          "bytes": 1113,
+          "sha256": "c12bc622f2217be16e10742d19d3a7fd7aedf19ba919feb90b2df47f004cff32"
+        },
+        {
+          "path": "devices/At24cxx/version.json",
+          "bytes": 420,
+          "sha256": "a12255274b86d5d85b4f19bd72c63a393faf115a97b9104813d2df707ebf9b9a"
+        },
+        {
+          "path": "devices/Bh1750fvi/Bh1750fvi.cs",
+          "bytes": 4179,
+          "sha256": "3ac30b2f40b9675e3075f250104f1266bc91013dcc3475f4be638461143ef1e9"
+        },
+        {
+          "path": "devices/Bh1750fvi/Bh1750fvi.nfproj",
+          "bytes": 5555,
+          "sha256": "b86c5578c0657c1ae28f6f51f712a8ecb2841dd4269236b7199fdef274de70e8"
+        },
+        {
+          "path": "devices/Bh1750fvi/Command.cs",
+          "bytes": 396,
+          "sha256": "7c06a33dd2fc49bac8618204447f8411eaa53e552b58af2fcd5e855e5ffc31b3"
+        },
+        {
+          "path": "devices/Bh1750fvi/I2cAddress.cs",
+          "bytes": 527,
+          "sha256": "58b34e9db4a3832f38dfc8fa63fc99a4a127770c8208e9ef4996d77bc5a7d5e6"
+        },
+        {
+          "path": "devices/Bh1750fvi/MeasuringMode.cs",
+          "bytes": 1744,
+          "sha256": "0efc569229fefe9f63520c98878b10a21e8cd68dd942bd23095a6bc810e93a1b"
+        },
+        {
+          "path": "devices/Bh1750fvi/packages.config",
+          "bytes": 801,
+          "sha256": "6aaec2e06a6d3b3db0da4f1d29dc0f921b001a0694318fc92b451b9b5e0ea5be"
+        },
+        {
+          "path": "devices/Bh1750fvi/packages.lock.json",
+          "bytes": 1937,
+          "sha256": "d2fd1f9cf95c8bff8a7bab008a0d6b963af438b847f6b65755fc3038b6c2aebd"
+        },
+        {
+          "path": "devices/Bh1750fvi/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Bmxx80/Bme280.cs",
+          "bytes": 7068,
+          "sha256": "f8e0981476eb913a21a033ba9d007b81a8e7373f503131247751e55864f68387"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680.cs",
+          "bytes": 29969,
+          "sha256": "89ef62b60a26e044f837e0bf104f65b571d72f37b77a52b955b4ad5849438d12"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfile.cs",
+          "bytes": 1353,
+          "sha256": "f0de39123470a99b76ee9bc0114cd8b71eb635a848c05b755c5bcf476542c353"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfileConfig.cs",
+          "bytes": 2243,
+          "sha256": "284bf40bcf11637dee9d5596c145e225d1d981e29e0a6b5d7fd1532269f7cbb3"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680Mask.cs",
+          "bytes": 604,
+          "sha256": "7de81841a0d530fb36f3307d523c9b6d9d93e981c528c89a5e97bdb5f9105aff"
+        },
+        {
+          "path": "devices/Bmxx80/Bmp280.cs",
+          "bytes": 1678,
+          "sha256": "8a2879b0e9aafc53b1204214069e4a1d6413e0643992e6ab99e29029be634357"
+        },
+        {
+          "path": "devices/Bmxx80/Bmx280Base.cs",
+          "bytes": 12817,
+          "sha256": "905d3e09a6384f1577f2d36b68157f0145a7f2b54be55357ddf15da7f995bb54"
+        },
+        {
+          "path": "devices/Bmxx80/Bmxx80.nfproj",
+          "bytes": 8707,
+          "sha256": "66b1c37d2aee28595618343b44d5c44627ad372b96e5118c297ad7fbd8b0ba76"
+        },
+        {
+          "path": "devices/Bmxx80/Bmxx80Base.cs",
+          "bytes": 13484,
+          "sha256": "6e7394bb36c6f9f411eb5f0ca14b6aa20b30ae34334b2ab528de9b6c83b48fbb"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bme280CalibrationData.cs",
+          "bytes": 1713,
+          "sha256": "0b0b0848360465e464a30f8212a474ed238675492cd819f2e661585e995ca43a"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bme680CalibrationData.cs",
+          "bytes": 4171,
+          "sha256": "532c8fa4e8af696fbbfb4c5ffc79f5de4a9c728a654cfbc0193fe8b3ae14fc11"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bmp280CalibrationData.cs",
+          "bytes": 1846,
+          "sha256": "96ea251c76ebac0cdf9859930a694a75d22d86daa2b11b9833621b24159bb3c1"
+        },
+        {
+          "path": "devices/Bmxx80/CalibrationData/Bmxx80CalibrationData.cs",
+          "bytes": 1116,
+          "sha256": "e5f88dce14fab04a7069cb8359a451d8b74594f4d2ae28bf37eada1eb2ddbb13"
+        },
+        {
+          "path": "devices/Bmxx80/DeviceStatus.cs",
+          "bytes": 839,
+          "sha256": "2a3d672280887ebc4cfe0e4bcc4be0571465035a3a4c6e8a730b30348e3329d0"
+        },
+        {
+          "path": "devices/Bmxx80/FilteringMode/Bme680FilteringMode.cs",
+          "bytes": 1221,
+          "sha256": "1e95a108e32500503b285dafdf81118ebe948258cd9e773ecfaa63b934a65822"
+        },
+        {
+          "path": "devices/Bmxx80/FilteringMode/Bmx280FilteringMode.cs",
+          "bytes": 1239,
+          "sha256": "c2d48dc4155e65a9c57ca69de9dad76911234c46c0f78bb131d52d994f19bbd8"
+        },
+        {
+          "path": "devices/Bmxx80/ListBme680HeaterProfileConfig.cs",
+          "bytes": 25152,
+          "sha256": "a7213d0267d34b158fc68236d671e87dd1ef3131e57b506ea2cdd6069b0b16ff"
+        },
+        {
+          "path": "devices/Bmxx80/PowerMode/Bme680PowerMode.cs",
+          "bytes": 856,
+          "sha256": "9d3febc4e48d7a95180b80f54732c3c70f23682f5781204ee5f4890fc0ddbcea"
+        },
+        {
+          "path": "devices/Bmxx80/PowerMode/Bmx280PowerMode.cs",
+          "bytes": 840,
+          "sha256": "0dd731fb2340e6eabb7a2749f732d92adf453907ac1dfab388184c38b7c40aaa"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bme280ReadResult.cs",
+          "bytes": 1685,
+          "sha256": "f6c44d583fc5ad22d060f25c984b5f11d143ef7e7fdb9c392fe490644403841e"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bme680ReadResult.cs",
+          "bytes": 2032,
+          "sha256": "46f5c7dcffa3ed4b2d72dd4a396a837893d809ff01b33ff3f4c5611adea07364"
+        },
+        {
+          "path": "devices/Bmxx80/ReadResult/Bmp280ReadResult.cs",
+          "bytes": 1794,
+          "sha256": "ca5787ff9705ac2d5027168b4e43c82e3bc1ccf37976c80d52a60273e9846b34"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bme280Register.cs",
+          "bytes": 508,
+          "sha256": "6f3548420429bb6e13a3a53336c17becf1bffeee0eb0b39606ed39e416d85776"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bme680Register.cs",
+          "bytes": 1443,
+          "sha256": "9c10a6bb8080c6221ca4251ad8d277ec1383f818ea5fc487b5be055d689cbca2"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bmx280Register.cs",
+          "bytes": 723,
+          "sha256": "7b187ee8c09779d437cf0d925bf39d18fb5b6223bbe49aa3e4f4f8cd34fbda29"
+        },
+        {
+          "path": "devices/Bmxx80/Register/Bmxx80Register.cs",
+          "bytes": 359,
+          "sha256": "4c9d0449b4f8383d7386287cb9f97cf682864a24041941560fd6ea4e44feba4a"
+        },
+        {
+          "path": "devices/Bmxx80/Sampling.cs",
+          "bytes": 1016,
+          "sha256": "7eaf7658263ce244fff2bcaf6da6dd34b375c9da4212e468ba8ed16f2888aa64"
+        },
+        {
+          "path": "devices/Bmxx80/StandbyTime.cs",
+          "bytes": 1124,
+          "sha256": "4e8c8a30800c67823a39d09e5c20744b85601c8d8c8f3bece7bbce2d2c572b66"
+        },
+        {
+          "path": "devices/Bmxx80/packages.config",
+          "bytes": 1511,
+          "sha256": "24e68fed55f76445ef05d4fd38c39213438c7e645a89fddb894953f6bc9dc3c8"
+        },
+        {
+          "path": "devices/Bmxx80/packages.lock.json",
+          "bytes": 3823,
+          "sha256": "ec4cd189e4d63d84ac402384abb4f2adade38b811db6712a7f81ada429e03a59"
+        },
+        {
+          "path": "devices/Bmxx80/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Button/Button.nfproj",
+          "bytes": 5017,
+          "sha256": "896df25a644d8803abba68ccac115cc81d43268b5f7be1811c703cd20452d778"
+        },
+        {
+          "path": "devices/Button/ButtonBase.cs",
+          "bytes": 7322,
+          "sha256": "f23e903be6221e0a0e3c3fb163e4dfe61cf3a64b434987795e4ad5a5dec61279"
+        },
+        {
+          "path": "devices/Button/ButtonHoldingEventArgs.cs",
+          "bytes": 482,
+          "sha256": "96a40d5aee2d1d85dc3d172b68c54906c55fc24c96a27bb732f3c644f21c3549"
+        },
+        {
+          "path": "devices/Button/ButtonHoldingState.cs",
+          "bytes": 542,
+          "sha256": "c6ef50bf8bca45f5631389b0029839918723086ca66d38785b360a4aee86268a"
+        },
+        {
+          "path": "devices/Button/GpioButton.cs",
+          "bytes": 5273,
+          "sha256": "4e0b231ea8b1da362fa571a1bf3a8a5f248b3e4b5ba6052c1649c8a22fb3b901"
+        },
+        {
+          "path": "devices/Button/packages.config",
+          "bytes": 577,
+          "sha256": "7fe6e39ac346d4774178709c2e8fc01a2ecb715639b3de4c7689bdebb226f934"
+        },
+        {
+          "path": "devices/Button/packages.lock.json",
+          "bytes": 1377,
+          "sha256": "50c5a8f8413d30ae9ef2809dfa5a245c4c73a0ce7855b02173e18e63ecf8a15f"
+        },
+        {
+          "path": "devices/Button/version.json",
+          "bytes": 421,
+          "sha256": "c781a1d88bac7fb3f88b5c9a207c68862db3d7f80b984b8d49c53f8e9474c828"
+        },
+        {
+          "path": "devices/Ds18b20/Ds18b20.cs",
+          "bytes": 19226,
+          "sha256": "78d9956d8df934b96ac94d4110f64134495cd9b72fddd0c253e5d09ac61784e8"
+        },
+        {
+          "path": "devices/Ds18b20/Ds18b20.nfproj",
+          "bytes": 4007,
+          "sha256": "75fbdfee255f966ecda1d3b41140b7ae5af7e7f9fbd0a58ddd7f6dceb47b9082"
+        },
+        {
+          "path": "devices/Ds18b20/FunctionCommands.cs",
+          "bytes": 1313,
+          "sha256": "530a250ef07a8d1a0080094854a8f1fa4fa4e8274fb0678f8e4d0021ee052ca4"
+        },
+        {
+          "path": "devices/Ds18b20/RomCommands.cs",
+          "bytes": 705,
+          "sha256": "3bcba27b865d310da9e5a13d114caf50560a5540c97273a6a0d1f98cf794635e"
+        },
+        {
+          "path": "devices/Ds18b20/TemperatureResolution.cs",
+          "bytes": 695,
+          "sha256": "43e5aae1f611d832de99f755a4800014107d66dc54283a0c2c54d81c7c9ccf32"
+        },
+        {
+          "path": "devices/Ds18b20/packages.config",
+          "bytes": 561,
+          "sha256": "fb13873a96eff295e2e859c463c1c1457b167934f4207f16cf40e7934694374f"
+        },
+        {
+          "path": "devices/Ds18b20/packages.lock.json",
+          "bytes": 1390,
+          "sha256": "4cc386d1047689be453e1fe1a8e2f1f636e57a0b56ddb422f112c32b9663008b"
+        },
+        {
+          "path": "devices/Ds18b20/version.json",
+          "bytes": 420,
+          "sha256": "a12255274b86d5d85b4f19bd72c63a393faf115a97b9104813d2df707ebf9b9a"
+        },
+        {
+          "path": "devices/GnssDevice/Fix.cs",
+          "bytes": 654,
+          "sha256": "ae03cf08d80f7a46bf67bc25ab2406882353859198fad971aa76eade5263407c"
+        },
+        {
+          "path": "devices/GnssDevice/GenericSerialGnssDevice.cs",
+          "bytes": 4653,
+          "sha256": "339e4730cb081f1cfeb35775919c82eb4f44eb6f3664aecedd9fbfebda060c03"
+        },
+        {
+          "path": "devices/GnssDevice/GnssDevice.cs",
+          "bytes": 11816,
+          "sha256": "8b03e7529d9fc67f0f87fb6846fa4f45ba0a669f5375488e9375f3274c790175"
+        },
+        {
+          "path": "devices/GnssDevice/GnssDevice.nfproj",
+          "bytes": 7034,
+          "sha256": "375e3595faeda656364f2a453b979b7a5ce666d168e749b2ab775d00ade2570a"
+        },
+        {
+          "path": "devices/GnssDevice/GnssMode.cs",
+          "bytes": 1707,
+          "sha256": "1102c6164809e2b44457fdf0203e59bd64789a7b001c186e0b6f3d10c0634dc7"
+        },
+        {
+          "path": "devices/GnssDevice/GnssOperation.cs",
+          "bytes": 680,
+          "sha256": "795ae2fe7db7e73368c1cf628a7aefbd7565f0941b161a7bea4357722d4a56b7"
+        },
+        {
+          "path": "devices/GnssDevice/Location.cs",
+          "bytes": 2863,
+          "sha256": "ea187bd29c1c58824f10a670475a274e331a6378f9264523b1450a3f67c6a8c5"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/GgaData.cs",
+          "bytes": 3071,
+          "sha256": "522a4d38f6c64caea09cb57d3c0de72214b2cb622c190109b6d878d617d2b3db"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/GllData.cs",
+          "bytes": 2513,
+          "sha256": "ecda0c3a1944e01e0b7a999720d06a9755fba935f432ddfd7398ef5523e79330"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/GsaData.cs",
+          "bytes": 3353,
+          "sha256": "b04e9607504a70eb1ff0620d60b9aa6da3487cd02c7cdd223c188a9ebeb6be90"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/NmeaData.cs",
+          "bytes": 3775,
+          "sha256": "b1f694fe0f6ef0e307b015c7f69f19292334b1843c519bdd4b284cc0f6c42440"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/RmcData.cs",
+          "bytes": 2757,
+          "sha256": "03726c068d7fb0abf17af05a63f69fa7e2af6496970bb5bffe188a32b8847eed"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/VtgData.cs",
+          "bytes": 2130,
+          "sha256": "b1cf7d008d17501b6ffdecddd445a4ffcdb11389425b2161bb421b4e1d0272bb"
+        },
+        {
+          "path": "devices/GnssDevice/Messages/ZdaData.cs",
+          "bytes": 2069,
+          "sha256": "032bd90d7be789be72941b35bb3860641d3c91b71c139061367da3839dada994"
+        },
+        {
+          "path": "devices/GnssDevice/Nmea0183Parser.cs",
+          "bytes": 8710,
+          "sha256": "cdcf1d4ea9f358e31d36e487226a4301fda5bd9fb7369f87b2be050c06e5009a"
+        },
+        {
+          "path": "devices/GnssDevice/PositioningIndicator.cs",
+          "bytes": 691,
+          "sha256": "9ca54f6b597ff1025f143611818592afaf75a4954fee1938b4f76b5e5d76a439"
+        },
+        {
+          "path": "devices/GnssDevice/Status.cs",
+          "bytes": 416,
+          "sha256": "6ded131e6e5e9db997730b60d3998e50dfd2dbd651c283ddc050cf85efe2cd0f"
+        },
+        {
+          "path": "devices/GnssDevice/packages.config",
+          "bytes": 1143,
+          "sha256": "6247ce258ad8b52a4302dba01812452b20729a5658531473473494e888d8f323"
+        },
+        {
+          "path": "devices/GnssDevice/packages.lock.json",
+          "bytes": 2947,
+          "sha256": "dede60df5a02b8417dfd4b565b58a1349a56b590d351b56d08435d5f6a74e543"
+        },
+        {
+          "path": "devices/GnssDevice/version.json",
+          "bytes": 420,
+          "sha256": "a12255274b86d5d85b4f19bd72c63a393faf115a97b9104813d2df707ebf9b9a"
+        },
+        {
+          "path": "devices/Hcsr04/Hcsr04.cs",
+          "bytes": 7203,
+          "sha256": "1c098773137384ffec05769640bfef8cc50739777701cc3ebc8fff0696e58aac"
+        },
+        {
+          "path": "devices/Hcsr04/Hcsr04.nfproj",
+          "bytes": 5224,
+          "sha256": "9a6e171b4e8e9427aeb3f77b0b8083bb8027985bc0441692f0ce470245309eb2"
+        },
+        {
+          "path": "devices/Hcsr04/packages.config",
+          "bytes": 866,
+          "sha256": "98f2dced22f72d6cc4979828a3d23f20b63270b3566a446a72514ef00a50314c"
+        },
+        {
+          "path": "devices/Hcsr04/packages.lock.json",
+          "bytes": 2201,
+          "sha256": "c56ce2d7f678f8b2fdf5914e2b33a5883e079b6f325e80d3f201b5e9441b4826"
+        },
+        {
+          "path": "devices/Hcsr04/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Mcp23xxx/BankStyle.cs",
+          "bytes": 1980,
+          "sha256": "54337837c7091a8edee0e532c31c458486eac7174f152811649897238b18928e"
+        },
+        {
+          "path": "devices/Mcp23xxx/BusAdapter.cs",
+          "bytes": 1161,
+          "sha256": "7f45104768276f9a20575d69e6e149a46da7688a51b743e134f30d95cab65d81"
+        },
+        {
+          "path": "devices/Mcp23xxx/GpioDriver.cs",
+          "bytes": 4715,
+          "sha256": "f0285eff8887279977acae192da4980a585fb2e113e03bc569fdb10f94296c56"
+        },
+        {
+          "path": "devices/Mcp23xxx/I2cAdapter.cs",
+          "bytes": 1671,
+          "sha256": "5fea7f81ab9ab4e2226cedd1135a5340591e5afa49ac483ec7bce03fd38686b2"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23008.cs",
+          "bytes": 1870,
+          "sha256": "d9e645274a7fec63d19b4cb2ca9b7a644979242715768c78a1c44f65c4097eeb"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23009.cs",
+          "bytes": 1872,
+          "sha256": "58c2f4b4706317340284258b95baf88a85e063bac9343d414d953dc82b7fd5b7"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23017.cs",
+          "bytes": 2053,
+          "sha256": "6b708f0a56726404123ebff5968c8a4344bb40792651bfd851747fcb5dc56f71"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23018.cs",
+          "bytes": 2055,
+          "sha256": "8d87b445b290c11316ba669dd826c9c74b18cb1a9c01abaf64807076d73b4dc1"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23x0x.cs",
+          "bytes": 1220,
+          "sha256": "ce8905ad715ea15cf2e5a41d0292c7aa951bd9028db3f31d8069a2ff5223608e"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23x1x.cs",
+          "bytes": 2375,
+          "sha256": "5d9f7926130aa6e31568eb6c78f8eab7282816319668cc5d8486f62753eafe9a"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23xxx.cs",
+          "bytes": 20562,
+          "sha256": "b616c1271e9bb0c81bd661c6f7bd57abb2a51d1bc412a9e78ef0642792d33599"
+        },
+        {
+          "path": "devices/Mcp23xxx/Mcp23xxx.nfproj",
+          "bytes": 4475,
+          "sha256": "43646194fb8b43d4edb2cf92894b19ad313c1c9adf781586084fc0b7ed0fcbbf"
+        },
+        {
+          "path": "devices/Mcp23xxx/PinVector32.cs",
+          "bytes": 2379,
+          "sha256": "582c78f7979fb28789a7ca9b84eaccbb914db9d22beb3646036d2127d59a1674"
+        },
+        {
+          "path": "devices/Mcp23xxx/Port.cs",
+          "bytes": 714,
+          "sha256": "34fcefc96887ece831b3e42bf88cb166e86e387573ebe92924b88f336b91b2c0"
+        },
+        {
+          "path": "devices/Mcp23xxx/Register.cs",
+          "bytes": 3802,
+          "sha256": "6c35c0c6d7b9b489fb569e47eb3ac10f7f3bb78293ca7deb3aa2763a064cbfce"
+        },
+        {
+          "path": "devices/Mcp23xxx/packages.config",
+          "bytes": 564,
+          "sha256": "7b00374cc772dde24e5ee037b79c690f98f1beaf60e92dd40b68a7ee5bbdc322"
+        },
+        {
+          "path": "devices/Mcp23xxx/packages.lock.json",
+          "bytes": 1395,
+          "sha256": "e925dfe6ceb2606d1ecf066ecd0a3b6f563a6cb468b0ae7a793be7330b6aa307"
+        },
+        {
+          "path": "devices/Mcp23xxx/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3001.cs",
+          "bytes": 1026,
+          "sha256": "ea879d2376a61a21f63bc57f9674c3255ec3575e2eb811adfa4eb5be6884bf66"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3002.cs",
+          "bytes": 624,
+          "sha256": "b881970d3ef10010d435c0e7d007e49a86e2fca40ef1c5e4f54307b5b97b5fa6"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3004.cs",
+          "bytes": 624,
+          "sha256": "d007fb6cd16e76a00636551fe70b142900bed8b7704b11eeeab8d0cfb977c019"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3008.cs",
+          "bytes": 624,
+          "sha256": "4845d1b04247bf748946241dcf178e4b40d25e6a70a146e5b1e9d204dd063170"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3201.cs",
+          "bytes": 1027,
+          "sha256": "334177aad6ab78b806e01c0d5572b7ce22e20fdb6bfbe1d72118680b50a02bd9"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3202.cs",
+          "bytes": 624,
+          "sha256": "e1cc6cbee3f3f438c4d8e4698b8dcd38bb6c449492741cd375bca611ced58de2"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3204.cs",
+          "bytes": 624,
+          "sha256": "2cece340a409beba00e63119da4cd8de326d021948ac9dc88bd73c3c05017ea7"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3208.cs",
+          "bytes": 638,
+          "sha256": "86777b10227b5619335d7042b1aace240f02fff4887be5ba5d5a7806b2f02a4c"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3301.cs",
+          "bytes": 1127,
+          "sha256": "371bc8132500be15136edece6c69f106d77af8f724988283eb1dca7ff261df59"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3302.cs",
+          "bytes": 638,
+          "sha256": "14d6a4275f82d3829d6ebe67277226a50651d35cec750a8c6bbfe8a4b86bd386"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3304.cs",
+          "bytes": 638,
+          "sha256": "7df1e80ef1cbf3379b88c8ac564dafaea5d715ee59a26a53cc18ed1c8dc453d3"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp33xx.cs",
+          "bytes": 4846,
+          "sha256": "80321ba639418923a272e610bec5a95b3c02744964a3108ca22f26763a9157ac"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3Base.cs",
+          "bytes": 5670,
+          "sha256": "c95d29d515d450e03214402b9a069a19911e4d9181e763495acc539d3637a2bd"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3xxx.cs",
+          "bytes": 8825,
+          "sha256": "ea4b88441ff78e225cbc53f32dbd8370874e22c327dc10cf5d4905a0df9a60f6"
+        },
+        {
+          "path": "devices/Mcp3xxx/Mcp3xxx.nfproj",
+          "bytes": 4767,
+          "sha256": "f1b9ee02bc031903d39e6a21157aeca3def7a3419a7d841e4cd82322a27a46b3"
+        },
+        {
+          "path": "devices/Mcp3xxx/packages.config",
+          "bytes": 683,
+          "sha256": "34b85c7973af27d7f8178cc3fe7eca629c57079eb795d155b3655b55f29c761b"
+        },
+        {
+          "path": "devices/Mcp3xxx/packages.lock.json",
+          "bytes": 1682,
+          "sha256": "2083ad3a0be2318fd6a8c68e6ef4ce882f68ba4c62390da9f593a841b2848c2d"
+        },
+        {
+          "path": "devices/Mcp3xxx/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Multiplexing/GpioOutputSegment.cs",
+          "bytes": 4238,
+          "sha256": "a1ba25810e79b1482419faecd2b85adb8768d5cb852aa39e671bfeab71af2341"
+        },
+        {
+          "path": "devices/Multiplexing/IOutputSegment.cs",
+          "bytes": 1850,
+          "sha256": "2e25dabf02fa75ea31f216ae65758c887ed6e3789d367ad9acbfd091f402f48e"
+        },
+        {
+          "path": "devices/Multiplexing/Iot.Device.Multiplexing.UnitTests/Iot.Device.Multiplexing.UnitTests.nfproj",
+          "bytes": 3735,
+          "sha256": "b24a5a5a78a85480f5a171bac71d0d28e89edbab35d5a576ab75ccd010ab2c57"
+        },
+        {
+          "path": "devices/Multiplexing/Iot.Device.Multiplexing.UnitTests/OutputSegmentTests.cs",
+          "bytes": 2754,
+          "sha256": "6d7c4e07eaa1506b7727dad815fcbd5ff6fd23cd18851e077b817414789adaef"
+        },
+        {
+          "path": "devices/Multiplexing/Iot.Device.Multiplexing.UnitTests/packages.config",
+          "bytes": 471,
+          "sha256": "256a718791f82e7e3321338d499fa99ed3697882de3079c88dd78f489c0b5cc3"
+        },
+        {
+          "path": "devices/Multiplexing/Iot.Device.Multiplexing.UnitTests/packages.lock.json",
+          "bytes": 1134,
+          "sha256": "0dd247c9857bfb2ccf126f66a23fab2c3b9798a0edcac9553a2bada67067fd7c"
+        },
+        {
+          "path": "devices/Multiplexing/Multiplexing.nfproj",
+          "bytes": 4502,
+          "sha256": "b4109ca33251a0da2eb63061d324f011ce3654cf08fac1297a1be6594a02e999"
+        },
+        {
+          "path": "devices/Multiplexing/VirtualOutputSegment.cs",
+          "bytes": 4123,
+          "sha256": "e518cf0e39c6b6b7ba369db87de0e464764b796ab4266643a097c3c8c2392c6b"
+        },
+        {
+          "path": "devices/Multiplexing/packages.config",
+          "bytes": 563,
+          "sha256": "f36b6695d4020b5eafb59e654dedf8c34b758bc826c1de4a8cbcabdf56d70190"
+        },
+        {
+          "path": "devices/Multiplexing/packages.lock.json",
+          "bytes": 1394,
+          "sha256": "f0ecd78637a654dc1eb3113d6d3d7997462b2fa74a4ec05ac30ac483cc6febc9"
+        },
+        {
+          "path": "devices/Multiplexing/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/NumberHelper/NumberHelper.cs",
+          "bytes": 1398,
+          "sha256": "8a76f0cd9ef6a6b2309e76a2a461bd34a6d973cca0cab72d180652cf77a047b9"
+        },
+        {
+          "path": "devices/NumberHelper/NumberHelper.nfproj",
+          "bytes": 3709,
+          "sha256": "b494fbd5534464919863d90efd34aeb4534a4404b5bd611a3d285b048d576f4b"
+        },
+        {
+          "path": "devices/NumberHelper/packages.config",
+          "bytes": 274,
+          "sha256": "e0dd1910b7fb86949b3cdb08f8b76159eafea71af47a18fdb05d8ba3e3c9a073"
+        },
+        {
+          "path": "devices/NumberHelper/packages.lock.json",
+          "bytes": 605,
+          "sha256": "8e9dcbb767ffc68d29372f220af6092de1b90db51067475ae89ef15ac50122d1"
+        },
+        {
+          "path": "devices/NumberHelper/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Relay4/Base4Relay.cs",
+          "bytes": 2450,
+          "sha256": "b4d8d63bf3024669a8f46b1d0be796cc271fc4f6b6efc94f267e393961b4e480"
+        },
+        {
+          "path": "devices/Relay4/Module4Relay.cs",
+          "bytes": 653,
+          "sha256": "ec6ae5f8f05462d52025d14d20929f77b030dbac8a8e30602f196348cee7a474"
+        },
+        {
+          "path": "devices/Relay4/Register.cs",
+          "bytes": 291,
+          "sha256": "93e5ccd456abc392e3727a45d2e4e71c57b611b909e55c61b871a0f43a04087a"
+        },
+        {
+          "path": "devices/Relay4/Relay4.nfproj",
+          "bytes": 4807,
+          "sha256": "cf72b4683e24871c18cff280a72163984db01f1db237c9e483db501daed47318"
+        },
+        {
+          "path": "devices/Relay4/RelayType.cs",
+          "bytes": 241,
+          "sha256": "9d8c4a1f0623cbeadea8abf8436687d090de647fb9c143f1753b7a6c5eb33867"
+        },
+        {
+          "path": "devices/Relay4/State.cs",
+          "bytes": 461,
+          "sha256": "55852346c5430e308e239d4b3dab41bc8d1e2c725ca1878772d67200496d4842"
+        },
+        {
+          "path": "devices/Relay4/Unit4Relay.cs",
+          "bytes": 2667,
+          "sha256": "758c6d5d34f1b7c7ef1edfbc711ed4b68a57992b89ed2c3894541ccd7802379c"
+        },
+        {
+          "path": "devices/Relay4/packages.config",
+          "bytes": 481,
+          "sha256": "4bb9f24f70cf35be554d765b4512d667f0a9169f40d1614a26f185eca873eb8a"
+        },
+        {
+          "path": "devices/Relay4/packages.lock.json",
+          "bytes": 1113,
+          "sha256": "c12bc622f2217be16e10742d19d3a7fd7aedf19ba919feb90b2df47f004cff32"
+        },
+        {
+          "path": "devices/Relay4/version.json",
+          "bytes": 420,
+          "sha256": "38d14601739a8ecdb02af4c185122e4560473175bd454f11d860ca2f0e0bbb12"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds1307/Ds1307.cs",
+          "bytes": 2946,
+          "sha256": "710ffc03485b798331794d3ef61f453319ad44a7002cce73513be1bde09df7da"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds1307/Ds1307Register.cs",
+          "bytes": 550,
+          "sha256": "0e19b8452b1a035c8fe017442a37689dad3827c04db81ad3cfec8afbceb426b6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231.cs",
+          "bytes": 12166,
+          "sha256": "c73e53893624d7dc380e173e63e4e2bb3b69e36698acee6a6887f957c6209ad8"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231Alarm.cs",
+          "bytes": 591,
+          "sha256": "7d8946cc7005d445283dd356c2685e68c1364f310d5b41af568f5b06d69d4b13"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmOne.cs",
+          "bytes": 1539,
+          "sha256": "2e2a683e110eaad6d4c6478254a7576b53a57d082abee381d1c95768ce13c39f"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmOneMatchMode.cs",
+          "bytes": 1263,
+          "sha256": "479ddc987530a2d78587e3e2512fe92e6449ad173440488ac789ca38af566203"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmTwo.cs",
+          "bytes": 1558,
+          "sha256": "df54996de85dd4eab7c256ca7576e5b124a8638558eef58d1ae54e787b6364a6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmTwoMatchMode.cs",
+          "bytes": 1073,
+          "sha256": "77f3243126fea75466b7d81731e12808bb339e295a2d6be61777652ebfacfcb6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231Register.cs",
+          "bytes": 937,
+          "sha256": "4d1736575d57a04e564381016ab51c77ed8e6afdc4300c9323a43ea71401aac3"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/BitHelper.cs",
+          "bytes": 727,
+          "sha256": "be2b5174e221f67237e326ce7574c6753a5842d8efa87426c4258a09b28fd399"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/NumberHelperExtra.cs",
+          "bytes": 864,
+          "sha256": "481426245798f97531e06e91f8ea3a6413754a2f5549f1879ca6bf0cef40b0e2"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263.cs",
+          "bytes": 4727,
+          "sha256": "b2175503e6c8b8d95ec16da7d7eb620b45ebcc5417258d4c920fc7e1993d064c"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263ControlRegisters.cs",
+          "bytes": 803,
+          "sha256": "01de718eac0421013266edff717f250fa3a5d8053423ededde1c6ae64d75ad2f"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263RtcRegisters.cs",
+          "bytes": 1845,
+          "sha256": "16a51a839ae0c3079e56379705f5ac087c03d4c7b812e69c284253458515d930"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263StopwatchRegisters.cs",
+          "bytes": 1956,
+          "sha256": "1fd30641ba3c0da73d53c5782cfa63da7271460f26137d5f61969cf6c3294793"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf8563/Pcf8563.cs",
+          "bytes": 3407,
+          "sha256": "445ea59a704bbef857191843908176d68cd3026794d541e5666312d44ef9aa5d"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf8563/Pcf8563Register.cs",
+          "bytes": 490,
+          "sha256": "af0bc92e7f9604c873e2f83dc1ca8c9e6d92236cf1c0d3058090f7dbd338d0eb"
+        },
+        {
+          "path": "devices/Rtc/Rtc.nfproj",
+          "bytes": 6216,
+          "sha256": "4d9fb8a4a230422b2f96ee91a1f42d702f9088ca54b85e566ec788ec054c670f"
+        },
+        {
+          "path": "devices/Rtc/RtcBase.cs",
+          "bytes": 1432,
+          "sha256": "7d67c193c2a0c75b10f45246cfc08d4636482cafae1074477fb7dec46bab3ec2"
+        },
+        {
+          "path": "devices/Rtc/packages.config",
+          "bytes": 693,
+          "sha256": "f60e13cba21c8dad31505eb93f918eccd444f23356db2bad205936a89e256bdc"
+        },
+        {
+          "path": "devices/Rtc/packages.lock.json",
+          "bytes": 1661,
+          "sha256": "5131dc3912354127f7ce1114b900b0156250c4648c6cac94a059bf0061707a2f"
+        },
+        {
+          "path": "devices/Rtc/version.json",
+          "bytes": 421,
+          "sha256": "c781a1d88bac7fb3f88b5c9a207c68862db3d7f80b984b8d49c53f8e9474c828"
+        },
+        {
+          "path": "devices/ServoMotor/ServoMotor.cs",
+          "bytes": 4407,
+          "sha256": "97ebba17c6b0828735700867f57f3d1f7d19ddea44f3d92cc23941d19feab9e3"
+        },
+        {
+          "path": "devices/ServoMotor/ServoMotor.nfproj",
+          "bytes": 4501,
+          "sha256": "0aacdbec7316b96809d931f5835c89c5d2c1f88d2b8aa79a531fd3b3cb102a05"
+        },
+        {
+          "path": "devices/ServoMotor/packages.config",
+          "bytes": 481,
+          "sha256": "569a733b8cabef59c10ade2817d9fa57473668fef3fc1f8e1da295e0ac7784b6"
+        },
+        {
+          "path": "devices/ServoMotor/packages.lock.json",
+          "bytes": 1113,
+          "sha256": "84cc820a3ab01ef73699034f20a389a3faf4f6d278e0fd3d16a92e224fb1f9e4"
+        },
+        {
+          "path": "devices/ServoMotor/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.Shared/ShiftRegister.Shared.projitems",
+          "bytes": 742,
+          "sha256": "47860fdee740599639e3e7b781e377da69e2c6b1bb5b11f21d99d23367d68892"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.Shared/ShiftRegister.cs",
+          "bytes": 11818,
+          "sha256": "13f0c9a35541e45e18b4eaa747bc300ca763f8453dfa16e1645cc4799d0d14ff"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.Shared/ShiftRegisterPinMapping.cs",
+          "bytes": 2737,
+          "sha256": "8c4eb54655a7bbd2d9abe88ea39dad3e0e08f0e3c765797c4b931d6711ebaf49"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.cs",
+          "bytes": 12418,
+          "sha256": "50dedc6bee056fc68285025f36ebb1c0eb5c5ff75f93bd1fb5bf3836cb6455df"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegister.nfproj",
+          "bytes": 5525,
+          "sha256": "c5fc1743bffdebd9c98cb8ea8f334bd8a0bc86d8314730d18807edb5ff5e0cc3"
+        },
+        {
+          "path": "devices/ShiftRegister/ShiftRegisterPinMapping.cs",
+          "bytes": 2939,
+          "sha256": "44933cae49daa6e75a02e660b1541f9b6f11ca8b14998fa1180ccf0973d2a575"
+        },
+        {
+          "path": "devices/ShiftRegister/packages.config",
+          "bytes": 875,
+          "sha256": "089af657a4b38fb93698db801e2c8882e610c2d0f3d5aac5ab70eb7a70b8a01e"
+        },
+        {
+          "path": "devices/ShiftRegister/packages.lock.json",
+          "bytes": 2177,
+          "sha256": "ad63e40016fbd2560b74145ccad0a4123065092c895b33c43ed1f843d92dcbb0"
+        },
+        {
+          "path": "devices/ShiftRegister/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Sn74hc595/Sn74hc595.cs",
+          "bytes": 2471,
+          "sha256": "dfc41b2203107c155f2f9fb4914f98f474cb4a719866885d4a4e924b3b2881be"
+        },
+        {
+          "path": "devices/Sn74hc595/Sn74hc595.nfproj",
+          "bytes": 5725,
+          "sha256": "8d6718e9d79a0a22e4ca29397997af513cfe3e89775f8bf2cb8b361eee82ca03"
+        },
+        {
+          "path": "devices/Sn74hc595/Sn74hc595PinMapping.cs",
+          "bytes": 3094,
+          "sha256": "144f713cf397b51b5c4e6aca8c597fa9eabe67e79db9fb41e443fe13f226badd"
+        },
+        {
+          "path": "devices/Sn74hc595/packages.config",
+          "bytes": 981,
+          "sha256": "17bb7ecd18a80603a71120394f8794d25be99bf0138e04ed73e88563432e8e0a"
+        },
+        {
+          "path": "devices/Sn74hc595/packages.lock.json",
+          "bytes": 2453,
+          "sha256": "9dfb1b51a1b808bd7489fd126c170e559f8578b195232c37fc34a574633da68d"
+        },
+        {
+          "path": "devices/Sn74hc595/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Retro8x16.cs",
+          "bytes": 12941,
+          "sha256": "cf654a347f9679cadda4834173b67608ffee1e3e70f229f587bb682ec7df0f82"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Sinclair8x8.cs",
+          "bytes": 8336,
+          "sha256": "740f1a27407a7caa13e9e9b6d84c4cc60128c1c4983ce1e5e350192ace9e4eb4"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Thick8x8.cs",
+          "bytes": 8330,
+          "sha256": "4d7786f43e1408bf82a024c15931b58620f3d31ccf166580f172be18349c377f"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Thin8x8.cs",
+          "bytes": 8328,
+          "sha256": "1500320c157a309a95550ee0b2419886cc34b4afb873d8d90e27851651915553"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/Westminster8x8.cs",
+          "bytes": 8270,
+          "sha256": "f7fe6b1df813d746d58952626902bcf9079f21eb2cb73e8377d9ee299418cfee"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/lbitalic16.cs",
+          "bytes": 32483,
+          "sha256": "a84c7fb241059ad1e9984648ed301506c9983f8dc719a3e1c7e9e639cd5f1caa"
+        },
+        {
+          "path": "devices/Ssd13xx/Additionnal_Fonts/mykefont8x9.cs",
+          "bytes": 8912,
+          "sha256": "df63c2601532e7335a26c96fc1dda609da68c58c7a28249b6a25c424c8471c38"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ActivateScroll.cs",
+          "bytes": 1224,
+          "sha256": "52a856a50aae1f048afdd60ed4ca95c927065bf7a3257760b68aeaaabc779c07"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/DeactivateScroll.cs",
+          "bytes": 1065,
+          "sha256": "361a086baa9596a18e5d46b6fae14d6c4b08b5b7f9b6f436875c9b3af8918808"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ICommand.cs",
+          "bytes": 626,
+          "sha256": "68c4e2a7390eab87511038d0b95881887e9bb92eb616b422aad05b04aecb9e95"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISharedCommand.cs",
+          "bytes": 327,
+          "sha256": "0fa4035243dedcf68621396dfda46323c7d4da3f71ffbd7b1ff8a000050257bb"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISsd1306Command.cs",
+          "bytes": 321,
+          "sha256": "bb3b94698e8d4eac91f02270758750a0aacf384109c6f3524f54ced6b797b40e"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/ISsd1327Command.cs",
+          "bytes": 321,
+          "sha256": "8c038e76e306611c18a3bd75a0d05d7d94960df4cb36334c0b38e66b795e49ac"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetContrastControlForBank0.cs",
+          "bytes": 1480,
+          "sha256": "5a3829b45c365388c62e57d90bad48106b83df326e71d4c9c7740e48b8ca47fa"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetDisplayOff.cs",
+          "bytes": 945,
+          "sha256": "0eedc3be5922ab3d6776a3f6edeed94b0c27a2c64264e8bd0373274b46e6ffee"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetDisplayOn.cs",
+          "bytes": 940,
+          "sha256": "71a5a8e2c1a0da8ff2a389b271d96c4cc14ab260fff45ac329e56424b3d83130"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetInverseDisplay.cs",
+          "bytes": 1008,
+          "sha256": "2dc4b30522525922f03782f77056f8ba40e8d6ccce8abfcaec819c8cd9141dfd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/SetMultiplexRatio.cs",
+          "bytes": 1633,
+          "sha256": "6c02466f4cbb7417e9e9cddefbcd2de47dba0cf36436603cc9032c15434aee02"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/ContinuousVerticalAndHorizontalScrollSetup.cs",
+          "bytes": 3704,
+          "sha256": "2d4f908e7b1e06131af530b50db7f76f23a484301265579b1f1e59ca3850c5ec"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/EntireDisplayOn.cs",
+          "bytes": 1404,
+          "sha256": "4f8509d65160853b3d6b8e8cf9f83c8f6b2143febfc43b067be8df08326b673d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/HorizontalScrollSetup.cs",
+          "bytes": 3579,
+          "sha256": "f933382e0b2f7726b497eba92b20bfd21433e00b3251b1c4fb2d8ba6f87e705b"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/NoOperation.cs",
+          "bytes": 947,
+          "sha256": "1a5a992ab60a539869e96c3427f11434b76ccc9e6406d13a912984904f44021c"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetChargePump.cs",
+          "bytes": 1520,
+          "sha256": "1afb5741f0bf150811eb294441b4309565647717d0c6ea3ff0626576225a5b7a"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetColumnAddress.cs",
+          "bytes": 2620,
+          "sha256": "b216f0b5c2339a4c73ba0440241a8e1bbe5860599d5c7dcd5ff9dbd34386c530"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetComOutputScanDirection.cs",
+          "bytes": 1824,
+          "sha256": "a730e2996c2b5a711e3b8dc585ffe9741adaea35a31f89e8a69075e8c9b4f488"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetComPinsHardwareConfiguration.cs",
+          "bytes": 2169,
+          "sha256": "634049be26be0ae0a057dbeca8ed640c6b08bdb3e3e6605a9aa6dcfbf2bc54ad"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayClockDivideRatioOscillatorFrequency.cs",
+          "bytes": 2449,
+          "sha256": "97a185ba661d5c994dfdcb3602135bf946f6c3eeba7195aa01910759db3ff562"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayOffset.cs",
+          "bytes": 1596,
+          "sha256": "dea9423aeab3f76a480ce1e935e6a86111b491620dcef7aed013cade28d06c48"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetDisplayStartLine.cs",
+          "bytes": 1725,
+          "sha256": "40c3f6a934fb702c18633ff2c8d2c4f24548c4048de998f98dca1d9bdb889526"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetHigherColumnStartAddressForPageAddressingMode.cs",
+          "bytes": 1913,
+          "sha256": "35cd5fcb6911a5054833bfab75275018de41741c25163770aa56b94748cbc1b1"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetLowerColumnStartAddressForPageAddressingMode.cs",
+          "bytes": 1883,
+          "sha256": "b00ba07bc5e68a6aa75480f97e95efccb48d932034f5ec281b9b103caddcff78"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetMemoryAddressingMode.cs",
+          "bytes": 3224,
+          "sha256": "d2678478dcf17780be664a732e634680937ce2403eb1bbb1dfc9bae7dbd0538d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetNormalDisplay.cs",
+          "bytes": 1020,
+          "sha256": "fc27ae02df4daf1d292cc2e52a7690c7129b8080382ea66615e1e10140c27e82"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPageAddress.cs",
+          "bytes": 2896,
+          "sha256": "c8b4282ae3ed6ee398c65351deece9996f1eac4d8dd7ee09b9d24ed7fced75fd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPageStartAddressForPageAddressingMode.cs",
+          "bytes": 1472,
+          "sha256": "39ce73e3ab0320986b28af6d905e76f3d5bcd8a82a3c4d0aaf5213c1f5bded0f"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetPreChargePeriod.cs",
+          "bytes": 2110,
+          "sha256": "9358e68ffecbe59d28d62b87a19c8763913812b4fa0cd58ecb135ef336bff399"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetSegmentReMap.cs",
+          "bytes": 1647,
+          "sha256": "cb03f932f3aa24db3483372979c854f11a5bd032e8e8d6f09804fd34d6c612bd"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetVcomhDeselectLevel.cs",
+          "bytes": 1995,
+          "sha256": "fd2cb340e42c3b504edfbeb75457a7b9aa2fc61b1ea887f6a4191b9ad48d96de"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1306Commands/SetVerticalScrollArea.cs",
+          "bytes": 2188,
+          "sha256": "cbea1e06e1f59e4ff5b78f25703831408dac23468d5aa701f69756950c888282"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SelectDefaultLinearGrayScaleTable.cs",
+          "bytes": 1067,
+          "sha256": "104b332bdf6fb023232c3b25d06dd4fd87dfa3a2f06f31f9c7a9192777fac1d0"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetColumnAddress.cs",
+          "bytes": 2003,
+          "sha256": "2d715e81d57884c8ab2522f72c296f2ee3c49e33bfe735e6e5647040d7f05f33"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetComDeselectVoltageLevel.cs",
+          "bytes": 1420,
+          "sha256": "35a8ddeb81b283db4413f7cbb3f359aa675200dedffbc038e69d74a3b4ddf16d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayClockDivideRatioOscillatorFrequency.cs",
+          "bytes": 2552,
+          "sha256": "857680901634a7dbfb0467623a8e2de5a9a2ccce46fadda26221a63f8de640dc"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayOffset.cs",
+          "bytes": 1599,
+          "sha256": "385b7b27a24cd314bee8820fc177898b5776573547f99d385b55178763cdead7"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetDisplayStartLine.cs",
+          "bytes": 1718,
+          "sha256": "32cf5f7e329d3cc67a7185cf6482895ceb66597a171a99843924d8fe56f23182"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetInternalVddRegulator.cs",
+          "bytes": 1394,
+          "sha256": "ce0dd069fc9df2c8c5bd1078234a62b10aa88a80eeffcc8b56741e4f25c4fd7d"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetNormalDisplay.cs",
+          "bytes": 971,
+          "sha256": "8e2ee279f68fa5cb059f854054bb636aa02bfc28aac5d23e42546855244c6faf"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetPhaseLength.cs",
+          "bytes": 2743,
+          "sha256": "17665e8b457c63d56e20f8f445ca43b3a8acab46ba249ca3c00c4ce0a5115173"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetPreChargeVoltage.cs",
+          "bytes": 1634,
+          "sha256": "bf7731f18a823b253ce2121006c7eb36e8581c890b4ee2feb9be21fa1086d459"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetReMap.cs",
+          "bytes": 2198,
+          "sha256": "bf2163bc35801d3d9815e7d6af13f62e84eaed99bc2315d03572a09f6b883f56"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetRowAddress.cs",
+          "bytes": 1828,
+          "sha256": "a53bef45e40346b2b78561beaa66ab6c8841fa2f1c9530291bc8275c42d1c0ee"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetSecondPreChargePeriod.cs",
+          "bytes": 1423,
+          "sha256": "03569845c154f13451a5f654ef89ab6f8aa0f31b575c140b7056fa1564b502d6"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetSecondPreChargeVsl.cs",
+          "bytes": 1566,
+          "sha256": "07931f238878d6c310694c8fc72e2431e75982ad3a265a728691cb40d9006314"
+        },
+        {
+          "path": "devices/Ssd13xx/Commands/Ssd1327Commands/SetUnlockDriver.cs",
+          "bytes": 1305,
+          "sha256": "a85c445baa7dbf29c755e5fe57351db6544688c18f53d2416f21a615be9afbd6"
+        },
+        {
+          "path": "devices/Ssd13xx/DisplayOrientation.cs",
+          "bytes": 719,
+          "sha256": "afe247b6f94255bb9370568590d03cdf5c43abe1a4fafd27e63ce758c5e5ad5d"
+        },
+        {
+          "path": "devices/Ssd13xx/IFont.cs",
+          "bytes": 1002,
+          "sha256": "29d1988a2be0467317b82f9b21e8e0873b85d95c79d7bf1315c092ae37dccc48"
+        },
+        {
+          "path": "devices/Ssd13xx/ListByte.cs",
+          "bytes": 24341,
+          "sha256": "6d8de9b16ed431575da05c035110f3e89724a8ff2c7b1dd6d21fbd55c3644f31"
+        },
+        {
+          "path": "devices/Ssd13xx/Sh1106.cs",
+          "bytes": 2489,
+          "sha256": "de17a71f4c5e3c75f0efb4141ac733ce342a82908ca71bb580e001ee0ee2be50"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd1306.cs",
+          "bytes": 4515,
+          "sha256": "321836a6f8c143dc93e5e8fdd6286e4a69d4a5f29f46c85857ea5ec49806df8b"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd1327.cs",
+          "bytes": 3597,
+          "sha256": "56e4ea274d01b7d8cc25d1e5479eb20c26eca732a2ec46b623ca1a915ca2b466"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd13xx.cs",
+          "bytes": 29015,
+          "sha256": "481e7b1cfe804f40d5577bd86f0235db8bcddcd69afa21cbf38d9ac2ac7bd3ef"
+        },
+        {
+          "path": "devices/Ssd13xx/Ssd13xx.nfproj",
+          "bytes": 5861,
+          "sha256": "ff9f446e0fd6344bde4fb8dc295dea2e21107224449afbc93fb7e92cc1775a33"
+        },
+        {
+          "path": "devices/Ssd13xx/packages.config",
+          "bytes": 766,
+          "sha256": "9001f7d6837080055a326b6f98fd9c9f5f698cf0f8152d75ffbed99cddbb8649"
+        },
+        {
+          "path": "devices/Ssd13xx/packages.lock.json",
+          "bytes": 1900,
+          "sha256": "8190a5ebc845b570f6e56f0818f260efb877512342f20819cb77f495712f824b"
+        },
+        {
+          "path": "devices/Ssd13xx/version.json",
+          "bytes": 421,
+          "sha256": "911db9bbb45d6f6427d5b061c070e07a5114ac6fe9c279618d84e4509dc51435"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/BinaryPrimitives.cs",
+          "bytes": 27214,
+          "sha256": "1a7f1f1e4be0a84143aa9d137daf8fb78bd62727578a96701bff119559959a03"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/System.Buffers.Binary.BinaryPrimitives.nfproj",
+          "bytes": 4226,
+          "sha256": "190c167c22864c0741309b29e8b19debd12d6871c0a456e81f5186c9b2e90bc5"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/packages.config",
+          "bytes": 384,
+          "sha256": "31f4767a1786704af34eb6b82db3a4749cad14ec60ed39254c8e35074618f115"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/packages.lock.json",
+          "bytes": 850,
+          "sha256": "b626e008b3dfea8e39c003721326d3879a838b1f76649602b0c2c2c6ff4402d2"
+        },
+        {
+          "path": "devices/System.Buffers.Binary.BinaryPrimitives/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/BitConverter/BigEndianBitConverter.cs",
+          "bytes": 9386,
+          "sha256": "a4a27390e6af81c0800e8542dac8be7fec1f23389ec19874eb9e60ffef580aa8"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/BitConverter/EndianBitConverter.cs",
+          "bytes": 8775,
+          "sha256": "acde579c395f869f3494456516531ef9e148a8d24b4fdb4494bace2f3fabb4cf"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/BitConverter/IBitConverter.cs",
+          "bytes": 7252,
+          "sha256": "894631cd465ed7ac3164d78df0b52461d022d8fbf241f01d5af43157b335e670"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/BitConverter/LittleEndianBitConverter.cs",
+          "bytes": 9448,
+          "sha256": "d46277e7a8b4f45684992300ba008e038e99980b64ecdb9aa427bfbb0520f203"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/System.Buffers.Helpers.nfproj",
+          "bytes": 4764,
+          "sha256": "fa4be7c3706cb1a85895b72268111383376081af265d39581c4e925735cc180e"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/packages.config",
+          "bytes": 503,
+          "sha256": "c967ffa6761d961b55172a08abc5d2158227e654359ca6f2e6c842709d1b077a"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/packages.lock.json",
+          "bytes": 1137,
+          "sha256": "d2b015111ed6a1e9cc833dfd8a7d4bd0d87a16d09685c5ef05dab7da0d372c51"
+        },
+        {
+          "path": "devices/System.Buffers.Helpers/version.json",
+          "bytes": 420,
+          "sha256": "a12255274b86d5d85b4f19bd72c63a393faf115a97b9104813d2df707ebf9b9a"
+        },
+        {
+          "path": "devices/System.Device.Model/CommandAttribute.cs",
+          "bytes": 1702,
+          "sha256": "c9d0769d1389c9a4feda9a9fe435906e4777cb567ae7e04898ff0971727add5f"
+        },
+        {
+          "path": "devices/System.Device.Model/ComponentAttribute.cs",
+          "bytes": 1076,
+          "sha256": "4f19ed4eecf8857b16e9e2b950fdedc7703e8b3bdd49333053f61649e6a8ff8e"
+        },
+        {
+          "path": "devices/System.Device.Model/InterfaceAttribute.cs",
+          "bytes": 846,
+          "sha256": "d7e3cf1ba3c5e7e3d852b2974d271c6b3f983e0175d416d9f6d83910bb57dd4c"
+        },
+        {
+          "path": "devices/System.Device.Model/PropertyAttribute.cs",
+          "bytes": 1796,
+          "sha256": "b070b5e6f8cedd69d0c81d1ef65ac7e8099a735915d678c87759fc14f1fb922e"
+        },
+        {
+          "path": "devices/System.Device.Model/System.Device.Model.nfproj",
+          "bytes": 4329,
+          "sha256": "82890cf5fbc83c33daf7a9d5d0596ac7e024d75ac3857ae3b6dd67c5c70f157e"
+        },
+        {
+          "path": "devices/System.Device.Model/TelemetryAttribute.cs",
+          "bytes": 1997,
+          "sha256": "9c3989596052ae80b480ce1d694c04dde1bf8e81f2fc70676e226fda7f4e5201"
+        },
+        {
+          "path": "devices/System.Device.Model/packages.config",
+          "bytes": 384,
+          "sha256": "31f4767a1786704af34eb6b82db3a4749cad14ec60ed39254c8e35074618f115"
+        },
+        {
+          "path": "devices/System.Device.Model/packages.lock.json",
+          "bytes": 850,
+          "sha256": "b626e008b3dfea8e39c003721326d3879a838b1f76649602b0c2c2c6ff4402d2"
+        },
+        {
+          "path": "devices/System.Device.Model/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/DelayHelper.cs",
+          "bytes": 3550,
+          "sha256": "504e6670230253ef2fb569941468fd195183ac1422d9d2076755d5a900d72059"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/Stopwatch.cs",
+          "bytes": 3677,
+          "sha256": "bf751f13bea0297245d17e3fa21176674805b297dbe6de3df2c9c1f86b7aec1a"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/System.Diagnostics.Stopwatch.nfproj",
+          "bytes": 4448,
+          "sha256": "b6027dbd156bc7bcc9b6b5ea8cbbb3fbe4b584c6946ee6135901e9b410ca306d"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/packages.config",
+          "bytes": 478,
+          "sha256": "53c2760ac8283270d8d69515bea40ac0ddc60900f5ae5fa2b8671fd3b14a0672"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/packages.lock.json",
+          "bytes": 1110,
+          "sha256": "49236ab83327300c43f6ea80618e3e25076b052664cd18077e4f3bb58389112a"
+        },
+        {
+          "path": "devices/System.Diagnostics.Stopwatch/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/System.Drawing/System.Drawing.cs",
+          "bytes": 56112,
+          "sha256": "6f8a8d2ccc68af8154389433509f56d89249abc27c70bec7eff20c949c24776f"
+        },
+        {
+          "path": "devices/System.Drawing/System.Drawing.nfproj",
+          "bytes": 4121,
+          "sha256": "f3e9bea5ff4cccbddffbee74479644797b4dcaf5c02ea15a120039bd2eee53f2"
+        },
+        {
+          "path": "devices/System.Drawing/packages.config",
+          "bytes": 384,
+          "sha256": "31f4767a1786704af34eb6b82db3a4749cad14ec60ed39254c8e35074618f115"
+        },
+        {
+          "path": "devices/System.Drawing/packages.lock.json",
+          "bytes": 850,
+          "sha256": "b626e008b3dfea8e39c003721326d3879a838b1f76649602b0c2c2c6ff4402d2"
+        },
+        {
+          "path": "devices/System.Drawing/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/System.Numerics/HashCodeHelper.cs",
+          "bytes": 504,
+          "sha256": "8e7f7d30a68d4a38e98e6dced2c16f008f213ac40f94ac439c0715ffa48f3cff"
+        },
+        {
+          "path": "devices/System.Numerics/Matrix3x2.cs",
+          "bytes": 28314,
+          "sha256": "00c28b8cd59ee232f055f8d9ffa70d56d5ec7820dbe211cbde109d8ba8a3a3af"
+        },
+        {
+          "path": "devices/System.Numerics/Matrix4x4.cs",
+          "bytes": 85722,
+          "sha256": "3b1dc7d53ef3440ddc1a9ff4f8fd0e2f2f1ce8704989ba473d061cb62019cef2"
+        },
+        {
+          "path": "devices/System.Numerics/Plane.cs",
+          "bytes": 13594,
+          "sha256": "afc96850991bfc0d9eb8e4d07e8db5cf3da5e6ab2c06c7a030e76a0c80509bbc"
+        },
+        {
+          "path": "devices/System.Numerics/Quaternion.cs",
+          "bytes": 28512,
+          "sha256": "1d4058f0805f2989c96bbf6876c5681c136cd3f3d9681ceecef79ff66fd45b44"
+        },
+        {
+          "path": "devices/System.Numerics/System.Numerics.nfproj",
+          "bytes": 4261,
+          "sha256": "c4201e0caa7c50bfb25d3612278f7f0e56fe5bed594ff093721d357304bd17be"
+        },
+        {
+          "path": "devices/System.Numerics/Vector2.cs",
+          "bytes": 14517,
+          "sha256": "e115e3eddfd609df6ac215922c3351e7bb7055eaf4f39ab399d1e9ccf3c87ea2"
+        },
+        {
+          "path": "devices/System.Numerics/Vector2_Intrinsics.cs",
+          "bytes": 10906,
+          "sha256": "c21ced501b96b9229218200de0b2734648b6faee0186936b12e474a65483c4f4"
+        },
+        {
+          "path": "devices/System.Numerics/Vector3.cs",
+          "bytes": 15667,
+          "sha256": "685471ec7a1bee27c4fdee2526ffff8952fa0822a606fc19ae6779862a10f37b"
+        },
+        {
+          "path": "devices/System.Numerics/Vector3_Intrinsics.cs",
+          "bytes": 11769,
+          "sha256": "adc1583028045fd621da004b873e214807a374a2de66d831d527d54014c763fc"
+        },
+        {
+          "path": "devices/System.Numerics/Vector4.cs",
+          "bytes": 18116,
+          "sha256": "342f281cd74407093fc20e843d0ab574d2f653440e780e54282896f09c72ba4d"
+        },
+        {
+          "path": "devices/System.Numerics/Vector4_Intrinsics.cs",
+          "bytes": 12708,
+          "sha256": "4c2ad04faaa05cd353ce02b19a9c15f2b71d2bc84d5e55747b217a87677d2f73"
+        },
+        {
+          "path": "devices/System.Numerics/Vector_Operations.cs",
+          "bytes": 982,
+          "sha256": "9cf7d50ebc1ab27af0e533a384964dd4ff1dcf416e4f99d37153fecea40bb890"
+        },
+        {
+          "path": "devices/System.Numerics/packages.config",
+          "bytes": 366,
+          "sha256": "f0ce84d328f448a68240aafdbd7281ed7bfdec125a9447296294eabe2952f558"
+        },
+        {
+          "path": "devices/System.Numerics/packages.lock.json",
+          "bytes": 865,
+          "sha256": "b26c58f5d9d5507dff31f90ac6361004115b2f215b9c7a026e851ab1bfb1e817"
+        },
+        {
+          "path": "devices/System.Numerics/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImage.cs",
+          "bytes": 3092,
+          "sha256": "dfc194678291afc8ac29848d3e0a03f7d8aa40bc2eedab73ca21f019ef3eed5c"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImageNeo3.cs",
+          "bytes": 3815,
+          "sha256": "e4254fbe19326fa5d4ba82a4aaf914f5b97801f2f8bb9a98d6c31bfeecba3b16"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImageNeo3RGB.cs",
+          "bytes": 1672,
+          "sha256": "64594e358ebacb1dd3a5a54a83dd1cb8579e7f8bbf167d164ab2fb6bbb9896de"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImageNeo4.cs",
+          "bytes": 3353,
+          "sha256": "811a4629f08426d9b517ff24e236a3058c58244ea3be2264cfb247c8ce67f53b"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImageWs2808.cs",
+          "bytes": 1696,
+          "sha256": "5d556dd631a4474d5bf446014f1555e39c22ae6f34c565cea5155468ee17b48f"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/BitmapImageWs2808GRB.cs",
+          "bytes": 1709,
+          "sha256": "c6a2ecc3d1a1e1dab7fc8ded87b6ffe25620e34b9bec84ca4969129fe20be8ea"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Sk6812.cs",
+          "bytes": 1022,
+          "sha256": "dc77276fe24061a837bf0c880141d4f4638aee3dc08eab253d40359cbad2db30"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws2808.cs",
+          "bytes": 1083,
+          "sha256": "e36b4707afb2f815ddba39df2ea8df340ac83b28524e4ee5743e1f0398570013"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws2812B.cs",
+          "bytes": 1092,
+          "sha256": "05629fc2d20378fb0b5143aab51afbde2d315ffa59bd98ea5eeba4446b754033"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws2812C.cs",
+          "bytes": 1226,
+          "sha256": "949f1a39cf9fa6fe90d102ae3bf99f18da9449b3eab433ad0691c49b6d3093cb"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws2815B.cs",
+          "bytes": 1225,
+          "sha256": "4e7ed23cf7f1f1d2765c80bca6beffe179f6e6223ed7cb8f6193627397ed7e41"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws28xx.Esp32.nfproj",
+          "bytes": 5193,
+          "sha256": "f7b77a931c3c39a17ef8ed38f5b670253fb2eaa5feafe1e9e4ca991e0b4542e4"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/Ws28xx.cs",
+          "bytes": 1857,
+          "sha256": "8cd3fb1d627668abe72be804e66085ec9136e42830db061caa2a3ef4adc9a8d4"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/packages.config",
+          "bytes": 669,
+          "sha256": "5f3763e7ef6bf1c1d49bcd6e8368e9f915bff1883263e354f99a4b9b3fa0f34e"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/packages.lock.json",
+          "bytes": 1633,
+          "sha256": "2eaf964d2ff23d6f9612f415e8ce0a82300ed38b9eb501117e6b95902e20818c"
+        },
+        {
+          "path": "devices/Ws28xx.Esp32/version.json",
+          "bytes": 421,
+          "sha256": "c781a1d88bac7fb3f88b5c9a207c68862db3d7f80b984b8d49c53f8e9474c828"
+        },
+        {
+          "path": "devices/Ws28xx/BitmapImage.cs",
+          "bytes": 3217,
+          "sha256": "b8a54ea03d0004938847019f39645d780240a6b78629477d2deaffe7d66cab8c"
+        },
+        {
+          "path": "devices/Ws28xx/BitmapImageNeo3.cs",
+          "bytes": 3513,
+          "sha256": "de585b6b2d66d9e47dfb2e3192ef00078a263fb9dba2376fb6c144eb5f1e86b3"
+        },
+        {
+          "path": "devices/Ws28xx/BitmapImageNeo3RGB.cs",
+          "bytes": 1382,
+          "sha256": "4aee212cd5a6d06ff76c90e313e186c4879412cbf3fdd17912a5b8f13aa7d73a"
+        },
+        {
+          "path": "devices/Ws28xx/BitmapImageNeo4.cs",
+          "bytes": 3076,
+          "sha256": "557bd2e392eaaefb74c15af94085aebd1e1801c6b06ce42abfa504875fe591f7"
+        },
+        {
+          "path": "devices/Ws28xx/BitmapImageWs2808.cs",
+          "bytes": 1296,
+          "sha256": "4fa89ff97f8cdd36252fa9bacfdc0cb591e1e77c48f93a4d15ecf21e36f4c3f6"
+        },
+        {
+          "path": "devices/Ws28xx/Sk6812.cs",
+          "bytes": 1357,
+          "sha256": "2b1f863b85e808d5dee78948f277ff24f6250a3c44ca8495927b649ade3ca9ff"
+        },
+        {
+          "path": "devices/Ws28xx/Ws2808.cs",
+          "bytes": 870,
+          "sha256": "0d49128867bd7e7ca3f9f7707cdc762806956578fc45cc375493ebcc1f0e6fda"
+        },
+        {
+          "path": "devices/Ws28xx/Ws2812B.cs",
+          "bytes": 872,
+          "sha256": "e3fd5b4b4b0735fa8b1440de37bf267d7e46f70af95ecebb06142977cd8c9e86"
+        },
+        {
+          "path": "devices/Ws28xx/Ws2815B.cs",
+          "bytes": 1002,
+          "sha256": "2759037475cfa534338e1306de6482f6a9a205e88cd02ea3cf178cea4b28c556"
+        },
+        {
+          "path": "devices/Ws28xx/Ws28xx.cs",
+          "bytes": 1338,
+          "sha256": "ae122d9999dbaf139e5f5c7ff5d323370ec28c11136721d29f22239573ec55ee"
+        },
+        {
+          "path": "devices/Ws28xx/Ws28xx.nfproj",
+          "bytes": 5446,
+          "sha256": "479119db9c9dca25c6dc35233fd6406a17ac938ca1ab155541b1c609155d91e1"
+        },
+        {
+          "path": "devices/Ws28xx/packages.config",
+          "bytes": 767,
+          "sha256": "2981de115f340485d4d3921c1691de1198bb6be7b522ac5776f7502e560a9995"
+        },
+        {
+          "path": "devices/Ws28xx/packages.lock.json",
+          "bytes": 1899,
+          "sha256": "eb16174d99002bfc26bd0fdfce89d179ea910e085d6009e8d02fa09bf8a8534f"
+        },
+        {
+          "path": "devices/Ws28xx/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "repository": "nanoframework/nanoFramework.Json",
+      "commit": "f3155e9777fb6249cfedd31d0eb425abe927a63d",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "scope": "Selected source/dependency inspection only; not full source closure or compilation",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.Json/JsonConvert.cs",
+          "bytes": 49297,
+          "sha256": "48decd32d061ca8f8014b25a3b7a35557249e23864b49a00efdec8d9463df3c0"
+        },
+        {
+          "path": "nanoFramework.Json/JsonSerializer.cs",
+          "bytes": 5692,
+          "sha256": "54672d116c3a0783998ebf04e967bcddb1695a6926f97f52f8eb4ad1024d8423"
+        },
+        {
+          "path": "nanoFramework.Json/packages.config",
+          "bytes": 560,
+          "sha256": "6a8f9d26c8577553cb0f4c620901da5b17c74a48af745c38c1b0e42066e51cfe"
+        }
+      ]
+    },
+    {
+      "id": "mqtt",
+      "repository": "nanoframework/nanoFramework.m2mqtt",
+      "commit": "c57e33f0f3bed333a2b1e09d8301bd4648f1ebd1",
+      "license": "EPL-1.0; preserve individual source notices",
+      "licensePath": "LICENSE.md",
+      "scope": "Selected source/dependency inspection only; not full source closure or compilation",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 11515,
+          "sha256": "8d41ad390e4241f4e1fe7972659dadb6b339095bcd5fb680e0895eb2f1d82636"
+        },
+        {
+          "path": "M2Mqtt/MqttClient.cs",
+          "bytes": 130012,
+          "sha256": "163f8332add3c5f5525abcb874720facfdd68feaf3d1a0e86cc2150874ccdb6b"
+        },
+        {
+          "path": "M2Mqtt/Net/MqttNetworkChannel.cs",
+          "bytes": 13233,
+          "sha256": "5a86069b3987fb764af8ffee1160d0917290f0ae093365cbd9096eed4e615f47"
+        },
+        {
+          "path": "M2Mqtt/packages.config",
+          "bytes": 936,
+          "sha256": "60977f685c931d7486481d3e63b0b6db35a3cd2d354d17b890f78e9963d41924"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NilFrameworkTasks>true</NilFrameworkTasks><DebugType>portable</DebugType></PropertyGroup>
+  <ItemGroup><Compile Include="CoreOnly.cs" /></ItemGroup>
+  <PropertyGroup Condition="'$(NilFrameworkAsyncVoidProbe)' == 'true'"><DefineConstants>$(DefineConstants);TASK_ASYNC_VOID_PROBE</DefineConstants></PropertyGroup>
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+</Project>

@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "profiles": [
+    {
+      "id": "nucleo-g071rb",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/nucleo-g071rb.json",
+      "sha256": "570739ea6796b0b4b6bea8ef483c964a06fd0891b2b2c9d4a868fa1973f2d956"
+    },
+    {
+      "id": "nucleo-g491re",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/nucleo-g491re-1.0.0.json",
+      "sha256": "4e84a2f54dee3a43a0fba50896978738e5ec75115463d062fedc4c98a5ff9578"
+    },
+    {
+      "id": "nucleo-h723zg",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/nucleo-h723zg.json",
+      "sha256": "8c96e43b80bd198f8e480e05da5a29fa23b1f200900fff0694a6a4524083a1e1"
+    },
+    {
+      "id": "nucleo-f412zg",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/nucleo-f412zg.json",
+      "sha256": "83ebfd20f7308aee1fca57f7f335d0f45c60e84e831002ab6239a91bbd803948"
+    },
+    {
+      "id": "sparkfun-thing-plus-stm32",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/sparkfun-thing-plus-stm32.json",
+      "sha256": "838fe24ab1deac3b2460db10d78701a1cb4930496e9bc53341b0d83d3ece16bc"
+    },
+    {
+      "id": "stm32h743-dev",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/stm32h743-dev.json",
+      "sha256": "b41f180eff0d2207e66fee47961495a7426432b3e714494a19d7e26c71653834"
+    },
+    {
+      "id": "esp32-c6-devkitc-1-n8",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/esp32-c6-devkitc-1-n8.json",
+      "sha256": "8c1ffcf156ea5fe3e7677795a3017d1e6cb3f4f51f4ea6aa32b32caa383c598d"
+    },
+    {
+      "id": "olimex-rp2350-pico2-xl",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/olimex-rp2350-pico2-xl.json",
+      "sha256": "43a4ff330531cc05189dd9acc9120949ea2c4293f82da5cdf21cc3366c5666ad"
+    },
+    {
+      "id": "nrf54l15dk",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/nrf54l15dk.json",
+      "sha256": "93b4bc5c1982ff50f6e7472bfb2e3b829d2de3cb3cf2fd452b15e2ece997b335"
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "version": "1.0.0",
+      "revision": "default",
+      "path": "profiles/raspberry-pi-pico-2-1.0.0.json",
+      "sha256": "1103f66b27fd9ad755c5e11cf5c684fdd9895a8a7b36819dc213974d195347b6"
+    },
+    {
+      "id": "esp32-c6-devkitc-1-n8",
+      "version": "1.1.0",
+      "revision": "default",
+      "path": "profiles/esp32-c6-devkitc-1-n8-1.1.0.json",
+      "sha256": "20021cfef30c463d1cdaaea50b90d57b890603d175f651934e846b0849e4b377"
+    },
+    {
+      "id": "nucleo-g491re",
+      "version": "1.1.0",
+      "revision": "default",
+      "path": "profiles/nucleo-g491re-1.1.0.json",
+      "sha256": "c7397bb238755acce9f3146ac7a31b9fd4328a80376ad716a8b3e17aab41e364"
+    }
+  ],
+  "selectable": [
+    "nucleo-g491re",
+    "olimex-rp2350-pico2-xl",
+    "raspberry-pi-pico-2",
+    "esp32-c6-devkitc-1-n8"
+  ]
+}

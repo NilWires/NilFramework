@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><DebugType>portable</DebugType>
+    <NilFrameworkEntryPoint>NilFramework.Samples.NativeProject.Program.Main</NilFrameworkEntryPoint>
+    <NilFrameworkOutputName>LibraryInterop</NilFrameworkOutputName>
+    <NilFrameworkTarget Condition="'$(NilFrameworkTarget)' == ''">model-arm</NilFrameworkTarget>
+    <NilFrameworkExpectedResult>255</NilFrameworkExpectedResult><NilFrameworkStressGc>true</NilFrameworkStressGc>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LibraryInterop/Driver/Driver.csproj" />
+    <Compile Include="../LibraryInterop/App/Program.cs" />
+    <NilFrameworkNativeSource Include="../LibraryInterop/native.c;native/math.cpp;native/mix.S" />
+    <NilFrameworkNativeInclude Include="native/include" />
+    <NilFrameworkNativeDefine Include="NILFRAMEWORK_NATIVE_PROJECT=1" />
+  </ItemGroup>
+  <Import Project="../../sdk/NilFramework.Native.targets" />
+</Project>

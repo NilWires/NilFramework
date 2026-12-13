@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unchanged BME680 generated heater-profile collection and UnitsNet Duration; not the sensor driver",
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfile.cs",
+          "bytes": 1353,
+          "sha256": "f0de39123470a99b76ee9bc0114cd8b71eb635a848c05b755c5bcf476542c353"
+        },
+        {
+          "path": "devices/Bmxx80/Bme680HeaterProfileConfig.cs",
+          "bytes": 2243,
+          "sha256": "284bf40bcf11637dee9d5596c145e225d1d981e29e0a6b5d7fd1532269f7cbb3"
+        },
+        {
+          "path": "devices/Bmxx80/ListBme680HeaterProfileConfig.cs",
+          "bytes": 25152,
+          "sha256": "a7213d0267d34b158fc68236d671e87dd1ef3131e57b506ea2cdd6069b0b16ff"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT repository; generated files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Duration.g.cs",
+          "bytes": 13568,
+          "sha256": "c827cd890ec3b60e124214b205daff12f49ca3a5e960a000459691b6d705b647"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/DurationUnit.g.cs",
+          "bytes": 1509,
+          "sha256": "f25dbfaae3cc322a73b6333bdd224bf0e3ea4c01b0a369979578ae2910178069"
+        }
+      ]
+    }
+  ]
+}

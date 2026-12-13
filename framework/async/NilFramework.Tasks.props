@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../compatibility/nanoframework/NilFramework.Disposal.props" Condition="'$(NilFrameworkDisposalImported)' != 'true'" />
+  <PropertyGroup><NoWarn>$(NoWarn);CS0436</NoWarn></PropertyGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)Task.cs;$(MSBuildThisFileDirectory)TaskCombinators.cs;$(MSBuildThisFileDirectory)Builders.cs;$(MSBuildThisFileDirectory)Cancellation.cs;$(MSBuildThisFileDirectory)Scheduler.Tasks.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)CancellationCallbacks.cs;$(MSBuildThisFileDirectory)WaitHandle.cs;$(MSBuildThisFileDirectory)TaskWaiting.cs"/><Compile Include="$(MSBuildThisFileDirectory)../collections/Delegates.cs" Condition="'$(NilFrameworkCollections)' != 'true'"/></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkDeviceTasks)' == 'true'"><Compile Include="$(MSBuildThisFileDirectory)DeviceTasks.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkDeviceTasks)' == 'true'">
+    <NilFrameworkNativeSource Include="$(MSBuildThisFileDirectory)../native/async_tasks.c" />
+    <NilFrameworkNativeDefine Include="HA_APP_DEVICE_TASKS=1" />
+  </ItemGroup>
+</Project>

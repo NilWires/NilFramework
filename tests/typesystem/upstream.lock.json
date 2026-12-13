@@ -1,0 +1,1157 @@
+{
+  "schemaVersion": 1,
+  "scope": "Isolated host-only ILCompiler.TypeSystem experiment; not a production compiler or firmware dependency",
+  "project": "src/coreclr/tools/aot/ILCompiler.TypeSystem/ILCompiler.TypeSystem.csproj",
+  "repositories": [
+    {
+      "id": "runtime-typesystem",
+      "repository": "dotnet/runtime",
+      "tag": "v10.0.0",
+      "commit": "60629d14374c56f1cb51819049ad1fa529307f8d",
+      "license": "MIT; preserve upstream copyright and notices",
+      "licensePath": "LICENSE.TXT",
+      "files": [
+        {
+          "path": "LICENSE.TXT",
+          "bytes": 1116,
+          "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+        },
+        {
+          "path": "src/coreclr/tools/Common/System/Collections/Generic/ArrayBuilder.cs",
+          "bytes": 3906,
+          "sha256": "32d12373f5e2c39e12935f6f8d3d2a99a699004dbb7af3d369a3ddb221e03465"
+        },
+        {
+          "path": "src/coreclr/tools/Common/System/FormattingHelpers.cs",
+          "bytes": 612,
+          "sha256": "c2e26104878c370ab03f2fecc6157902139215ac019207afa4e1e0264a62211f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/ArrayType.Canon.cs",
+          "bytes": 1425,
+          "sha256": "130a5a01812b22e8e6433eff220b1d2b605d81818864eb616c697d1d5831c9ad"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/ByRefType.Canon.cs",
+          "bytes": 593,
+          "sha256": "1566cc8a21e70103c97592fc4bbf70b8e687897c66679fecdf5e63a55f409f7a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/CanonTypes.Diagnostic.cs",
+          "bytes": 874,
+          "sha256": "0f0e6a75751cad9392c1e50e03f26a811c17e1ebb7cd49712aec3807a9f8b1cb"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/CanonTypes.Interop.cs",
+          "bytes": 320,
+          "sha256": "e0be6ce3d9675bda53538e3c5e75b757ef684b8ebeedec34db7e05310ea04c07"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/CanonTypes.Metadata.cs",
+          "bytes": 2133,
+          "sha256": "f6278409b6c0a1599bba8f27ac1b1118a031fb343a262563bcf0f79031966af9"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/CanonTypes.Sorting.cs",
+          "bytes": 796,
+          "sha256": "82f9ad387c7733ee291e4ed101a89ee22a3264ffb1674a8d87d949742647a3a2"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/CanonTypes.cs",
+          "bytes": 6136,
+          "sha256": "3d3cda843c1714a87f262abc3c6febe1a31104b7e0b15da86e4b24afe6e0524d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/DefType.Canon.cs",
+          "bytes": 402,
+          "sha256": "48fbcc06e3c3d603f2e2ca5285917ef307e4783b1d8a7b327b305bd9f8627fff"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/FunctionPointerType.Canon.cs",
+          "bytes": 1287,
+          "sha256": "4dab2013174e1782e6168f8713f4d3032cff9bc792224d5468c7a701044919a4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/GenericParameterDesc.Canon.cs",
+          "bytes": 732,
+          "sha256": "adbfdacaafa2c946eabe88ab59ac73f7200948e8536289a001d5740a82eb2b57"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/InstantiatedMethod.Canon.cs",
+          "bytes": 4401,
+          "sha256": "325b23ffd292360a0e2a95e1d7d65a6c6dc2920b56a08c0708e34efe905bd5a0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/InstantiatedType.Canon.cs",
+          "bytes": 1195,
+          "sha256": "0fc2e2818c16978714fb9ce741b7e85500b9664fec12ffad6679a74c0807e21f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/MetadataType.Canon.cs",
+          "bytes": 399,
+          "sha256": "7d93a29fddc42315cbc4013548798aa5b9ee028102e27b38d1ca218ead6d7e20"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/MethodDelegator.Canon.cs",
+          "bytes": 568,
+          "sha256": "4e361ba82cac920a6d01c29103468472fa4924a129cafcbd6de1f3e443813b18"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/MethodDesc.Canon.cs",
+          "bytes": 640,
+          "sha256": "4a1861754044e2eb5bc4a02cd5341c6988e2ceeff715f38ee35d3fc4e848bdfe"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/MethodForInstantiatedType.Canon.cs",
+          "bytes": 879,
+          "sha256": "99ffa067a81af1f1e18472a2d2f560abb5c06c69b31995027fe8742d5e63d0ae"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/ParameterizedType.Canon.cs",
+          "bytes": 447,
+          "sha256": "0d51d69dad33dca64be6dadcfd8623b928bbb6cc7c8e872c7fab50d3be8b479c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/PointerType.Canon.cs",
+          "bytes": 603,
+          "sha256": "9896f47eca8be07892c218b7a8ff169aa09239dfd715d3fa4590a458af5c94cf"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/SignatureVariable.Canon.cs",
+          "bytes": 1240,
+          "sha256": "d005885a4a6c68311a977fce2a4363b69a8e21d4a7fd65683e487b560346d1cd"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/StandardCanonicalizationAlgorithm.cs",
+          "bytes": 6031,
+          "sha256": "ec5cd8efa6bae1f08e48e9a68470a30a144332aef67c4f4a98de8f413e00add0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/TypeDesc.Canon.cs",
+          "bytes": 3437,
+          "sha256": "252844785b51a64d86d3c1debd398180abf8d3996433721f3d9c23dab9a42d55"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Canon/TypeSystemContext.Canon.cs",
+          "bytes": 3867,
+          "sha256": "a9e525bae80597c5153160aedfd1ad10dae6c0a69d6cddbc5b249def7fa6394d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/CodeGen/FieldDesc.CodeGen.cs",
+          "bytes": 787,
+          "sha256": "b140b623bca81acb9cc9834bfa628a29c18fef2451f2089bd2fd384bd5124fa8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/CodeGen/MethodDelegator.CodeGen.cs",
+          "bytes": 2073,
+          "sha256": "f071b1be8c01d3a6e00e9685cf8dff14d654bf765c4ae275a42b6d374ddbf154"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/CodeGen/MethodDesc.CodeGen.cs",
+          "bytes": 8930,
+          "sha256": "94a5fd9a46fc90b4fcfdbaca1b9b7cda41114fa9f6811d03da400fc3d2c6051b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/CodeGen/TargetDetails.CodeGen.cs",
+          "bytes": 1438,
+          "sha256": "8d4a02d3b449a2beff589dbaa8c2c016303d21f4f650639a49ffeb36acbb66de"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/CodeGen/TypeDesc.CodeGen.cs",
+          "bytes": 1016,
+          "sha256": "0e96fa52f9da791e5f06aee49df5b26990fcd3791ad9423d92d58bb3c40e51da"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/AlignmentHelper.cs",
+          "bytes": 732,
+          "sha256": "85525ad226a2fa8afa43a7b0126e2d6e76c464b3374d8ce5d146a8302edf90c9"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ArrayMethod.Diagnostic.cs",
+          "bytes": 436,
+          "sha256": "61c3a2f3f1a6afa8aa0a88013e7afe1911c5508ea36286f558b5cd45dda4d00f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ArrayOfTRuntimeInterfacesAlgorithm.cs",
+          "bytes": 1432,
+          "sha256": "ed33b8d71b5a760200d5d7145b75dcc2a35cd200933faec06eb17d479f096a41"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ArrayType.cs",
+          "bytes": 12609,
+          "sha256": "caee4cd9cde369fe09f44bef4fc778b77f294cb0c829039c48a919daa330390b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/BaseTypeRuntimeInterfacesAlgorithm.cs",
+          "bytes": 959,
+          "sha256": "ebf61fe70837968b25754f05673f4b4147aa8c85a526a623564da32a1f560434"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ByRefType.cs",
+          "bytes": 1427,
+          "sha256": "062f54eb7eab0357e7770ce29454110601343b451c7489bdbe9dad9694692e13"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/CastingHelper.TypeEquivalence.cs",
+          "bytes": 13079,
+          "sha256": "b1aeac330972049fd64a68b84849dc854ccad1d25b50bf1864122c78fce4d065"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/CastingHelper.cs",
+          "bytes": 23728,
+          "sha256": "f94bfb0dbdb9c550e578b04e88f02003ff031f60ab13cf1668a68e0d91d081f3"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ConstructedTypeRewritingHelpers.cs",
+          "bytes": 9810,
+          "sha256": "1106e3cf557e4996483809754f172b60a0bb334f1ef94c66b83283bcd03d0322"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/DefType.Diagnostic.cs",
+          "bytes": 744,
+          "sha256": "eba2d71b70c5d607608dba89b11048d81da0451668e0ba1dc6b2bd326190c958"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/DefType.FieldLayout.cs",
+          "bytes": 22740,
+          "sha256": "b28c834b36b5cf805fe562b405f7ceef53024aa27d2e052e479bce756cdce18e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/DefType.cs",
+          "bytes": 928,
+          "sha256": "2433f46f11de20650523e9fa199dcb6108c645c6f0b270b7a2a096201dd64a1b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ExceptionStringID.cs",
+          "bytes": 1404,
+          "sha256": "95bb11dfaaae3055456d8b6f804b7604e68a8153b2e251fbbbf22bd1ca48921f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ExplicitLayoutValidator.cs",
+          "bytes": 3972,
+          "sha256": "009c609c9711e70e35a035200b6a01d8e72f9dadb036348cb16270d39c165898"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldDesc.FieldLayout.cs",
+          "bytes": 1871,
+          "sha256": "c9dfdb2905bfdd5b1735a95942f533ff22d912811b6327089263c3936b3a3a32"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldDesc.ToString.cs",
+          "bytes": 324,
+          "sha256": "d82616b14e733c40390bc816f59eb3bc9c8258ccc74515043e03fab8a0d41d0b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldDesc.cs",
+          "bytes": 2877,
+          "sha256": "85d7910632ff6b6a0a9dd6c65eb46441d345294b7ba23538aeacc1c500250562"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldForInstantiatedType.FieldLayout.cs",
+          "bytes": 456,
+          "sha256": "2c223d726ba61be5a1f8910f715c418d111e4ea7eb856444aa334b972db65ec0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldForInstantiatedType.cs",
+          "bytes": 2746,
+          "sha256": "0bda76a09972f4c85ed030da25a1e163b10261c62b1331fed19c231d925827da"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldLayoutAlgorithm.cs",
+          "bytes": 6363,
+          "sha256": "e9835c0817630334ea5089f9865ae8629d87a63080b3ed96b4db47d0c517fad0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FieldLayoutIntervalCalculator.cs",
+          "bytes": 11071,
+          "sha256": "ccae095081b2e61261610faadbce706c316ea9edbee45b3ded819110581d50a0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/FunctionPointerType.cs",
+          "bytes": 2294,
+          "sha256": "e7931985e942bb3687de8ead8bca0859cd2ae0bfef5d3d79e27f2dec7602830a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/GenericParameterDesc.Diagnostic.cs",
+          "bytes": 577,
+          "sha256": "1ace05fe460874e774bc2aca4303c1f15811239ca9b2f5151cc23ab2e6d8dc45"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/GenericParameterDesc.cs",
+          "bytes": 6325,
+          "sha256": "4ed8fa579c5a255cfd1c0c6859cf50bebc7ec24b0eaa97dd9a11aff2ece102fb"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/IAssemblyDesc.cs",
+          "bytes": 509,
+          "sha256": "91bd6508a882c70bb10e10e37c6ffd9b4165a257e18398d3b23ef55f962e6a6d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/IModuleResolver.cs",
+          "bytes": 457,
+          "sha256": "bc2a38f0bf99a1fae967c0184ccc93bbc247283982b79ea0726c5addac45a493"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ImpliedRepeatedFieldDesc.Sorting.cs",
+          "bytes": 794,
+          "sha256": "d890eedf4b6d33406c2d4555fe9799db646bd7b6675a0789e7fbf39e17660481"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ImpliedRepeatedFieldDesc.cs",
+          "bytes": 1819,
+          "sha256": "f2e20bb290e730a53f463d49c8f626b98cbce974b378a056099e04917fdc8411"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedMethod.Diagnostic.cs",
+          "bytes": 395,
+          "sha256": "965c1e8daf391692989dd119fa9bce399e56831b2082297a6d3d83af0009da40"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedMethod.cs",
+          "bytes": 4406,
+          "sha256": "e46f55ad8a35ac7e952c2702eaa905f6494cb66a873918ef4f43e8ab71e49be8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.Diagnostic.cs",
+          "bytes": 560,
+          "sha256": "91fea894a68cfa36261af89e8ff9148a4af5b63710727be46514dbe0a10aee95"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.Interfaces.cs",
+          "bytes": 1097,
+          "sha256": "0fafae6e91a9e182ca487eb3d97154398179ab76331bd381b257b40823155b00"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.Metadata.cs",
+          "bytes": 2603,
+          "sha256": "146ec05c50ec06a5b21a65d06806ed3bb0e06afded4c92ddbaef554b428a2c0b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.MethodImpls.cs",
+          "bytes": 2265,
+          "sha256": "813c14110a94328554beca770ef5234fa76bc1de729f462dfeed2fb19ef54927"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.TypeEquivalence.cs",
+          "bytes": 397,
+          "sha256": "224a2dd147cf5f9c864a55b1b0c277244907ec58cba31ed3aaae31f45ab2f41c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/InstantiatedType.cs",
+          "bytes": 10393,
+          "sha256": "3b0fbae1db60104714aecfa138e5a36f9eed5d318275dcce39f053fcfa788ab5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Instantiation.cs",
+          "bytes": 3900,
+          "sha256": "750b99b158151cb1d45529ef2d993a26d91d06189c385aca1c507e12a6053d51"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/LayoutInt.cs",
+          "bytes": 5269,
+          "sha256": "2df704265c5f8fcae0263e0824acf800de9a2a9a48eee2f31d39a90eda65404d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/LocalVariableDefinition.cs",
+          "bytes": 907,
+          "sha256": "7245ee313ede61206707b74c666703183ba40075d094b06254cbc3730ccc4865"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataFieldLayoutAlgorithm.cs",
+          "bytes": 55743,
+          "sha256": "fc679ca0bdc1c069e692e7f4caba79c566841f9f5def923ca050d4c5a68f8659"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataRuntimeInterfacesAlgorithm.cs",
+          "bytes": 3452,
+          "sha256": "f2d36a619e54063fe4a59d8a00389b8bc96d536f3ac805e156e0857870098e44"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataType.Interfaces.cs",
+          "bytes": 653,
+          "sha256": "44250a491d5f37300c965376f7e7c38fec0242bc025cfd7fb236b4f367c5a758"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataType.MethodImpls.cs",
+          "bytes": 1690,
+          "sha256": "5c2b8dbac0e7fce75ac4002412f35b0734977a49f5d006e5548b7fee3dd84447"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataType.cs",
+          "bytes": 4047,
+          "sha256": "c2c7738440f320f45caac23739d1467c01876e6bc03daca613af351516d32aae"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataTypeSystemContext.cs",
+          "bytes": 3697,
+          "sha256": "8c74efbb202dbe1cf495ef4ff649b1bd89128c7ce554ff6d7f443af4676bfa57"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MetadataVirtualMethodAlgorithm.cs",
+          "bytes": 53091,
+          "sha256": "854eb3d2802e19a61abf7d9e38d83cb24c3bccffdf66cf68413489e0e055132a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodDelegator.Diagnostic.cs",
+          "bytes": 305,
+          "sha256": "79306b50b5de3d131e9fcfb06b0bc69e7b407179e02cf10ee27c617e2bc982c8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodDelegator.cs",
+          "bytes": 2176,
+          "sha256": "605efea89ff77a7842940378b1360033cc31d7533e03f1228576fa8f10f8c62b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodDesc.Diagnostic.cs",
+          "bytes": 275,
+          "sha256": "4428a340d216d738372e574cf1a17d4f70d2de954ccff6f2d2e5e4fc40b2d7c5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodDesc.ToString.cs",
+          "bytes": 2253,
+          "sha256": "e0293b1d1ccb126cd2e1438af9592574e32d81bfb313a734fbee9371284bc6a7"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodDesc.cs",
+          "bytes": 24745,
+          "sha256": "bc79d6903a3cf934d3766aa8f7e96146806252bd5656b94f8d25d95d49d448e9"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodForInstantiatedType.Diagnostic.cs",
+          "bytes": 409,
+          "sha256": "f54476f0e4a48fb1039745e47912856d24271bd80c851169eed17cd400e0a57a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/MethodForInstantiatedType.cs",
+          "bytes": 4249,
+          "sha256": "0549eb671f2a26e54360be794d221c910225d8d561ef2251f3697498c96e0efe"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ModuleDesc.cs",
+          "bytes": 1803,
+          "sha256": "ba881bd7f10b7ebb96860bdd1a54cf233b75833d53c54fe104467084bc9ab5c4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/NotFoundBehavior.cs",
+          "bytes": 284,
+          "sha256": "0022e7d62d03c518edaa4ea156e05d2f31e2e42eb2ef2e0a5d230dcc68ef4017"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ParameterizedType.cs",
+          "bytes": 716,
+          "sha256": "df20b59beb727e42bd4e4aa17d9aca2eacfec15e668b46e12a4b96d265b6e73b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/PointerType.cs",
+          "bytes": 1446,
+          "sha256": "cc208569e6f6de0982844cbcd163460ccd238abed33443881a627016a49c47c4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/PortableExecutableMethodExtensions.cs",
+          "bytes": 855,
+          "sha256": "1ec174aa1b2d30ca54ca6f08dbe976708cb2011881b8775386f3c6e908a56155"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Properties/Resources.resx",
+          "bytes": 9397,
+          "sha256": "dcc9366ccb904f67895098b30ce9a5e5171e7b8f201d075b78e943a12136dedb"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/PropertySignature.cs",
+          "bytes": 1262,
+          "sha256": "43bb1badb078349a3bb45a181e003422f224cc0e90d08263dc252eb8eb3859e3"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ResolutionFailure.cs",
+          "bytes": 4294,
+          "sha256": "fac28bd34beb2b608d81a32499cabed95d028d7c28763d78384bc8aa64e1053f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/RuntimeInterfacesAlgorithm.cs",
+          "bytes": 1149,
+          "sha256": "dfd60e5558991849f7153a9c43d6b7488acd24095fb8d342a8631637268793a8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/SignatureVariable.cs",
+          "bytes": 4101,
+          "sha256": "8b709bca0dc1d33c9d0ff9d59f9ad37894a95d018ca6881489632857f6da012e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/SimpleArrayOfTRuntimeInterfacesAlgorithm.cs",
+          "bytes": 2433,
+          "sha256": "c659074a576981dd2f808f2cec599108b20c5e026b9235bc7f274d5ced29dd62"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TargetArchitecture.cs",
+          "bytes": 428,
+          "sha256": "6787e1f59f5e27d773f5f1564e00deded72ead529a80be3a05bbb22334474904"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TargetDetails.ToString.cs",
+          "bytes": 347,
+          "sha256": "3e3c6bd6ac2d72d2809d8d4f21bf3b2e36d201a530a4a3318614982e50daf5bc"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TargetDetails.cs",
+          "bytes": 11396,
+          "sha256": "aa81c37ea6e0d288ec58a3582a214bb51d3717183d94abcaa3b1811892ce2f66"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ThreadSafeFlags.cs",
+          "bytes": 1048,
+          "sha256": "48e2ea6e83eaff59952e2559309671c6126f7c9af8288fa81380d7014f7d17b7"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ThrowHelper.Common.cs",
+          "bytes": 4620,
+          "sha256": "6ff6154a3f7149737854deb4185520dc86ceeddb66b8380c00c9797f6ed1647b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/ThrowHelper.cs",
+          "bytes": 3211,
+          "sha256": "e4dd63ab9f8dd905f6c7f7ff4cd2c23bdcc910fed89d68ba84f187dcf2bd49e5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeDesc.Interfaces.cs",
+          "bytes": 1261,
+          "sha256": "275fc58e510cb1a53233d2f94e26d6dd979a2a2f4a1c04f9adc54e4e0ddbdb00"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeDesc.ToString.cs",
+          "bytes": 387,
+          "sha256": "47483d8a418438aebeabcaffedf5d30121cec300caf6c075af91d10ac5f90b6d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeDesc.TypeEquivalence.cs",
+          "bytes": 5388,
+          "sha256": "feb32362f508ade6fbd269629b16e0718bb667ec6956c93c69636ee66f7a6171"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeDesc.cs",
+          "bytes": 23316,
+          "sha256": "118377e54b627a7166b065f2a3ccf55f6f64435cf674dbec63cb1d000fe1f642"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeFlags.cs",
+          "bytes": 1894,
+          "sha256": "b452c28fa238ba34c9d4774f684089c3f10e0366f3e79dd32ce70aee80832f37"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeHashingAlgorithms.cs",
+          "bytes": 9054,
+          "sha256": "6709c979d6678547a37e665d5deee1d99517cc15cb74d1bda0c1cf124837e394"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemConstraintsHelpers.cs",
+          "bytes": 9177,
+          "sha256": "62b74938a436028ec07d45b7bee36147b8151544cc3f544f71a279f0a44be104"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemContext.FieldLayout.cs",
+          "bytes": 685,
+          "sha256": "b7cf9df8feb7c7c387c9695de313a89c5bf5ef34de3a85258f7cf2fb5cb7e458"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemContext.Resolution.cs",
+          "bytes": 1388,
+          "sha256": "649247863b0c7ee41093c71b97829639204aaa8fc818fd79c3e081604984e1ff"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemContext.cs",
+          "bytes": 28946,
+          "sha256": "d6e044fe3b8776b2b655cc525fd1c46b1f76dca7a562aea89b6a789bddf3709a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemEntity.cs",
+          "bytes": 396,
+          "sha256": "5f78ecfe2bb753013c9c5ce19d63b107343d4947a7c9cb5d78e817e47b8dc80e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemException.Resources.cs",
+          "bytes": 901,
+          "sha256": "1d64d53f9b2f3c114e3923bee824559c85136ed7b29e56fe7614642aedcf2a25"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemException.cs",
+          "bytes": 5336,
+          "sha256": "65bd98ecea64935f7968ed126613d8e096ff2760a96734ab35ceab59f180aa73"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeSystemHelpers.cs",
+          "bytes": 18842,
+          "sha256": "927fbd6da9341eda5f564ba81a0da058affbb5093ca6cd71d4b5140dd350ed03"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeWithRepeatedFields.Diagnostic.cs",
+          "bytes": 714,
+          "sha256": "50024dbc1c418217e7e3b341cacf2af2e34172fbbbd2ed7fbe198fd75ead8993"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeWithRepeatedFields.Sorting.cs",
+          "bytes": 791,
+          "sha256": "6831928eb416a82eca5d1f0b9c8fac476765455bd4836d696950c4191913d7b4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeWithRepeatedFields.cs",
+          "bytes": 4453,
+          "sha256": "f02ad6993a1de077e4887599e52159fc0154dc03d2bfa91494da1335741fab28"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/TypeWithRepeatedFieldsFieldLayoutAlgorithm.cs",
+          "bytes": 3317,
+          "sha256": "151c7b5ddc277925e87aeec751d5d174a8b853499f3f89b9da1edb7beba959b1"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/UniversalCanonLayoutAlgorithm.cs",
+          "bytes": 2377,
+          "sha256": "4be5888233863abb56d18c17e70187a167b05885ef64aa24bad1abf4f22f8e89"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/CustomAttributeTypeNameFormatter.cs",
+          "bytes": 6013,
+          "sha256": "d5c089368623d2d3254fbe254382d7d4daed24bd83bd601bd18831579cc2809d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/CustomAttributeTypeNameParser.cs",
+          "bytes": 8139,
+          "sha256": "8fdc40ecf562de3e8bfe622bd988345464ced54cc9e6ab7ed16392903e075c5c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/DebugNameFormatter.cs",
+          "bytes": 8980,
+          "sha256": "2f0a70402d697cd704678b7d3a77d8147be7927a078364a8eb6af4f007f1d59d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/ExceptionTypeNameFormatter.Metadata.cs",
+          "bytes": 526,
+          "sha256": "c319d1680a4401f71f609cf12bb87245384d25ac8838e4109bd0119467e8822b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/ExceptionTypeNameFormatter.cs",
+          "bytes": 3589,
+          "sha256": "970b16505d1e4c76d23b6d62e2a40934835ecd9c4083f6d135f3a2110629b843"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/GCPointerMap.Algorithm.cs",
+          "bytes": 6319,
+          "sha256": "ed70f69b5cb9cd418b2d2231424e5d55a1a042350c5e57072c19141b6015054a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/GCPointerMap.cs",
+          "bytes": 7615,
+          "sha256": "ed95f2f98c7e441d1bbb85694f47996c49f7d1b23e9774a4a1392abee0b19ee4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/LockFreeReaderHashtable.cs",
+          "bytes": 32326,
+          "sha256": "8bc9ca4accd94cf658e19cd7efe0728cda30bca9982f6fc323ee030d3f31e14d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/Utilities/TypeNameFormatter.cs",
+          "bytes": 6411,
+          "sha256": "bfdfc25a5fa56dfa4fd59d5c61bf5fd78744ca624aa3a4b489f02146441ee1a8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/VirtualMethodAlgorithm.cs",
+          "bytes": 2817,
+          "sha256": "678067a2cd6efe6e52987d85b72b9bd866d1e49a1e809620ca97c863ee1e710d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Common/WellKnownType.cs",
+          "bytes": 1047,
+          "sha256": "471cbe8ee35a8a8ce55b69abca484283815c893979e125357ff623d16fe8b18b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/CachingMetadataStringDecoder.cs",
+          "bytes": 5632,
+          "sha256": "786b4f6c1d580bba6b1328453a7e56927946d2c74e638b3a543b246ed42f69a4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/CustomAttributeTypeProvider.cs",
+          "bytes": 3255,
+          "sha256": "e7b96f6e69319cb3f69985955e6c30482aea74cb952fc7d4f90a8eea01ba52ca"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaAssembly.Symbols.cs",
+          "bytes": 760,
+          "sha256": "3e0c6fd98c744134a2db70aaba3f722384d97fdf884d8edf61b25389c06fd7ca"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaAssembly.cs",
+          "bytes": 2496,
+          "sha256": "660238e4c8b9117bb118be0967999ea97be76b35baa978364361e9e4e9696132"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaField.CodeGen.cs",
+          "bytes": 455,
+          "sha256": "46a737b621391af8db53c36ffe7facca2ec772c895cefc06245bdfccccc0114e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaField.Sorting.cs",
+          "bytes": 927,
+          "sha256": "bebb7214fc21f00d0e4b61e55bf21f8ed444ff1232f89d88f0c1eab1dc0193e1"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaField.cs",
+          "bytes": 11067,
+          "sha256": "89c81d935b2200247e63fcdc6855ed2f68e050890ead5bf747c5881423d2d647"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaGenericParameter.Diagnostic.cs",
+          "bytes": 624,
+          "sha256": "9ad566d26aa5fef76f1360a735e89cca5f20ddd3bf2728b2332d828fc4bf6da5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaGenericParameter.Sorting.cs",
+          "bytes": 833,
+          "sha256": "180d8835f46d1440d0c6e71112d86756ab9386fb201c878e63be4cd6e5184712"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaGenericParameter.cs",
+          "bytes": 4621,
+          "sha256": "37baebe3bb9669b7cc49a2a93dd4146d1a2e6f31e4124bdb228c73bb5c42dd63"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaMethod.Diagnostic.cs",
+          "bytes": 611,
+          "sha256": "3fab440a8bc8ead520c699fe115a17387e8cc5b0c29a3607108d7a7bec4e1faf"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaMethod.Sorting.cs",
+          "bytes": 1091,
+          "sha256": "91f875c03b90e2edeb79b87c9b1ecebc1963c457a210da90aa57d96159d90d3b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaMethod.cs",
+          "bytes": 22344,
+          "sha256": "e0a34c0037b0c49454df81ea65549db2d0638f0c1171b0fcb09bed2a7dfc5141"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaModule.Sorting.cs",
+          "bytes": 1766,
+          "sha256": "34687a7fd6b5d489f56592bd7e6d6914a46ceab324832b4affdcc65511de7b53"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaModule.Symbols.cs",
+          "bytes": 1407,
+          "sha256": "37e040b7ef23211d374316e2ad09ad5b5ddcf3182325e9a02af62074dbed66db"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaModule.cs",
+          "bytes": 31108,
+          "sha256": "994fbb6298052f0698d3c25066328a5fc429e1d5250a2884997e790f8d6a3c51"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaSignatureEncoder.cs",
+          "bytes": 8074,
+          "sha256": "312200e75cd8b3fa3edc33695c276b9c1babbc88d842d70ae569c3301a7c9bad"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaSignatureParser.cs",
+          "bytes": 25913,
+          "sha256": "8555c5684b211d2085f7047e76bdb1cf5d4112fe78f19ffde6de643d576ba820"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaSignatureTranslator.cs",
+          "bytes": 7412,
+          "sha256": "376dabd270713f2192d70d16e9229a4c7503e9d97dac6342ae3bf870dd2886ca"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.Diagnostic.cs",
+          "bytes": 1142,
+          "sha256": "8aa1a8d0d5d2212ad2a36f9cbb2104937e0967dc4ac4987f95122dcd39739a0c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.Interfaces.cs",
+          "bytes": 1670,
+          "sha256": "5f5d69098167fcaf993ef152c009cfbc983376f5924e96ce497b8aab78608337"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.MethodImpls.cs",
+          "bytes": 5631,
+          "sha256": "33c7b8ca14d78d805d3b6a9420172455ef52dddaf695f26703ba52ebb71b6cc2"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.Sorting.cs",
+          "bytes": 979,
+          "sha256": "7f2ff2e467f705b5fb5c3dc64d88f699b18e3174713ed8f628353b2f440e3edf"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.TypeEquivalence.cs",
+          "bytes": 5938,
+          "sha256": "1e741810d2dde218eacbe6d9699846f12e7f942601b9198e2941d9a0cd8c80e5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EcmaType.cs",
+          "bytes": 20368,
+          "sha256": "6a3cfe9d6525319a5a39d5cb110d799b0e39d2fcbf8f3aace154e748eb178f02"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/EffectiveVisibility.cs",
+          "bytes": 8823,
+          "sha256": "a0d37fe9b1ea3a45d2567acf2a9170973f9a05d343b9ee967b51bacc65078933"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/IEcmaModule.cs",
+          "bytes": 1721,
+          "sha256": "d6d692a3f60eb234f8d7c7c21440d17be0022ff46612a849914a1307ba8e84f8"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/IMetadataStringDecoderProvider.cs",
+          "bytes": 520,
+          "sha256": "247d1e19da23f394aba33e018382946522a7d8bafa816c510192d44bac963b42"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/MetadataExtensions.cs",
+          "bytes": 13722,
+          "sha256": "8f2ee4da58090f02ebbcc7a368911b6c0f793454b0ba964e2a1ea64675105443"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/PrimitiveTypeProvider.cs",
+          "bytes": 2826,
+          "sha256": "71c1e0de282b82d5b3419beed2f273a97101099aa67ff6ee463877b4076f77c3"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/SymbolReader/PdbSymbolReader.cs",
+          "bytes": 772,
+          "sha256": "237803bc02f33201b292aeb9bd93182734b4b858273d27b976295153422b5067"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/SymbolReader/PortablePdbSymbolReader.cs",
+          "bytes": 9270,
+          "sha256": "f4e4035c3da3fafd406564c160ac451176d7d19b46f97f1a31914ee646b4cc3c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Ecma/SymbolReader/UnmanagedPdbSymbolReader.cs",
+          "bytes": 58712,
+          "sha256": "2a5e45efe1ee9c94ca47fd13ab41d149dfda602d1795cd70fe73db472091a959"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/EcmaMethodIL.Symbols.cs",
+          "bytes": 2932,
+          "sha256": "acf103e4667a3ee5f72cd07525a28e7d1fe02c20d3554f8b7c8b400914dc13f6"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/EcmaMethodIL.cs",
+          "bytes": 5914,
+          "sha256": "a87a586b9b2761f50a9c54a32bdbda1072f072e54f8fbd043aad04302096ba71"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/HelperExtensions.cs",
+          "bytes": 5542,
+          "sha256": "7a2f1a9484f32164455ed714cb3799f5ce0a4c42693fe223cd78c1f407309423"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILDisassembler.cs",
+          "bytes": 22696,
+          "sha256": "fff26edc9e4cc51e03bf767182c6f2e3b2c13be0351411eec1a401f81b8eb9bf"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILOpcode.cs",
+          "bytes": 5684,
+          "sha256": "ff687ce334da41fdab48efd1f598494b0e766872c2546d3c77ef2d1df053f9e7"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILOpcodeHelper.cs",
+          "bytes": 11724,
+          "sha256": "dde971ac29e2f391321c8b1561d9a5bbb54f686ddd743932fb5d2e9d51b50ad3"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILReader.cs",
+          "bytes": 4813,
+          "sha256": "961b0938caba325f34a9d40c5ed97b24fd1de20568af0912770762f91df76c15"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILStackHelper.cs",
+          "bytes": 17085,
+          "sha256": "745d5f4aa2c8612a6ddf6ffe8b7420e3a02b443de3bb88c16480417b9277d025"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/ILTokenReplacer.cs",
+          "bytes": 3122,
+          "sha256": "9100131fd21e7c65f620f6c36d933b14e32b27251a02ed959741a7c70a84f6a4"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/InstantiatedMethodIL.cs",
+          "bytes": 4004,
+          "sha256": "f4e575d2af4d22fb08783f7fd3f763b9942ed66046f5aa86e4281659fbd16be0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/MethodIL.Symbols.cs",
+          "bytes": 2416,
+          "sha256": "49062a97a90876a9e392476296368374a48ca1dd248d35dcf5b9b9a952c323cb"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/MethodIL.cs",
+          "bytes": 3966,
+          "sha256": "be338b86a04c32e6a4fdff9e8c9e409922c44259c82303de90dcb1af24d4847b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/MethodILDebugView.cs",
+          "bytes": 5106,
+          "sha256": "c5a4190f96b15ce8ec21cf8fe753cf14950321be63b7339609cc6d99bd2b4378"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/Stubs/ILEmitter.cs",
+          "bytes": 27356,
+          "sha256": "8e412503bebbc332241a34a918c675ece9a8cf96b6535ca4c4d3d10de4812003"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/Stubs/PInvokeTargetNativeMethod.Diagnostic.cs",
+          "bytes": 394,
+          "sha256": "c072b1178392db09f2c3eea4f14bd8088d1f0028807682d68380e2827f5d871e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/Stubs/PInvokeTargetNativeMethod.Mangling.cs",
+          "bytes": 580,
+          "sha256": "c24f52a3b5bca919cb57ad658d2c2f733c86fdfac3677d622e191ca0523f7d39"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/Stubs/PInvokeTargetNativeMethod.Sorting.cs",
+          "bytes": 652,
+          "sha256": "4d9e6c13915edc89b195362e20b0885181df5f0e55a667ec8ae42012a3ef46f1"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/Stubs/PInvokeTargetNativeMethod.cs",
+          "bytes": 2236,
+          "sha256": "2145dcee6bfc19afe563049fd3e3042350b580d310b2abf1b5dd78f703d9e406"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/IL/UnsafeAccessors.cs",
+          "bytes": 35935,
+          "sha256": "f4bf13e6374d6361236f8140b5a9a60e591a782831d796911d7b916e21eb061e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/FieldDesc.Interop.cs",
+          "bytes": 670,
+          "sha256": "fd8aec608eee70811a121dd36d1044b48f96d6df4e6bd8f3c5482907cce7be04"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/InstantiatedType.Interop.cs",
+          "bytes": 407,
+          "sha256": "b0768a08397d1aa0aa8c012a5a825c3718b8e0bad6537add2a0343f401bc8931"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/MarshalAsDescriptor.cs",
+          "bytes": 3254,
+          "sha256": "92ab2aa83fc210611496a09c74e9459bf372607584ec46ea2ea3be64572e0101"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/MetadataType.Interop.cs",
+          "bytes": 891,
+          "sha256": "b3e0c3e88313f38ef72f93a9b8a077f9d4cd084f871b17068be19b696137db6e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/MethodDelegator.Interop.cs",
+          "bytes": 589,
+          "sha256": "10e42abef90054e0bf3c6120d6473bd9e00d743fa3368088b21ba196a452b943"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Interop/MethodDesc.Interop.cs",
+          "bytes": 12058,
+          "sha256": "369f163d1e53efbc16d6b789c2cda9bcf0225e9a88d7d11b2a9a580d06a5d94e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Mangling/IPrefixMangledMethod.cs",
+          "bytes": 732,
+          "sha256": "d3da73ef963fbdd412f5657e37d5e323f0ad5a196100cdd8a07f3d65fd378fcc"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Mangling/IPrefixMangledSignature.cs",
+          "bytes": 720,
+          "sha256": "d72fac3684420556b426126cddd0acf3317fb14a5c17d21aae44a2763eb0a49c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Mangling/IPrefixMangledType.cs",
+          "bytes": 724,
+          "sha256": "d3195c54d1e1e8c4c558b95bcbe65c9eeefc4150bb25a1147cf394b86be28722"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/ArrayType.RuntimeDetermined.cs",
+          "bytes": 1418,
+          "sha256": "50facc415eefac791680bf89bc433bb2a3882f317b1274d914e070743fd80785"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/ByRefType.RuntimeDetermined.cs",
+          "bytes": 763,
+          "sha256": "f3b3bfeb8c6446bfc114ac564d5e0461e1a2e3356f6bbfd71c723c2ebed86be5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/DefType.RuntimeDetermined.cs",
+          "bytes": 3171,
+          "sha256": "9fc00fc005de06277662613a4731c073531181350b527223ae2cf38ca6b9981e"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/FieldDesc.RuntimeDetermined.cs",
+          "bytes": 855,
+          "sha256": "c6346e4ce41a239cca9da39b4e6ce7491cf229c9ee3f866c129c01218a7d1d59"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/FunctionPointerType.RuntimeDetermined.cs",
+          "bytes": 1486,
+          "sha256": "20bc132e6f5b291da89175b3980d522225c2aab756530767baa5ac8134d6bb9b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/GenericParameterDesc.RuntimeDetermined.cs",
+          "bytes": 759,
+          "sha256": "a364a72f1cb27d4a8f0535abccead5856f498cd6314306e8e074f0739f3abbf5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/MethodDesc.RuntimeDetermined.cs",
+          "bytes": 5640,
+          "sha256": "734f6bf7df583ad435b8c0e0df8977845727cd76cbae85f10f1d3af9811c1568"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/MethodForRuntimeDeterminedType.Diagnostic.cs",
+          "bytes": 323,
+          "sha256": "db8eaf4a2ef121b7f1c993da3b5418c0fe67e4540a19ee99e479d2ddbd6cdccb"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/MethodForRuntimeDeterminedType.Sorting.cs",
+          "bytes": 792,
+          "sha256": "93e50940788a9e44921cc5323833b26a43281d7b6d68a3e581286fe12216dde7"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/MethodForRuntimeDeterminedType.cs",
+          "bytes": 2881,
+          "sha256": "a9d78e0922103f8df32e3d2566a8c9b6a04992fe095f4b9c186487b05974bb2b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/ParameterizedType.RuntimeDetermined.cs",
+          "bytes": 420,
+          "sha256": "6036b138786b10ffdbccb2a58de2ae8e8b044f5b22d2f0dc16293a326a6a0df9"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/PointerType.RuntimeDetermined.cs",
+          "bytes": 767,
+          "sha256": "51aecd951749b8f974bb527999b5ada658e9768473c805688cdeb417e3156705"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedCanonicalizationAlgorithm.cs",
+          "bytes": 6375,
+          "sha256": "1c53c860ccfdf47662ce8887c7aa18bc09690aa2f624fbf1551bd470021f20e6"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedFieldLayoutAlgorithm.cs",
+          "bytes": 3079,
+          "sha256": "64e3785b4aa310dc355ab08ac9d1171c0ffcd7826e8844fa5cca24df2dc60f75"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedType.Diagnostic.cs",
+          "bytes": 636,
+          "sha256": "4f527a1386b5ab205049f321e17590024ef058b115ec1e3631a4c563126c24d5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedType.Sorting.cs",
+          "bytes": 797,
+          "sha256": "4fe217209fe9392fec28222120c6b29ada41ae5a65edd4e3cead69ab763714e6"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedType.cs",
+          "bytes": 6810,
+          "sha256": "8d81d9914494c42e33af7da63e7a0b305db00c14599928bffba97e34df0b5c99"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/RuntimeDeterminedTypeUtilities.cs",
+          "bytes": 2820,
+          "sha256": "3db362af85d4080d776f3777e7da9f5694951f6a8d98bf58da5dabad03015562"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/SignatureVariable.RuntimeDetermined.cs",
+          "bytes": 756,
+          "sha256": "62585cfc864c36ad9e0847e90473d16ca09557a23f6e7990323cb55f6eea75f0"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/TypeDesc.RuntimeDetermined.cs",
+          "bytes": 1364,
+          "sha256": "43bc82f8f1ac6e01b70c4f73ad8a6f9b6216ba93edeef8bf0be238d3399e3a9d"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/RuntimeDetermined/TypeSystemContext.RuntimeDetermined.cs",
+          "bytes": 5915,
+          "sha256": "2e8696a2a71ad6275a54f5156e367dfdf81d3f87285a5f7718f8b9f4e1244e99"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/ArrayType.Sorting.cs",
+          "bytes": 1184,
+          "sha256": "0e9bcd58a5a00c96c56fc3622ab561f48e5a1e34bc21a2e242036aa7b8f35a84"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/ByRefType.Sorting.cs",
+          "bytes": 554,
+          "sha256": "6a1989a9aea9b89750f1e0afeb59323f90365e4d42f17e13168afe5faa51f9b7"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/FieldDesc.Sorting.cs",
+          "bytes": 1037,
+          "sha256": "4da1c4b897a456006c6d1ce6998cfd50da0f5fee911868d647026e775bafb100"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/FieldForInstantiatedType.Sorting.cs",
+          "bytes": 793,
+          "sha256": "1dc51ffdc8ec343441053c77ce69a0b7de1c3661060335303be6e98ce46cd867"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/FunctionPointerType.Sorting.cs",
+          "bytes": 577,
+          "sha256": "d21c96914ca96f0dd2b825ebb9c2b2615aa701ef97527dea40689685f069499b"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/InstantiatedMethod.Sorting.cs",
+          "bytes": 1630,
+          "sha256": "c49e6c3536c95681961744d77398c4d8fe6f2c99175f6919633bae425cf38ea5"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/InstantiatedType.Sorting.cs",
+          "bytes": 1536,
+          "sha256": "82658b7668405cc0b7fff8d9d7b773915cb9a782908233c4ba668ac82122a891"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/MethodDesc.Sorting.cs",
+          "bytes": 1040,
+          "sha256": "da6d964fc1e96f5ce0e334c8b3e4c8a8ec5689057983465f8cebb7a5c5c76a60"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/MethodForInstantiatedType.Sorting.cs",
+          "bytes": 803,
+          "sha256": "26a01c2422523071ce529154ecf1284994b31c56a50d7514a115413c50b4801f"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/MethodSignature.Sorting.cs",
+          "bytes": 2314,
+          "sha256": "35a23a4d039f9a5d9c880b3285bbd8720833b446c9cd92f8f89a3e37a69ba485"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/PointerType.Sorting.cs",
+          "bytes": 559,
+          "sha256": "a1c34f326b9890c73754ea3e1dfec8e450cfe1ab50b6b5e4e45d09212a0ce581"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/SignatureVariable.Sorting.cs",
+          "bytes": 898,
+          "sha256": "14d7d747eb75bd5ae5d7d0733fa3388e2c588ad574e1ed3b4af12161d0788b2a"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/TypeDesc.Sorting.cs",
+          "bytes": 1034,
+          "sha256": "912c386743df4424c7b2d8a79cb515699d15a550d5ad38568e59bd1d59f03f3c"
+        },
+        {
+          "path": "src/coreclr/tools/Common/TypeSystem/Sorting/TypeSystemComparer.cs",
+          "bytes": 4723,
+          "sha256": "3fbe227a37ec5353579091cb02c46b14a3a6b52c5493282bdb05a0f9f7c3859f"
+        },
+        {
+          "path": "src/coreclr/tools/aot/ILCompiler.TypeSystem/ILCompiler.TypeSystem.csproj",
+          "bytes": 37548,
+          "sha256": "4d78cf52a9586f85a8ec7da2c19f77371717b2233f49a0d27b4e944fd3998a6a"
+        },
+        {
+          "path": "src/libraries/Common/src/System/Text/ValueStringBuilder.cs",
+          "bytes": 9703,
+          "sha256": "737198ad816e8023dfd3cb4309d092dd1ce431a4ce2268cc37d42310f0528056"
+        }
+      ]
+    }
+  ]
+}

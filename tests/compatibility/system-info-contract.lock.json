@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/nanoframework/nanoFramework.Runtime.Native",
+  "commit": "ed8891f26651b0936d01d5c45af57ac1d3afde69",
+  "scope": "Platform getter only; target identity, OEM and system version remain unimplemented",
+  "files": [
+    {
+      "path": "nanoFramework.Runtime.Native/SystemInfo.cs",
+      "sha256": "fcbfafbdbd70e8f6d8dc6d4725a04beaf036aabf837293cd1e161957af13da5a"
+    }
+  ]
+}

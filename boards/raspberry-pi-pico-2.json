@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "raspberry-pi-pico-2",
+  "kind": "board",
+  "description": "Raspberry Pi Pico 2: RP2350A, 12 MHz, 4 MiB external flash; SDK 2.2.0 board defaults",
+  "chip": "RP2350",
+  "package": "A",
+  "crystalHz": 12000000,
+  "flashBytes": 4194304,
+  "flashPart": "PICO2_SDK",
+  "exposed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    26,
+    27,
+    28
+  ],
+  "reserved": {
+    "23": "Onboard SMPS mode",
+    "24": "Onboard VBUS sense",
+    "29": "Onboard VSYS ADC"
+  },
+  "gpio": {
+    "Led": 25
+  },
+  "aliases": {},
+  "spi": [],
+  "i2c": [],
+  "timeouts": {
+    "spiUs": 100000,
+    "i2cUs": 100000
+  }
+}

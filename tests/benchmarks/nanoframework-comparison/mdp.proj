@@ -1,0 +1,7 @@
+<Project DefaultTargets="Pe">
+  <UsingTask TaskName="MetaDataProcessorTask" AssemblyFile="$(Mdp)\nanoFramework.Tools.MetadataProcessor.MsBuildTask.dll" />
+  <Import Project="refs.props" />
+  <Target Name="Pe">
+    <MetaDataProcessorTask Verbose="false" Parse="$(In)" LoadHints="@(Hint)" Compile="$(Out)" />
+  </Target>
+</Project>

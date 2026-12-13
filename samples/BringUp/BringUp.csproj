@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Optimize>false</Optimize>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <Import Project="$(NilFrameworkBoardDir)/Board.props" Condition="'$(NilFrameworkBoardDir)' != ''" />
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <ItemGroup Condition="'$(NilFrameworkBoardDir)' != ''"><Compile Remove="obj/**/*.cs;bin/**/*.cs" /></ItemGroup>
+</Project>

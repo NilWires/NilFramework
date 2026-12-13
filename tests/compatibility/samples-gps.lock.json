@@ -1,0 +1,6 @@
+{
+  "repository": "nanoframework/Samples",
+  "commit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "path": "samples/I2C/System.Device.I2c/GPS/nanoframework.Samples.GPS/Drivers/GPS/IesShieldGps.cs",
+  "sha256": "428697cff0e039be797d7701f5856d1b359d100a6ea7724d5189a0ec77c2c1cb"
+}

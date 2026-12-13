@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><DefineConstants>$(DefineConstants);NILFRAMEWORK_APP_CONFIG</DefineConstants><NoWarn>0436;8632</NoWarn></PropertyGroup>
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <ItemGroup><Compile Include="../DevicesDemo/Program.cs" /><Compile Include="Settings.cs" /></ItemGroup>
+</Project>

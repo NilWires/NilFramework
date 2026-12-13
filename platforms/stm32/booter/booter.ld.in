@@ -1,0 +1,19 @@
+/* NilFramework bootloader. Generated values: @FLASH_BYTES@ @RAM_BASE@ @RAM_BYTES@ */
+ENTRY(Reset_Handler)
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = @FLASH_BYTES@
+  RAM   (rwx) : ORIGIN = @RAM_BASE@, LENGTH = @RAM_BYTES@
+}
+/* The last RAM word carries the "stay in the bootloader" request across a reset. */
+_request = ORIGIN(RAM) + LENGTH(RAM) - 4;
+_estack = ORIGIN(RAM) + LENGTH(RAM) - 8;
+SECTIONS
+{
+  .text : { KEEP(*(.isr_vector)) *(.text*) *(.rodata*) . = ALIGN(4); } > FLASH
+  _sidata = LOADADDR(.data);
+  .data : { _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } > RAM AT > FLASH
+  .bss (NOLOAD) : { _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } > RAM
+  ASSERT(_ebss + 1024 <= _estack, "Bootloader RAM and stack overlap")
+  /DISCARD/ : { *(.ARM.exidx*) *(.ARM.attributes) *(.comment) }
+}

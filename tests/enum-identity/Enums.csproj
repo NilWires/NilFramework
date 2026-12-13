@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><NilFrameworkCollections>true</NilFrameworkCollections><NilFrameworkEntryPoint>EnumIdentity.Cases.Run</NilFrameworkEntryPoint><NilFrameworkExpectedResult>255</NilFrameworkExpectedResult><NilFrameworkStressGc>true</NilFrameworkStressGc><NilFrameworkHeapBytes>65536</NilFrameworkHeapBytes></PropertyGroup>
+  <Import Project="../../framework/collections/NilFramework.Collections.props" />
+  <ItemGroup><Compile Include="../../framework/compatibility/nanoframework/GC.cs" /></ItemGroup>
+  <Import Project="../../sdk/NilFramework.Native.targets" />
+</Project>

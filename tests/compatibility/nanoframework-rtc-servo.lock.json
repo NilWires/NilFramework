@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "repositories": [
+    {
+      "id": "iot",
+      "repository": "nanoframework/nanoFramework.IoT.Device",
+      "commit": "2b814fb17a315622cc58aab9160077bff45a8f10",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "devices/NumberHelper/NumberHelper.cs",
+          "bytes": 1398,
+          "sha256": "8a76f0cd9ef6a6b2309e76a2a461bd34a6d973cca0cab72d180652cf77a047b9"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds1307/Ds1307.cs",
+          "bytes": 2946,
+          "sha256": "710ffc03485b798331794d3ef61f453319ad44a7002cce73513be1bde09df7da"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds1307/Ds1307Register.cs",
+          "bytes": 550,
+          "sha256": "0e19b8452b1a035c8fe017442a37689dad3827c04db81ad3cfec8afbceb426b6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231.cs",
+          "bytes": 12166,
+          "sha256": "c73e53893624d7dc380e173e63e4e2bb3b69e36698acee6a6887f957c6209ad8"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231Alarm.cs",
+          "bytes": 591,
+          "sha256": "7d8946cc7005d445283dd356c2685e68c1364f310d5b41af568f5b06d69d4b13"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmOne.cs",
+          "bytes": 1539,
+          "sha256": "2e2a683e110eaad6d4c6478254a7576b53a57d082abee381d1c95768ce13c39f"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmOneMatchMode.cs",
+          "bytes": 1263,
+          "sha256": "479ddc987530a2d78587e3e2512fe92e6449ad173440488ac789ca38af566203"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmTwo.cs",
+          "bytes": 1558,
+          "sha256": "df54996de85dd4eab7c256ca7576e5b124a8638558eef58d1ae54e787b6364a6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231AlarmTwoMatchMode.cs",
+          "bytes": 1073,
+          "sha256": "77f3243126fea75466b7d81731e12808bb339e295a2d6be61777652ebfacfcb6"
+        },
+        {
+          "path": "devices/Rtc/Devices/Ds3231/Ds3231Register.cs",
+          "bytes": 937,
+          "sha256": "4d1736575d57a04e564381016ab51c77ed8e6afdc4300c9323a43ea71401aac3"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/BitHelper.cs",
+          "bytes": 727,
+          "sha256": "be2b5174e221f67237e326ce7574c6753a5842d8efa87426c4258a09b28fd399"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/NumberHelperExtra.cs",
+          "bytes": 864,
+          "sha256": "481426245798f97531e06e91f8ea3a6413754a2f5549f1879ca6bf0cef40b0e2"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263.cs",
+          "bytes": 4727,
+          "sha256": "b2175503e6c8b8d95ec16da7d7eb620b45ebcc5417258d4c920fc7e1993d064c"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263ControlRegisters.cs",
+          "bytes": 803,
+          "sha256": "01de718eac0421013266edff717f250fa3a5d8053423ededde1c6ae64d75ad2f"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263RtcRegisters.cs",
+          "bytes": 1845,
+          "sha256": "16a51a839ae0c3079e56379705f5ac087c03d4c7b812e69c284253458515d930"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf85263/Pcf85263StopwatchRegisters.cs",
+          "bytes": 1956,
+          "sha256": "1fd30641ba3c0da73d53c5782cfa63da7271460f26137d5f61969cf6c3294793"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf8563/Pcf8563.cs",
+          "bytes": 3407,
+          "sha256": "445ea59a704bbef857191843908176d68cd3026794d541e5666312d44ef9aa5d"
+        },
+        {
+          "path": "devices/Rtc/Devices/Pcf8563/Pcf8563Register.cs",
+          "bytes": 490,
+          "sha256": "af0bc92e7f9604c873e2f83dc1ca8c9e6d92236cf1c0d3058090f7dbd338d0eb"
+        },
+        {
+          "path": "devices/Rtc/Rtc.nfproj",
+          "bytes": 6216,
+          "sha256": "4d9fb8a4a230422b2f96ee91a1f42d702f9088ca54b85e566ec788ec054c670f"
+        },
+        {
+          "path": "devices/Rtc/RtcBase.cs",
+          "bytes": 1432,
+          "sha256": "7d67c193c2a0c75b10f45246cfc08d4636482cafae1074477fb7dec46bab3ec2"
+        },
+        {
+          "path": "devices/Rtc/packages.config",
+          "bytes": 693,
+          "sha256": "f60e13cba21c8dad31505eb93f918eccd444f23356db2bad205936a89e256bdc"
+        },
+        {
+          "path": "devices/Rtc/packages.lock.json",
+          "bytes": 1661,
+          "sha256": "5131dc3912354127f7ce1114b900b0156250c4648c6cac94a059bf0061707a2f"
+        },
+        {
+          "path": "devices/Rtc/version.json",
+          "bytes": 421,
+          "sha256": "c781a1d88bac7fb3f88b5c9a207c68862db3d7f80b984b8d49c53f8e9474c828"
+        },
+        {
+          "path": "devices/ServoMotor/ServoMotor.cs",
+          "bytes": 4407,
+          "sha256": "97ebba17c6b0828735700867f57f3d1f7d19ddea44f3d92cc23941d19feab9e3"
+        },
+        {
+          "path": "devices/ServoMotor/ServoMotor.nfproj",
+          "bytes": 4501,
+          "sha256": "0aacdbec7316b96809d931f5835c89c5d2c1f88d2b8aa79a531fd3b3cb102a05"
+        },
+        {
+          "path": "devices/ServoMotor/packages.config",
+          "bytes": 481,
+          "sha256": "569a733b8cabef59c10ade2817d9fa57473668fef3fc1f8e1da295e0ac7784b6"
+        },
+        {
+          "path": "devices/ServoMotor/packages.lock.json",
+          "bytes": 1113,
+          "sha256": "84cc820a3ab01ef73699034f20a389a3faf4f6d278e0fd3d16a92e224fb1f9e4"
+        },
+        {
+          "path": "devices/ServoMotor/version.json",
+          "bytes": 420,
+          "sha256": "595f89ab628439eb8ec6a8774895d0efd17bd9c8cbe018830378fe1848ce60f4"
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "repository": "nanoframework/nanoFramework.UnitsNet",
+      "commit": "25562339b93737160afda699678a37b6d7acb2a8",
+      "license": "MIT repository; generated files preserve MIT-0 headers",
+      "licensePath": "LICENSE.md",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1084,
+          "sha256": "baebca0309090f4eca1b7a82c836cc91e48b2b92139c2280fb0ff69af922c2ae"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Quantities/Temperature.g.cs",
+          "bytes": 12984,
+          "sha256": "8c1329d4c7b662b225516818453089120e66e51be676a3f65137338fa98ecb2b"
+        },
+        {
+          "path": "nanoFramework.UnitsNet/GeneratedCode/Units/TemperatureUnit.g.cs",
+          "bytes": 1507,
+          "sha256": "3adf36eb6c92ac50b67742c7ebacc5d0225481c38025296df4909b250157f780"
+        }
+      ]
+    }
+  ]
+}

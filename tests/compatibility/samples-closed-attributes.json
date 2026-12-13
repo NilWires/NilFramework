@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "samplesCommit": "33488311b6c09aa7e019eba41822c57ef0939925",
+  "projects": {
+    "samples/Reflection/CustomAttributes/CustomAttributes.nfproj": [
+      "Reflection.CustomAttributes.MyClass1"
+    ],
+    "samples/Reflection/CustomAttributes.Desktop/CustomAttributes.Desktop.csproj": [
+      "Reflection.CustomAttributes.MyClass1"
+    ]
+  }
+}

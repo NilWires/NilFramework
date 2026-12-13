@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <Import Project="$(NilFrameworkBoardDir)/Board.props" Condition="'$(NilFrameworkBoardDir)' != ''" />
+  <Import Project="../../framework/compatibility/nanoframework/NilFramework.nanoFramework.props" />
+  <PropertyGroup Condition="'$(NilFrameworkAppConfig)' != ''"><DefineConstants>$(DefineConstants);NILFRAMEWORK_APP_CONFIG</DefineConstants></PropertyGroup>
+  <ItemGroup Condition="'$(NilFrameworkAppConfig)' != ''"><Compile Include="$(NilFrameworkAppConfig)" Link="Application.generated.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(NilFrameworkBoardDir)' != ''"><Compile Remove="obj/**/*.cs;bin/**/*.cs" /></ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+  <!-- Explicit opt-in: portable TLS1.2 client, no automatic provider or trust store. -->
+  <PropertyGroup><NilFrameworkPython Condition="'$(NilFrameworkPython)' == ''">python</NilFrameworkPython></PropertyGroup>
+  <ItemGroup>
+    <NilFrameworkNativeSource Include="$(MSBuildThisFileDirectory)../framework/native/tls.c;$(MSBuildThisFileDirectory)../framework/native/tls_bearssl.c;$(MSBuildThisFileDirectory)../framework/native/sockets.c;$(MSBuildThisFileDirectory)../framework/native/system.c;$(MSBuildThisFileDirectory)../framework/native/entropy.c;$(MSBuildThisFileDirectory)../framework/native/x509.c;$(MSBuildThisFileDirectory)../framework/native/x509_bearssl.c" />
+    <NilFrameworkNativeArchive Include="$(NilFrameworkBearSslArchive)" />
+    <NilFrameworkNativeInclude Include="$(MSBuildThisFileDirectory)../framework/native;$(NilFrameworkBearSslRoot)/inc" />
+    <NilFrameworkNativeInclude Include="$(NilFrameworkCLibraryInclude)" System="true" Condition="'$(NilFrameworkCLibraryInclude)' != ''" />
+    <NilFrameworkNativeDefine Include="__STDC__=1" Condition="'$(NilFrameworkTarget)' == 'model-host'" />
+  </ItemGroup>
+  <Target Name="NilFrameworkVerifyBearSslTls" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NilFrameworkBearSslRoot)' == '' Or '$(NilFrameworkBearSslArchive)' == ''" Text="Set the pinned NilFrameworkBearSslRoot and matching NilFrameworkBearSslArchive; see tooling/build-bearssl-tls.py." />
+    <Exec Command="&quot;$(NilFrameworkPython)&quot; &quot;$(MSBuildThisFileDirectory)../tooling/check-bearssl-tls.py&quot; --root &quot;$(NilFrameworkBearSslRoot)&quot; --archive &quot;$(NilFrameworkBearSslArchive)&quot; --target &quot;$(NilFrameworkTarget)&quot;" />
+  </Target>
+</Project>

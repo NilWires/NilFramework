@@ -1,0 +1,21 @@
+{
+  "dotnetSdk": "10.0.404",
+  "llvm": {
+    "version": "20.1.8",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/clang+llvm-20.1.8-x86_64-pc-windows-msvc.tar.xz",
+    "archiveSha256": "f229769f11d6a6edc8ada599c0cda964b7dee6ab1a08c6cf9dd7f513e85b107f"
+  },
+  "picoSdk": "2.2.0",
+  "picoSdkCommit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+  "armGcc": "14.2.Rel1",
+  "picotool": "2.2.0-a4",
+  "target": {
+    "triple": "arm-none-eabi",
+    "cpu": "cortex-m33",
+    "architecture": "armv8-m.main+fp+dsp",
+    "floatAbi": "softfp",
+    "platform": "rp2350-arm-s",
+    "flashBytes": 2097152,
+    "crystalHz": 12000000
+  }
+}

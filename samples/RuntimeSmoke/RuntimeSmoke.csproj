@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><DebugType>portable</DebugType><Optimize>false</Optimize><Nullable>enable</Nullable></PropertyGroup>  <Import Project="$(NilFrameworkBoardDir)/Board.props" Condition="'$(NilFrameworkBoardDir)' != ''" />
+  <ItemGroup Condition="'$(NilFrameworkBoardDir)' != ''"><Compile Remove="obj/**/*.cs;bin/**/*.cs" /></ItemGroup>
+  <Import Project="../../framework/NilFramework.Platform.props" />
+</Project>

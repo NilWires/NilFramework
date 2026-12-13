@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "ILRepack.Lib": {
+        "type": "Direct",
+        "requested": "[2.0.48, )",
+        "resolved": "2.0.48",
+        "contentHash": "RnKDY9x44uKa3pTNBu14+kfp+1YYOgblejWaYV6R5qpHSt/NzPBUVhADk8mRuPikkoHpdDtJF7UEqYocEP9YLA=="
+      }
+    }
+  }
+}

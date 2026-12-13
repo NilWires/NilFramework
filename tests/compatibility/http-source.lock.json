@@ -1,0 +1,32 @@
+{
+  "scope": "Pinned HTTP source analysis and URI/URL compatibility follow-up; HTTP transport not yet implemented",
+  "repository": "https://github.com/nanoframework/System.Net.Http.git",
+  "commit": "2d5871ad09dfb704573c3069da9f04268dc0523c",
+  "files": [
+    {
+      "path": "nanoFramework.System.Net.Http/Http/System.Uri.cs",
+      "sha256": "2cf96d4f9d350a918472ca98358fafbc19789fe9ad44457b0bfa78544cc71f35",
+      "bytes": 49836
+    },
+    {
+      "path": "nanoFramework.System.Net.Http/Http/System.Net.HttpUtility.cs",
+      "sha256": "3e3189f8633fb5838360731ea9cf7ce92f083d86671efabe00034d38fa1edf9e",
+      "bytes": 13310
+    },
+    {
+      "path": "Tests/HttpUnitTests/UriUnitTests.cs",
+      "sha256": "7d5a41f2032a7ab5360a67d48d115d5309c51b22ab70002270320ff9aa9abab7",
+      "bytes": 30596
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "6cd9d0817126af9072b953257ead45e9ea253a3656bdd227173d9969b48ec041",
+      "bytes": 1105
+    },
+    {
+      "path": "Tests/HttpUnitTests/HttpUtilityTest.cs",
+      "sha256": "1d0c107723d472f0bc77b5fc8e091d1bb69633cb9a1b3d4ea25d8a8ca40d0a2a",
+      "bytes": 4617
+    }
+  ]
+}

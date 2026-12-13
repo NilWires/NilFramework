@@ -1,0 +1,23 @@
+/* Additional server-purpose policy around the unchanged BearSSL verifier.
+   Every presented certificate is bounded to 4096 bytes. The underlying engine
+   still verifies all signatures, dates, names and critical extensions. */
+typedef struct {const br_x509_class *vtable;br_x509_minimal_context *inner;uint8_t certificate[4096];size_t length;unsigned error;} HexTlsPurpose;
+typedef struct {unsigned tag;size_t begin,end;} HexTlsPart;
+static int tls_part(const uint8_t *data,size_t *at,size_t end,HexTlsPart *part){if(*at>=end)return 0;unsigned tag=data[(*at)++];if((tag&31)==31 || *at>=end)return 0;size_t n=data[(*at)++];if(n>=128){size_t count=n&127;if(count<1 || count>2 || count>end-*at || data[*at]==0)return 0;n=0;for(size_t i=0;i<count;i++)n=n*256+data[(*at)++];if(n<128)return 0;}if(n>end-*at)return 0;*part=(HexTlsPart){tag,*at,*at+n};*at+=n;return 1;}
+static unsigned tls_purpose(const uint8_t *data,size_t length){HexTlsPart root,tbs,field;size_t pos=0;if(!tls_part(data,&pos,length,&root) || root.tag!=0x30 || pos!=length)return BR_ERR_X509_INVALID_VALUE;pos=root.begin;if(!tls_part(data,&pos,root.end,&tbs) || tbs.tag!=0x30)return BR_ERR_X509_INVALID_VALUE;pos=tbs.begin;int seen=0;
+ while(pos<tbs.end){if(!tls_part(data,&pos,tbs.end,&field))return BR_ERR_X509_INVALID_VALUE;if(field.tag!=0xa3)continue;HexTlsPart extensions;size_t at=field.begin;if(!tls_part(data,&at,field.end,&extensions) || extensions.tag!=0x30 || at!=field.end)return BR_ERR_X509_INVALID_VALUE;at=extensions.begin;
+  while(at<extensions.end){HexTlsPart extension,oid,value;if(!tls_part(data,&at,extensions.end,&extension) || extension.tag!=0x30)return BR_ERR_X509_INVALID_VALUE;size_t p=extension.begin;if(!tls_part(data,&p,extension.end,&oid) || oid.tag!=6)return BR_ERR_X509_INVALID_VALUE;
+   int eku=oid.end-oid.begin==3 && data[oid.begin]==85 && data[oid.begin+1]==29 && data[oid.begin+2]==37;int constraints=oid.end-oid.begin==3 && data[oid.begin]==85 && data[oid.begin+1]==29 && data[oid.begin+2]==30;
+   if(constraints)return BR_ERR_X509_CRITICAL_EXTENSION;/* This profile does not implement name constraints. */
+   if(!eku)continue;if(seen++)return BR_ERR_X509_INVALID_VALUE;if(!tls_part(data,&p,extension.end,&value))return BR_ERR_X509_INVALID_VALUE;if(value.tag==1){if(value.end-value.begin!=1 || (data[value.begin]!=0 && data[value.begin]!=255) || !tls_part(data,&p,extension.end,&value))return BR_ERR_X509_INVALID_VALUE;}if(value.tag!=4 || p!=extension.end)return BR_ERR_X509_INVALID_VALUE;HexTlsPart sequence;size_t q=value.begin;if(!tls_part(data,&q,value.end,&sequence) || sequence.tag!=0x30 || q!=value.end)return BR_ERR_X509_INVALID_VALUE;q=sequence.begin;int allowed=0;
+   while(q<sequence.end){HexTlsPart use;if(!tls_part(data,&q,sequence.end,&use) || use.tag!=6)return BR_ERR_X509_INVALID_VALUE;size_t n=use.end-use.begin;const uint8_t *bytes=data+use.begin;static const uint8_t server_auth[]={43,6,1,5,5,7,3,1};static const uint8_t any_usage[]={85,29,37,0};if((n==sizeof(server_auth) && !memcmp(bytes,server_auth,n)) || (n==sizeof(any_usage) && !memcmp(bytes,any_usage,n)))allowed=1;}
+   if(!allowed)return BR_ERR_X509_FORBIDDEN_KEY_USAGE;
+  }
+ }return 0;}
+static void purpose_start(const br_x509_class **ctx,const char *name){HexTlsPurpose *p=(HexTlsPurpose *)ctx;p->error=0;p->length=0;p->inner->vtable->start_chain(&p->inner->vtable,name);}
+static void purpose_cert(const br_x509_class **ctx,uint32_t length){HexTlsPurpose *p=(HexTlsPurpose *)ctx;p->length=0;if(length>sizeof(p->certificate))p->error=BR_ERR_X509_LIMIT_EXCEEDED;p->inner->vtable->start_cert(&p->inner->vtable,length);}
+static void purpose_append(const br_x509_class **ctx,const unsigned char *data,size_t length){HexTlsPurpose *p=(HexTlsPurpose *)ctx;if(!p->error){if(length>sizeof(p->certificate)-p->length)p->error=BR_ERR_X509_LIMIT_EXCEEDED;else{memcpy(p->certificate+p->length,data,length);p->length+=length;}}p->inner->vtable->append(&p->inner->vtable,data,length);}
+static void purpose_end_cert(const br_x509_class **ctx){HexTlsPurpose *p=(HexTlsPurpose *)ctx;if(!p->error)p->error=tls_purpose(p->certificate,p->length);p->inner->vtable->end_cert(&p->inner->vtable);}
+static unsigned purpose_end(const br_x509_class **ctx){HexTlsPurpose *p=(HexTlsPurpose *)ctx;unsigned result=p->inner->vtable->end_chain(&p->inner->vtable);return result?result:p->error;}
+static const br_x509_pkey *purpose_key(const br_x509_class *const *ctx,unsigned *usages){const HexTlsPurpose *p=(const HexTlsPurpose *)ctx;if(p->error)return NULL;return p->inner->vtable->get_pkey(&p->inner->vtable,usages);}
+static const br_x509_class purpose_vtable={sizeof(HexTlsPurpose),purpose_start,purpose_cert,purpose_append,purpose_end_cert,purpose_end,purpose_key};

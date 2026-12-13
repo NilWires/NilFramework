@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup><Compile Include="$(MSBuildThisFileDirectory)OpenThread.cs" /></ItemGroup>
+  <Target Name="ValidateNilFrameworkOpenThread" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(NilFrameworkPlatform)' != 'ESP32' Or '$(NilFrameworkEspTarget)' != 'esp32c6'" Text="OpenThread profile currently requires ESP32 / esp32c6." />
+  </Target>
+</Project>
