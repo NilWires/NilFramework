@@ -83,6 +83,13 @@ dates and limits are in [status](docs/reference/status.md),
 
 The whole manual starts at [docs/README.md](docs/README.md).
 
+## How it was made
+
+Nearly all of the code, tests and documentation were written by AI coding
+agents (Claude and Codex) under the direction of the author, who set the
+goals, made the design decisions and checked the results on the boards.
+Read the code with that in mind, and open an issue where it shows.
+
 ## License
 
 NilFramework is released under the [MIT license](LICENSE).
