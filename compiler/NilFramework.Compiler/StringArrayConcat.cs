@@ -1,19 +1,50 @@
+// String.Concat(string[]).
+//
+// The call is replaced by a call to the generated function ha_managed_string_array_concat(ctx, array), which this
+// file writes as LLVM IR. Sequences.cs calls StringArrayConcatRuntime when it recognises the call, and the module
+// writer (AotCompiler.cs) calls EmitStringArrayConcat.
 using System.Text;
+
 namespace NilFramework.Compiler;
+
 public sealed partial class AotCompiler
 {
+    /// <summary>Set when String.Concat(string[]) is called, so that the function must be emitted.</summary>
     private bool stringArrayConcat;
+
+    /// <summary>Marks the concatenation function as needed and returns its symbol. It also registers the char[] array
+    /// type, which the function allocates as its working buffer.</summary>
     private string StringArrayConcatRuntime()
     {
         stringArrayConcat = true;
         RememberArrayTypes(new CliType(TypeKind.Array, Element: CliType.Char));
         return "ha_managed_string_array_concat";
     }
+
+    /// <summary>Writes ha_managed_string_array_concat when it is needed.</summary>
     private void EmitStringArrayConcat(StringBuilder output)
     {
-        if (!stringArrayConcat) return;
-        string chars = TypeInfo(new CliType(TypeKind.Array, Element: CliType.Char));
-        output.AppendLine($$"""
+        if (!stringArrayConcat)
+            return;
+        // The type descriptor of char[], passed to ha_array_new.
+        string charArrayTypeInfo = TypeInfo(new CliType(TypeKind.Array, Element: CliType.Char));
+        // The function, block by block:
+        //   entry    - creates a root frame for the garbage collector with two slots: slot 0 holds the
+        //              input array and slot 1 (%charsroot) the character buffer. A null array raises
+        //              ArgumentNullException (kind 7).
+        //   register - pushes the root frame. A failure raises the exception that matches the status of
+        //              the context.
+        //   scan     - first pass: adds up the lengths of all non-null elements in %total. A total above
+        //              Int32.MaxValue raises OutOfMemoryException (kind 5).
+        //   allocate - allocates a char[] of %total elements and stores it in its root slot.
+        //   copy     - second pass: copies every non-null element, character by character, to %position
+        //              in the buffer.
+        //   result   - creates the string from the buffer with ha_string_from_array.
+        //   done and failed pop the root frame and return the string or null.
+        // ha_array_at returns the address of an array element. Its last two arguments are the element size in bytes
+        // and whether the elements are references: pointer size and 1 for the string array, 2 and 0 for the buffer.
+        output.AppendLine(
+            $$"""
 define private ptr @ha_managed_string_array_concat(ptr %ctx, ptr %array) {
 entry:
   %frame = alloca %ha_root_frame
@@ -61,7 +92,7 @@ oom:
   call void @ha_exception_raise(ptr %ctx, i32 5)
   br label %failed
 allocate:
-  %chars = call ptr @ha_array_new(ptr %ctx, ptr {{chars}}, i32 %total)
+  %chars = call ptr @ha_array_new(ptr %ctx, ptr {{charArrayTypeInfo}}, i32 %total)
   %allocated = icmp ne ptr %chars, null
   store ptr %chars, ptr %charsroot
   br i1 %allocated, label %copy, label %allocationfailed
@@ -109,6 +140,7 @@ failed:
   call i32 @ha_roots_pop(ptr %ctx, ptr %frame)
   ret ptr null
 }
-""");
+"""
+        );
     }
 }

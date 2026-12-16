@@ -1,0 +1,13 @@
+# Editor settings for the C# sources written in this repository. The layout itself is made by CSharpier
+# (.csharpierrc, pinned in .config/dotnet-tools.json): run `dotnet tool restore` once, then
+# `dotnet csharpier format .` before a commit. Sources taken from .NET nanoFramework, the samples and
+# the tests are left as they are; see .csharpierignore.
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120

@@ -13,10 +13,15 @@ internal static class Tools
         try
         {
             using JsonDocument settings = JsonDocument.Parse(File.ReadAllBytes(file));
-            Overrides = settings.RootElement.EnumerateObject().Where(entry => entry.Value.ValueKind == JsonValueKind.String && entry.Value.GetString() != "")
+            Overrides = settings
+                .RootElement.EnumerateObject()
+                .Where(entry => entry.Value.ValueKind == JsonValueKind.String && entry.Value.GetString() != "")
                 .ToDictionary(entry => entry.Name, entry => entry.Value.GetString()!);
         }
-        catch (Exception error) when (error is IOException or JsonException or InvalidOperationException) { throw new DeviceException("The tool settings file cannot be read: " + error.Message); }
+        catch (Exception error) when (error is IOException or JsonException or InvalidOperationException)
+        {
+            throw new DeviceException("The tool settings file cannot be read: " + error.Message);
+        }
     }
 
     /// <summary>
@@ -34,25 +39,61 @@ internal static class Tools
         if (File.Exists(saved))
         {
             using JsonDocument settings = JsonDocument.Parse(File.ReadAllBytes(saved));
-            if (settings.RootElement.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.String) candidates.Add(value.GetString());
+            if (
+                settings.RootElement.TryGetProperty(name, out JsonElement value)
+                && value.ValueKind == JsonValueKind.String
+            )
+                candidates.Add(value.GetString());
         }
-        if (!LookOnThisComputer) return Existing(candidates);
+        if (!LookOnThisComputer)
+            return Existing(candidates);
         string pico = Path.Combine(home, ".pico-sdk");
         switch (name)
         {
-            case "dotnet": candidates.Add(OnPath("dotnet.exe")); candidates.Add(Path.Combine(home, ".dotnet", "dotnet.exe")); break;
-            case "python": candidates.Add(OnPath("python.exe")); break;
-            case "llvm-bin": candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_LLVM_BIN")); break;
-            case "pico-sdk": candidates.Add(Environment.GetEnvironmentVariable("PICO_SDK_PATH")); candidates.Add(Path.Combine(pico, "sdk", "2.2.0")); break;
-            case "ninja": candidates.Add(OnPath("ninja.exe")); candidates.Add(Path.Combine(pico, "ninja", "v1.12.1", "ninja.exe")); break;
-            case "cmake": candidates.Add(OnPath("cmake.exe")); break;
-            case "esp-idf": candidates.Add(Environment.GetEnvironmentVariable("IDF_PATH")); candidates.Add(@"C:\esp\v6.1\esp-idf"); break;
-            case "workspace": candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_ZEPHYR_WORKSPACE")); break;
-            case "zephyr-python": candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_ZEPHYR_PYTHON")); break;
+            case "dotnet":
+                candidates.Add(OnPath("dotnet.exe"));
+                candidates.Add(Path.Combine(home, ".dotnet", "dotnet.exe"));
+                break;
+            case "python":
+                candidates.Add(OnPath("python.exe"));
+                break;
+            case "llvm-bin":
+                candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_LLVM_BIN"));
+                break;
+            case "pico-sdk":
+                candidates.Add(Environment.GetEnvironmentVariable("PICO_SDK_PATH"));
+                candidates.Add(Path.Combine(pico, "sdk", "2.2.0"));
+                break;
+            case "ninja":
+                candidates.Add(OnPath("ninja.exe"));
+                candidates.Add(Path.Combine(pico, "ninja", "v1.12.1", "ninja.exe"));
+                break;
+            case "cmake":
+                candidates.Add(OnPath("cmake.exe"));
+                break;
+            case "esp-idf":
+                candidates.Add(Environment.GetEnvironmentVariable("IDF_PATH"));
+                candidates.Add(@"C:\esp\v6.1\esp-idf");
+                break;
+            case "workspace":
+                candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_ZEPHYR_WORKSPACE"));
+                break;
+            case "zephyr-python":
+                candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_ZEPHYR_PYTHON"));
+                break;
             case "riscv-gcc" or "riscv-gdb":
                 // The newest compiler or debugger under the ESP-IDF tools folder.
                 if (Find("idf-tools") is string idf)
-                    candidates.Add(Directory.EnumerateFiles(idf, name == "riscv-gcc" ? "riscv32-esp-elf-gcc.exe" : "riscv32-esp-elf-gdb.exe", SearchOption.AllDirectories).Order(StringComparer.Ordinal).LastOrDefault());
+                    candidates.Add(
+                        Directory
+                            .EnumerateFiles(
+                                idf,
+                                name == "riscv-gcc" ? "riscv32-esp-elf-gcc.exe" : "riscv32-esp-elf-gdb.exe",
+                                SearchOption.AllDirectories
+                            )
+                            .Order(StringComparer.Ordinal)
+                            .LastOrDefault()
+                    );
                 break;
         }
         if (name == "gdb")
@@ -65,7 +106,13 @@ internal static class Tools
             candidates.Add(OnPath("openocd.exe"));
             string installed = Path.Combine(home, ".pico-sdk", "openocd");
             if (Directory.Exists(installed))
-                candidates.Add(Directory.EnumerateDirectories(installed).Order(StringComparer.Ordinal).Select(folder => Path.Combine(folder, "openocd.exe")).LastOrDefault(File.Exists));
+                candidates.Add(
+                    Directory
+                        .EnumerateDirectories(installed)
+                        .Order(StringComparer.Ordinal)
+                        .Select(folder => Path.Combine(folder, "openocd.exe"))
+                        .LastOrDefault(File.Exists)
+                );
         }
         if (name == "arm-toolchain")
         {
@@ -78,24 +125,49 @@ internal static class Tools
             candidates.Add(Path.Combine(home, ".pico-sdk", "picotool", "2.2.0-a4", "picotool"));
         }
         string espressif = Path.Combine(home, ".espressif");
-        if (name == "idf-tools") candidates.Add(Path.Combine(espressif, "tools"));
+        if (name == "idf-tools")
+            candidates.Add(Path.Combine(espressif, "tools"));
         if (name == "idf-python" && Directory.Exists(Path.Combine(espressif, "python_env")))
-            candidates.Add(Directory.EnumerateDirectories(Path.Combine(espressif, "python_env")).Order(StringComparer.Ordinal)
-                .Select(folder => Path.Combine(folder, "Scripts", "python.exe")).LastOrDefault(File.Exists));
-        string segger = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "SEGGER", "JLink");
-        if (name == "jlink") { candidates.Add(OnPath("JLink.exe")); candidates.Add(Path.Combine(segger, "JLink.exe")); }
-        if (name == "jlink-server") { candidates.Add(OnPath("JLinkGDBServerCL.exe")); candidates.Add(Path.Combine(segger, "JLinkGDBServerCL.exe")); }
-        if (name == "vendor-root") candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_STM32_VENDOR_ROOT"));
-        if (name == "cmsis-core") candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_CMSIS_CORE"));
+            candidates.Add(
+                Directory
+                    .EnumerateDirectories(Path.Combine(espressif, "python_env"))
+                    .Order(StringComparer.Ordinal)
+                    .Select(folder => Path.Combine(folder, "Scripts", "python.exe"))
+                    .LastOrDefault(File.Exists)
+            );
+        string segger = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            "SEGGER",
+            "JLink"
+        );
+        if (name == "jlink")
+        {
+            candidates.Add(OnPath("JLink.exe"));
+            candidates.Add(Path.Combine(segger, "JLink.exe"));
+        }
+        if (name == "jlink-server")
+        {
+            candidates.Add(OnPath("JLinkGDBServerCL.exe"));
+            candidates.Add(Path.Combine(segger, "JLinkGDBServerCL.exe"));
+        }
+        if (name == "vendor-root")
+            candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_STM32_VENDOR_ROOT"));
+        if (name == "cmsis-core")
+            candidates.Add(Environment.GetEnvironmentVariable("NILFRAMEWORK_CMSIS_CORE"));
         return Existing(candidates);
     }
 
     private static string? Existing(List<string?> candidates) =>
-        candidates.Where(path => !string.IsNullOrEmpty(path) && (File.Exists(path) || Directory.Exists(path))).Select(path => Path.GetFullPath(path!)).FirstOrDefault();
+        candidates
+            .Where(path => !string.IsNullOrEmpty(path) && (File.Exists(path) || Directory.Exists(path)))
+            .Select(path => Path.GetFullPath(path!))
+            .FirstOrDefault();
 
     private static string? OnPath(string file) =>
-        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
-            .Select(folder => Path.Combine(folder, file)).FirstOrDefault(File.Exists);
+        (Environment.GetEnvironmentVariable("PATH") ?? "")
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+            .Select(folder => Path.Combine(folder, file))
+            .FirstOrDefault(File.Exists);
 }
 
 /// <summary>An operation on the one device the user selected from the list.</summary>
@@ -103,10 +175,21 @@ internal static class Operations
 {
     public static Func<List<UsbEntry>> ReadInventory = Inventory.Read;
 
-    public static Dictionary<string, object?> Run(string action, BuildReport report, string? serial, string? connection, bool execute)
+    public static Dictionary<string, object?> Run(
+        string action,
+        BuildReport report,
+        string? serial,
+        string? connection,
+        bool execute
+    )
     {
-        if (report.Model) throw new DeviceException("A CPU model ELF cannot be loaded on hardware");
-        Dictionary<string, object?> device = Devices.Choose(Devices.Detect(report.Profile, null, ReadInventory()), serial, connection);
+        if (report.Model)
+            throw new DeviceException("A CPU model ELF cannot be loaded on hardware");
+        Dictionary<string, object?> device = Devices.Choose(
+            Devices.Detect(report.Profile, null, ReadInventory()),
+            serial,
+            connection
+        );
         string kind = (string)device["transport"]!;
         Dictionary<string, object?> result;
         switch (kind, action)
@@ -115,7 +198,9 @@ internal static class Operations
                 result = Loading.ThroughUsbLoader(report, (string)device["serial"]!, execute);
                 break;
             case ("usb-dfu", _):
-                throw new DeviceException("The STM32 USB loader can only load an image; debugging needs the running firmware");
+                throw new DeviceException(
+                    "The STM32 USB loader can only load an image; debugging needs the running firmware"
+                );
             case ("serial", "flash"):
                 result = Loading.ThroughRunningFirmware(report, Port(device), execute);
                 break;
@@ -135,7 +220,9 @@ internal static class Operations
                 result = Pico.DebugPlan(report, device, DebugConfiguration(report), execute);
                 break;
             case ("uf2", _):
-                throw new DeviceException("The ROM loader can only load an image; debugging needs the running firmware");
+                throw new DeviceException(
+                    "The ROM loader can only load an image; debugging needs the running firmware"
+                );
             case ("esp-usb-jtag" or "esp-rom-uart", "flash"):
                 result = Esp.Load(report, device, execute);
                 break;
@@ -160,13 +247,20 @@ internal static class Operations
     /// <summary>What every debug session of this build needs, whatever reaches the board.</summary>
     private static Dictionary<string, object?> DebugConfiguration(BuildReport report)
     {
-        if (report.Json.GetProperty("configuration").GetString() != "Debug") throw new DeviceException("Build Debug firmware before debugging");
+        if (report.Json.GetProperty("configuration").GetString() != "Debug")
+            throw new DeviceException("Build Debug firmware before debugging");
         string map = Path.ChangeExtension(report.Artifact, ".nilframework.json");
-        if (!File.Exists(map)) throw new DeviceException("The SDK backend did not produce a bound debug map");
+        if (!File.Exists(map))
+            throw new DeviceException("The SDK backend did not produce a bound debug map");
         return new Dictionary<string, object?>
         {
-            ["type"] = "nilframework", ["request"] = "launch", ["name"] = "NilFramework: " + report.Profile.Id, ["program"] = report.Artifact,
-            ["debugMap"] = map, ["model"] = false, ["gdbPath"] = Tools.Find("gdb"),
+            ["type"] = "nilframework",
+            ["request"] = "launch",
+            ["name"] = "NilFramework: " + report.Profile.Id,
+            ["program"] = report.Artifact,
+            ["debugMap"] = map,
+            ["model"] = false,
+            ["gdbPath"] = Tools.Find("gdb"),
         };
     }
 
@@ -182,19 +276,35 @@ internal static class Operations
             case "jlink-swd":
                 return JLink.Verify(device, profile);
             case "usb-agent":
-                return new Dictionary<string, object?> { ["status"] = "agent-query-required", ["reason"] = "Use debug-plan --execute with the Debug build report to check the running image" };
-            case "esp-usb-jtag" or "esp-rom-uart":
-                return new Dictionary<string, object?> { ["status"] = "bootloader-required", ["reason"] = "The chip is checked by esptool during an explicit flash; detection never toggles reset" };
-            case "serial":
-                Identification found = Agent.Identify(Port(device));
-                if (found.Status != "firmware") return new Dictionary<string, object?> { ["status"] = "unverified", ["reason"] = found.Reason };
-                JsonElement identity = found.Identity!.Value;
-                string? Field(string name) => identity.TryGetProperty(name, out JsonElement value) ? value.ToString() : null;
-                bool same = Field("boardId") == profile.Id && Field("revision") == profile.Json.GetProperty("revision").GetString()
-                    && Field("profileHash") == CanonicalJson.Sha256(profile.Json) && Field("runtimeAbi") == "5";
                 return new Dictionary<string, object?>
                 {
-                    ["status"] = same ? "compatible" : "board-mismatch", ["identity"] = identity, ["exactBoardVerified"] = true,
+                    ["status"] = "agent-query-required",
+                    ["reason"] = "Use debug-plan --execute with the Debug build report to check the running image",
+                };
+            case "esp-usb-jtag" or "esp-rom-uart":
+                return new Dictionary<string, object?>
+                {
+                    ["status"] = "bootloader-required",
+                    ["reason"] =
+                        "The chip is checked by esptool during an explicit flash; detection never toggles reset",
+                };
+            case "serial":
+                Identification found = Agent.Identify(Port(device));
+                if (found.Status != "firmware")
+                    return new Dictionary<string, object?> { ["status"] = "unverified", ["reason"] = found.Reason };
+                JsonElement identity = found.Identity!.Value;
+                string? Field(string name) =>
+                    identity.TryGetProperty(name, out JsonElement value) ? value.ToString() : null;
+                bool same =
+                    Field("boardId") == profile.Id
+                    && Field("revision") == profile.Json.GetProperty("revision").GetString()
+                    && Field("profileHash") == CanonicalJson.Sha256(profile.Json)
+                    && Field("runtimeAbi") == "5";
+                return new Dictionary<string, object?>
+                {
+                    ["status"] = same ? "compatible" : "board-mismatch",
+                    ["identity"] = identity,
+                    ["exactBoardVerified"] = true,
                     ["evidence"] = "Identity reported by the running firmware",
                 };
             default:
@@ -209,13 +319,20 @@ internal static class Operations
         if (execute)
         {
             Identification found = Agent.Identify(port);
-            bool same = found.Identity is JsonElement running && report.Identity is JsonElement expected
+            bool same =
+                found.Identity is JsonElement running
+                && report.Identity is JsonElement expected
                 && CanonicalJson.Bytes(running).AsSpan().SequenceEqual(CanonicalJson.Bytes(expected));
-            if (!same) throw new DeviceException("The board does not run this build; load it first");
+            if (!same)
+                throw new DeviceException("The board does not run this build; load it first");
         }
         return new Dictionary<string, object?>
         {
-            ["result"] = "pass", ["action"] = "debug-plan", ["executed"] = false, ["flashed"] = false, ["requiresExplicitExecution"] = !execute,
+            ["result"] = "pass",
+            ["action"] = "debug-plan",
+            ["executed"] = false,
+            ["flashed"] = false,
+            ["requiresExplicitExecution"] = !execute,
             ["debugConfiguration"] = configuration,
         };
     }
@@ -223,7 +340,8 @@ internal static class Operations
     public static string Port(Dictionary<string, object?> device)
     {
         var ports = (List<string>)device["ports"]!;
-        if (ports.Count != 1) throw new DeviceException("The selected device has no single serial port");
+        if (ports.Count != 1)
+            throw new DeviceException("The selected device has no single serial port");
         return ports[0];
     }
 }

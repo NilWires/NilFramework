@@ -6,6 +6,7 @@ namespace NilFramework.DotNetResolver.Plugin;
 public sealed class ExternalProvider : IMethodBindingResolverProvider
 {
     public int ContractVersion => 2;
-    public IMethodBindingResolver Create(string assembly, int maximumModules, int maximumBindings)
-        => new NilFramework.DotNetResolver.Provider().Create(assembly, maximumModules, maximumBindings);
+
+    public IMethodBindingResolver Create(string assembly, int maximumModules, int maximumBindings) =>
+        new NilFramework.DotNetResolver.Provider().Create(assembly, maximumModules, maximumBindings);
 }

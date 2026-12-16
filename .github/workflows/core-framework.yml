@@ -62,6 +62,14 @@ jobs:
       - name: Build compiler with the default bundled resolver
         shell: pwsh
         run: dotnet build compiler/NilFramework.Compiler -c Release --nologo
+      - name: Formatting of the compiler, the tools and the framework sources
+        if: matrix.suite == 'foundation'
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet csharpier check .
+          if ($LASTEXITCODE) { throw "Run 'dotnet csharpier format .' and commit the result" }
       - name: Prepare binary framework for independent peripheral and driver jobs
         if: matrix.suite == 'peripherals' || matrix.suite == 'drivers'
         shell: pwsh

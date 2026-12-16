@@ -35,7 +35,8 @@ internal static class CanonicalJson
                 bool first = true;
                 foreach (JsonProperty property in value.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
                 {
-                    if (!first) text.Append(',');
+                    if (!first)
+                        text.Append(',');
                     first = false;
                     WriteString(text, property.Name);
                     text.Append(':');
@@ -48,7 +49,8 @@ internal static class CanonicalJson
                 int index = 0;
                 foreach (JsonElement item in value.EnumerateArray())
                 {
-                    if (index++ > 0) text.Append(',');
+                    if (index++ > 0)
+                        text.Append(',');
                     Write(text, item);
                 }
                 text.Append(']');
@@ -60,9 +62,15 @@ internal static class CanonicalJson
                 // Only integers occur in the hashed documents; their text is already canonical.
                 text.Append(value.GetRawText());
                 break;
-            case JsonValueKind.True: text.Append("true"); break;
-            case JsonValueKind.False: text.Append("false"); break;
-            default: text.Append("null"); break;
+            case JsonValueKind.True:
+                text.Append("true");
+                break;
+            case JsonValueKind.False:
+                text.Append("false");
+                break;
+            default:
+                text.Append("null");
+                break;
         }
     }
 
@@ -73,16 +81,32 @@ internal static class CanonicalJson
         {
             switch (c)
             {
-                case '"': text.Append("\\\""); break;
-                case '\\': text.Append("\\\\"); break;
-                case '\n': text.Append("\\n"); break;
-                case '\r': text.Append("\\r"); break;
-                case '\t': text.Append("\\t"); break;
-                case '\b': text.Append("\\b"); break;
-                case '\f': text.Append("\\f"); break;
+                case '"':
+                    text.Append("\\\"");
+                    break;
+                case '\\':
+                    text.Append("\\\\");
+                    break;
+                case '\n':
+                    text.Append("\\n");
+                    break;
+                case '\r':
+                    text.Append("\\r");
+                    break;
+                case '\t':
+                    text.Append("\\t");
+                    break;
+                case '\b':
+                    text.Append("\\b");
+                    break;
+                case '\f':
+                    text.Append("\\f");
+                    break;
                 default:
-                    if (c < 0x20) text.Append("\\u").Append(((int)c).ToString("x4"));
-                    else text.Append(c);
+                    if (c < 0x20)
+                        text.Append("\\u").Append(((int)c).ToString("x4"));
+                    else
+                        text.Append(c);
                     break;
             }
         }
@@ -93,6 +117,7 @@ internal static class CanonicalJson
 internal static class Hashes
 {
     public static string Hex(byte[] data) => Convert.ToHexString(data).ToLowerInvariant();
+
     public static string File(string path) => Hex(SHA256.HashData(System.IO.File.ReadAllBytes(path)));
 }
 

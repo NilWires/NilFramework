@@ -1,0 +1,17 @@
+# Sources taken from .NET nanoFramework keep their own style.
+framework/compatibility/
+framework/graphics/
+# Samples and tests are bound to source hashes and line numbers in their expectations.
+samples/
+tests/*
+!tests/NilFramework.Device.Tests/
+**/bin/
+**/obj/
+# Only C# is formatted; project files keep their layout.
+**/*.csproj
+**/*.props
+**/*.targets
+**/*.xml
+**/*.slnx
+# New-project templates are compared with what the tools create.
+sdk/

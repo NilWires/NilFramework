@@ -22,19 +22,23 @@ internal sealed partial class WinUsbDevice : IDisposable
     /// <summary>Device paths of every present device that exposes the interface.</summary>
     public static List<string> Paths(Guid? deviceInterface = null)
     {
-        if (!OperatingSystem.IsWindows()) throw new DeviceException("Direct USB access is implemented for Windows only");
+        if (!OperatingSystem.IsWindows())
+            throw new DeviceException("Direct USB access is implemented for Windows only");
         Guid wanted = deviceInterface ?? UsbDeviceInterface;
         IntPtr set = SetupDiGetClassDevsW(ref wanted, null, IntPtr.Zero, 0x12); // PRESENT | DEVICEINTERFACE
-        if (set == new IntPtr(-1)) throw new DeviceException("The USB device list is not available");
+        if (set == new IntPtr(-1))
+            throw new DeviceException("The USB device list is not available");
         var found = new List<string>();
         try
         {
             for (uint index = 0; ; index++)
             {
                 var item = new InterfaceData { Size = (uint)Marshal.SizeOf<InterfaceData>() };
-                if (!SetupDiEnumDeviceInterfaces(set, IntPtr.Zero, ref wanted, index, ref item)) break;
+                if (!SetupDiEnumDeviceInterfaces(set, IntPtr.Zero, ref wanted, index, ref item))
+                    break;
                 SetupDiGetDeviceInterfaceDetailW(set, ref item, IntPtr.Zero, 0, out uint needed, IntPtr.Zero);
-                if (needed < 6) continue;
+                if (needed < 6)
+                    continue;
                 IntPtr detail = Marshal.AllocHGlobal((int)needed);
                 try
                 {
@@ -43,10 +47,16 @@ internal sealed partial class WinUsbDevice : IDisposable
                     if (SetupDiGetDeviceInterfaceDetailW(set, ref item, detail, needed, out _, IntPtr.Zero))
                         found.Add(Marshal.PtrToStringUni(detail + 4)!);
                 }
-                finally { Marshal.FreeHGlobal(detail); }
+                finally
+                {
+                    Marshal.FreeHGlobal(detail);
+                }
             }
         }
-        finally { SetupDiDestroyDeviceInfoList(set); }
+        finally
+        {
+            SetupDiDestroyDeviceInfoList(set);
+        }
         return found;
     }
 
@@ -73,8 +83,11 @@ internal sealed partial class WinUsbDevice : IDisposable
         if (file.IsInvalid)
         {
             int error = Marshal.GetLastWin32Error();
-            file.Dispose(); file = null;
-            throw new DeviceException($"The USB device could not be opened (error {error}); another program may be using it");
+            file.Dispose();
+            file = null;
+            throw new DeviceException(
+                $"The USB device could not be opened (error {error}); another program may be using it"
+            );
         }
         if (!WinUsb_Initialize(file, out handle))
         {
@@ -87,15 +100,27 @@ internal sealed partial class WinUsbDevice : IDisposable
 
     public void Dispose()
     {
-        if (handle != IntPtr.Zero) { WinUsb_Free(handle); handle = IntPtr.Zero; }
-        file?.Dispose(); file = null;
+        if (handle != IntPtr.Zero)
+        {
+            WinUsb_Free(handle);
+            handle = IntPtr.Zero;
+        }
+        file?.Dispose();
+        file = null;
     }
 
     /// <summary>One control transfer that sends <paramref name="data"/>.</summary>
     public void ControlOut(byte requestType, byte request, ushort value, ushort index, ReadOnlySpan<byte> data)
     {
         byte[] buffer = data.Length == 0 ? new byte[1] : data.ToArray();
-        var setup = new SetupPacket { RequestType = requestType, Request = request, Value = value, Index = index, Length = (ushort)data.Length };
+        var setup = new SetupPacket
+        {
+            RequestType = requestType,
+            Request = request,
+            Value = value,
+            Index = index,
+            Length = (ushort)data.Length,
+        };
         if (!WinUsb_ControlTransfer(handle, setup, buffer, (uint)data.Length, out _, IntPtr.Zero))
             throw new IOException($"USB control request 0x{request:x2} failed (error {Marshal.GetLastWin32Error()})");
     }
@@ -104,7 +129,14 @@ internal sealed partial class WinUsbDevice : IDisposable
     public byte[] ControlIn(byte requestType, byte request, ushort value, ushort index, int length)
     {
         byte[] buffer = new byte[Math.Max(length, 1)];
-        var setup = new SetupPacket { RequestType = requestType, Request = request, Value = value, Index = index, Length = (ushort)length };
+        var setup = new SetupPacket
+        {
+            RequestType = requestType,
+            Request = request,
+            Value = value,
+            Index = index,
+            Length = (ushort)length,
+        };
         if (!WinUsb_ControlTransfer(handle, setup, buffer, (uint)length, out uint done, IntPtr.Zero))
             throw new IOException($"USB control request 0x{request:x2} failed (error {Marshal.GetLastWin32Error()})");
         return buffer.AsSpan(0, (int)done).ToArray();
@@ -114,7 +146,9 @@ internal sealed partial class WinUsbDevice : IDisposable
     {
         byte[] buffer = new byte[length];
         if (!WinUsb_GetDescriptor(handle, kind, index, language, buffer, (uint)length, out uint done))
-            throw new IOException($"USB descriptor {kind}.{index} is not available (error {Marshal.GetLastWin32Error()})");
+            throw new IOException(
+                $"USB descriptor {kind}.{index} is not available (error {Marshal.GetLastWin32Error()})"
+            );
         return buffer.AsSpan(0, (int)done).ToArray();
     }
 
@@ -138,29 +172,92 @@ internal sealed partial class WinUsbDevice : IDisposable
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    private struct InterfaceData { public uint Size; public Guid Class; public uint Flags; public IntPtr Reserved; }
+    private struct InterfaceData
+    {
+        public uint Size;
+        public Guid Class;
+        public uint Flags;
+        public IntPtr Reserved;
+    }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
-    private struct SetupPacket { public byte RequestType; public byte Request; public ushort Value; public ushort Index; public ushort Length; }
+    private struct SetupPacket
+    {
+        public byte RequestType;
+        public byte Request;
+        public ushort Value;
+        public ushort Index;
+        public ushort Length;
+    }
 
     [DllImport("setupapi", SetLastError = true, CharSet = CharSet.Unicode)]
-    private static extern IntPtr SetupDiGetClassDevsW(ref Guid classGuid, string? enumerator, IntPtr parent, uint flags);
+    private static extern IntPtr SetupDiGetClassDevsW(
+        ref Guid classGuid,
+        string? enumerator,
+        IntPtr parent,
+        uint flags
+    );
+
     [DllImport("setupapi", SetLastError = true)]
-    private static extern bool SetupDiEnumDeviceInterfaces(IntPtr set, IntPtr device, ref Guid classGuid, uint index, ref InterfaceData data);
+    private static extern bool SetupDiEnumDeviceInterfaces(
+        IntPtr set,
+        IntPtr device,
+        ref Guid classGuid,
+        uint index,
+        ref InterfaceData data
+    );
+
     [DllImport("setupapi", SetLastError = true, CharSet = CharSet.Unicode)]
-    private static extern bool SetupDiGetDeviceInterfaceDetailW(IntPtr set, ref InterfaceData data, IntPtr detail, uint size, out uint needed, IntPtr device);
+    private static extern bool SetupDiGetDeviceInterfaceDetailW(
+        IntPtr set,
+        ref InterfaceData data,
+        IntPtr detail,
+        uint size,
+        out uint needed,
+        IntPtr device
+    );
+
     [DllImport("setupapi", SetLastError = true)]
     private static extern bool SetupDiDestroyDeviceInfoList(IntPtr set);
+
     [DllImport("kernel32", SetLastError = true, CharSet = CharSet.Unicode)]
-    private static extern SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
+    private static extern SafeFileHandle CreateFileW(
+        string name,
+        uint access,
+        uint share,
+        IntPtr security,
+        uint creation,
+        uint flags,
+        IntPtr template
+    );
+
     [DllImport("winusb", SetLastError = true)]
     private static extern bool WinUsb_Initialize(SafeFileHandle file, out IntPtr handle);
+
     [DllImport("winusb", SetLastError = true)]
     private static extern bool WinUsb_Free(IntPtr handle);
+
     [DllImport("winusb", SetLastError = true)]
-    private static extern bool WinUsb_ControlTransfer(IntPtr handle, SetupPacket setup, byte[] buffer, uint length, out uint transferred, IntPtr overlapped);
+    private static extern bool WinUsb_ControlTransfer(
+        IntPtr handle,
+        SetupPacket setup,
+        byte[] buffer,
+        uint length,
+        out uint transferred,
+        IntPtr overlapped
+    );
+
     [DllImport("winusb", SetLastError = true)]
-    private static extern bool WinUsb_GetDescriptor(IntPtr handle, byte type, byte index, ushort language, byte[] buffer, uint length, out uint transferred);
+    private static extern bool WinUsb_GetDescriptor(
+        IntPtr handle,
+        byte type,
+        byte index,
+        ushort language,
+        byte[] buffer,
+        uint length,
+        out uint transferred
+    );
+
     [DllImport("winusb", SetLastError = true)]
     private static extern bool WinUsb_SetPipePolicy(IntPtr handle, byte pipe, uint policy, uint length, ref uint value);
 }

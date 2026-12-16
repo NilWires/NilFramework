@@ -1,5 +1,6 @@
 """NilFramework DAP over GDB/MI. stdin/stdout are exclusively DAP framed JSON."""
 import base64
+import collections
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +11,19 @@ import sys
 import threading
 from mi import Gdb,items,quote
 from views import Views
+
+def drain(stream):
+    # Reads a child's stderr line by line until EOF, so a child that writes a lot never blocks on a full
+    # pipe. The last lines are kept for the message of a failed start; the thread is returned so that
+    # the caller can wait for the end of the output of a child that has exited.
+    lines=collections.deque(maxlen=200)
+    def read():
+        for line in iter(stream.readline,b''): lines.append(line)
+    thread=threading.Thread(target=read,daemon=True); thread.start()
+    return lines,thread
+def drained(lines,thread):
+    thread.join(timeout=2)
+    return b''.join(lines).decode('utf-8','replace')[-2000:]
 
 class Adapter:
     def __init__(self):
@@ -114,10 +128,11 @@ class Adapter:
             bridge_args=[sys.executable,str(Path(__file__).with_name('usb_bridge.py')),'--port',str(args['usbPort'])]
             if args.get('miLog'):bridge_args+=['--log',str(Path(args['miLog']).with_suffix('.usb.jsonl'))]
             self.model=subprocess.Popen(bridge_args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            self.model_errors=drain(self.model.stderr)
             result=queue.Queue();stream=self.model.stdout;threading.Thread(target=lambda:result.put(stream.readline()),daemon=True).start()
             try:line=result.get(timeout=8)
             except queue.Empty:raise RuntimeError('USB bridge startup timed out')
-            if not line:raise RuntimeError('USB bridge failed: '+self.model.stderr.read().decode('utf-8','replace')[:2000])
+            if not line:raise RuntimeError('USB bridge failed: '+drained(*self.model_errors))
             target='127.0.0.1:'+str(json.loads(line)['port'])
         if args.get('model',False):
             llvm=args.get('llvmBin')
@@ -130,10 +145,11 @@ class Adapter:
             else:
                 command=[sys.executable,str(Path(__file__).with_name('model.py')),'--program',str(program),'--llvm-bin',llvm,'--entry',args.get('entry','ha_entry'),'--arguments',*[str(int(x)) for x in args.get('modelArguments',[7,5])]]
             self.model=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            self.model_errors=drain(self.model.stderr)
             result=queue.Queue(); stream=self.model.stdout; threading.Thread(target=lambda:result.put(stream.readline()),daemon=True).start()
             try: line=result.get(timeout=8)
             except queue.Empty: raise RuntimeError('Model startup timed out')
-            if not line: raise RuntimeError('Model startup failed: '+self.model.stderr.read().decode('utf-8','replace')[:2000])
+            if not line: raise RuntimeError('Model startup failed: '+drained(*self.model_errors))
             target='127.0.0.1:'+str(json.loads(line)['port'])
         if not target or not re.fullmatch(r'[A-Za-z0-9_.-]+:[0-9]{1,5}',target): raise RuntimeError('Supply explicit host:port target, or model=true. No automatic hardware connection.')
         if args.get('miLog'):

@@ -1,13 +1,46 @@
+// Array.Clear(Array array, int index, int length).
+//
+// Clearing sets a range of elements to zero bytes, which is the default value of every element type (0, false,
+// null, a zeroed struct). That needs no knowledge of the element type beyond its size, which the array's type
+// descriptor holds, so one generated function, ha_managed_array_clear, serves all arrays. Intrinsic()
+// (Sequences.cs) directs the call to it.
 using System.Text;
+
 namespace NilFramework.Compiler;
+
 public sealed partial class AotCompiler
 {
+    /// <summary>True when the program calls Array.Clear, so the generated function is needed.</summary>
     private bool arrayClear;
-    private string ArrayClearRuntime(){arrayClear=true;return "ha_managed_array_clear";}
+
+    /// <summary>Returns the name of the function an Array.Clear call site calls and notes that it is needed.</summary>
+    private string ArrayClearRuntime()
+    {
+        arrayClear = true;
+        return "ha_managed_array_clear";
+    }
+
+    /// <summary>Emits <c>ha_managed_array_clear(ctx, array, index, count)</c> when the program needs it.</summary>
     private void EmitArrayClear(StringBuilder output)
     {
-        if(!arrayClear)return;
-        output.AppendLine("""
+        if (!arrayClear)
+            return;
+        // The function is fixed text. Its blocks, in order (exception numbers are HA_EX_* kinds):
+        //   entry    a null array raises 7 (ArgumentNullException) in block "null".
+        //   bounds   a negative count or index, an index beyond the length, or a count larger than what
+        //            remains after the index raises 4 (IndexOutOfRangeException) in block "range". The last
+        //            two comparisons are unsigned; the negative cases are tested separately.
+        //   empty    a count of 0 returns before the element address is asked for, because index == length
+        //            is a valid argument here but not a valid element index.
+        //   address  reads the array's type descriptor from the object header, then the element size (field
+        //            5, "stride") and the kind (field 4; 2 is HA_TYPE_REFERENCE_ARRAY) from the descriptor, and
+        //            asks ha_array_at for the address of element "index". ha_array_at wants the element size
+        //            and whether the elements are references, and returns null when it rejects the request;
+        //            block "invalid" then raises the exception for the context's status.
+        //   size     the number of bytes to clear, count * stride, computed in 64 bits.
+        //   loop     stores a zero byte at each offset from 0 to bytes - 1.
+        output.AppendLine(
+            """
 define private void @ha_managed_array_clear(ptr %ctx, ptr %array, i32 %index, i32 %count) {
 entry:
   %nil = icmp eq ptr %array, null
@@ -61,6 +94,7 @@ loop:
 done:
   ret void
 }
-""");
+"""
+        );
     }
 }

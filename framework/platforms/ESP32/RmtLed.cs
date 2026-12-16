@@ -18,18 +18,22 @@ namespace nanoFramework.Hardware.Esp32.Rmt
         /// WS2811 led type.
         /// </summary>
         WS2811,
+
         /// <summary>
         /// WS2812 led type.
         /// </summary>
         WS2812,
+
         /// <summary>
         /// WS2813 led type.
         /// </summary>
         WS2813,
+
         /// <summary>
         /// WS2815 led type.
         /// </summary>
         WS2815,
+
         /// <summary>
         /// SK2812 led type.
         /// </summary>
@@ -130,11 +134,7 @@ namespace nanoFramework.Hardware.Esp32.Rmt
             // With 100ns ticks, 10MHz resolution allows for 100ns increments, which is sufficient for WS28xx/SK28xx timings.
             const int resolution = 10_000_000;
 
-            TransmitChannelSettings settings = new(pinNumber)
-            {
-                ResolutionHz = resolution,
-                NumberOfMemoryBlocks = 1
-            };
+            TransmitChannelSettings settings = new(pinNumber) { ResolutionHz = resolution, NumberOfMemoryBlocks = 1 };
 
             // Setup timing symbols for bit 0, bit 1, and reset
             RmtSymbol bit0 = new(T0H, true, T0L, false);
@@ -155,21 +155,26 @@ namespace nanoFramework.Hardware.Esp32.Rmt
         /// Return underlying rmt channel.
         /// Can be used to pass to TransmitSyncManager to synchronize led channels.
         /// </summary>
-        public TransmitterEncodedChannel Channel { get { return _transmitChannel; } }
-        
+        public TransmitterEncodedChannel Channel
+        {
+            get { return _transmitChannel; }
+        }
+
         /// <summary>
         /// Send Led data to the strip. Data should be in correct color format, 3 bytes per led, and in the order of LEDS on the strip.
         /// </summary>
         /// <param name="ledData">Array of bytes representing the LED data.</param>
-        /// <param name="RepeatDataCount">Number of times to output data. 
+        /// <param name="RepeatDataCount">Number of times to output data.
         /// This can be used to set each LED with same info or repeat pattern along whole string.
         /// </param>
         /// <param name="waitToComplete">Wait for the transmission to complete before returning.</param>
         public void SendLedData(byte[] ledData, int RepeatDataCount = 1, bool waitToComplete = true)
         {
-            _transmitChannel.SendWithEncoders(new EncoderData[] { new EncoderData(ledData, RepeatDataCount) }, waitToComplete);
+            _transmitChannel.SendWithEncoders(
+                new EncoderData[] { new EncoderData(ledData, RepeatDataCount) },
+                waitToComplete
+            );
         }
-
 
         /// <summary>
         /// Dispose pattern implementation to clean up the TransmitterChannel when done.
@@ -189,7 +194,7 @@ namespace nanoFramework.Hardware.Esp32.Rmt
         }
 
         /// <summary>
-        /// Dispose 
+        /// Dispose
         /// </summary>
         public void Dispose()
         {
