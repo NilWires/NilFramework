@@ -334,14 +334,12 @@ public sealed partial class AotCompiler
         {
             // The innermost finally or fault handler that contains the instruction.
             var handler = model.FinallyAt(origin)!;
-            string saved = Fresh("restore"),
-                next = Fresh("continuation");
+            string next = Fresh("continuation");
             // ha_eh_resume puts the pending exception and the search result from %ehstate back into the
             // context; the handler's root slot is cleared; the continuation number is loaded and control goes
-            // to the dispatch block of this endfinally. The value loaded from the slot into "saved" is not used
-            // by the emitted code.
+            // to the dispatch block of this endfinally.
             output.AppendLine(
-                $"  {saved} = load ptr, ptr %ehslot{handler.Id}\n  call void @ha_eh_resume(ptr %ctx, ptr %ehstate{handler.Id})\n  store ptr null, ptr %ehslot{handler.Id}\n  {next} = load i32, ptr %ehcont{handler.Id}\n  br label %eh_end_finally_{handler.Id}_{origin}"
+                $"  call void @ha_eh_resume(ptr %ctx, ptr %ehstate{handler.Id})\n  store ptr null, ptr %ehslot{handler.Id}\n  {next} = load i32, ptr %ehcont{handler.Id}\n  br label %eh_end_finally_{handler.Id}_{origin}"
             );
             // The dispatch block is written later because the list of continuations is complete only when all
             // routes have been emitted. It switches on the continuation number; a number without a

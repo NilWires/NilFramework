@@ -8,10 +8,7 @@
 //   @N_marshal_visit   the visitor the runtime calls for each delegate of the invocation list when C invokes the
 //                      token: it converts wire arguments to managed values, calls the target, converts the
 //                      result back;
-//   @N_managed_visit   the visitor that calls one target with managed values;
-//   @N_invoke          a function that invokes a delegate of this type with managed values and no conversion.
-//                      The Invoke routing in DelegateIntrinsics.cs selects the functions of ManagedDelegates.cs
-//                      or Callbacks.cs for delegate calls and does not refer to this one.
+//   @N_managed_visit   the visitor that calls one target with managed values.
 // A visitor has the runtime type HaCallbackVisitor (nilframework_callbacks.h):
 //   void visit(ctx, method, target, is_static, args, result)
 // where method is the code pointer of one delegate in the invocation list and target is its receiver object.
@@ -22,8 +19,8 @@ namespace NilFramework.Compiler;
 public sealed partial class AotCompiler
 {
     /// <summary>
-    /// Emits the signature constant, the registration function, the two visitors and the invoke function of
-    /// every delegate type in <see cref="marshalCallbacks"/>.
+    /// Emits the signature constant, the registration function and the two visitors of every delegate type in
+    /// <see cref="marshalCallbacks"/>.
     /// </summary>
     private void EmitMarshalCallbacks(StringBuilder moduleText)
     {
@@ -157,37 +154,6 @@ public sealed partial class AotCompiler
             moduleText.AppendLine(
                 "  br label %done\ndone:\n  call void @ha_marshal_scope_leave(ptr %ctx,ptr %scope)\n  ret void\n}"
             );
-            // The invoke function: it takes the delegate object followed by the managed arguments %v0, %v1, ...
-            var formals = new[] { "ptr %ctx", "ptr %delegate" }.Concat(
-                parameters.Select((parameterType, i) => parameterType.Llvm + " %v" + i)
-            );
-            moduleText.AppendLine(
-                $"define internal {result.Llvm} @{name}_invoke({string.Join(",", formals)}) {{\nentry:"
-            );
-            MarshalScopeAlloc(moduleText, storage);
-            // Store the arguments into a rooted value block, the form the managed visitor reads.
-            for (int i = 0; i < slotTypes.Count; i++)
-                moduleText.AppendLine($"  %m{i} = getelementptr %{storage},ptr %storage,i32 0,i32 {i}");
-            for (int i = 0; i < parameters.Length; i++)
-                moduleText.AppendLine($"  store {parameters[i].Llvm} %v{i},ptr %m{i}");
-            // The failure path returns the zero value of the result type.
-            string failureReturn = result == CliType.Void ? "  ret void" : $"  ret {result.Llvm} {result.Zero}";
-            MarshalCheck(
-                moduleText,
-                $"call i32 @ha_marshal_scope_enter(ptr %ctx,ptr %scope,ptr %storage,ptr @{storage}_info)",
-                0,
-                failureReturn,
-                false
-            );
-            // ha_delegate_visit checks the delegate object against the delegate type and calls the managed
-            // visitor once for every entry of its invocation list, stopping at the first pending exception.
-            moduleText.AppendLine(
-                $"  call void @ha_delegate_visit(ptr %ctx,ptr %delegate,ptr {TypeInfo(type)},ptr @{name}_managed_visit,ptr %storage,ptr {output})\n  call void @ha_marshal_scope_leave(ptr %ctx,ptr %scope)"
-            );
-            if (result == CliType.Void)
-                moduleText.AppendLine("  ret void\n}");
-            else
-                moduleText.AppendLine($"  %value = load {result.Llvm},ptr {output}\n  ret {result.Llvm} %value\n}}");
         }
     }
 }

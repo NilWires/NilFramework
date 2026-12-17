@@ -145,9 +145,11 @@ public sealed partial class AotCompiler : IDisposable
         this.usbDebug = usbDebug;
         this.limits = limits ?? new CompilationLimits();
         this.limits.Validate();
-        // Refused here: a value outside the enum, and Legacy mode combined with a supplied resolver.
-        if (!Enum.IsDefined(resolverMode) || (resolverMode == MethodResolverMode.Legacy && methodResolver != null))
-            throw new CompilationException("Non-legacy resolver mode requires an explicit host resolver");
+        if (!Enum.IsDefined(resolverMode))
+            throw new CompilationException("Unknown resolver mode");
+        // Legacy mode resolves everything itself; a supplied resolver would be ignored.
+        if (resolverMode == MethodResolverMode.Legacy && methodResolver != null)
+            throw new CompilationException("Legacy resolver mode does not accept a host resolver");
         // bindingResolver and this.resolverMode are fields declared in ResolverBridge.cs.
         bindingResolver = methodResolver;
         this.resolverMode = resolverMode;
@@ -313,9 +315,8 @@ public sealed partial class AotCompiler : IDisposable
         );
         // Phase 4: optimization analyses over the complete program. Both do nothing without --optimize.
         // AnalyzeBorrowedRoots and AnalyzeFrameless find methods that need no garbage-collector root frame of
-        // their own. AnalyzeFrameless is run twice.
+        // their own.
         AnalyzeBorrowedRoots(verified);
-        AnalyzeFrameless(verified);
         AnalyzeFrameless(verified);
         // The entry is called from C with the C calling convention, so in the object profile its parameters
         // and result must be scalars or object references, not structs or managed pointers.

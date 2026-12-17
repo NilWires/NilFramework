@@ -34,11 +34,14 @@ public sealed partial class AotCompiler
             handle.Kind == HandleKind.TypeReference
                 ? signatures.GetTypeFromReference(metadata, (TypeReferenceHandle)handle, (byte)SignatureTypeKind.Class)
                 : ResolveOwner(handle, TypeContext(owner));
+        // Interfaces whose inherited interfaces are being collected; an interface that inherits itself, which
+        // only cyclic metadata can express, is then not entered again.
+        var visiting = new HashSet<CliType>();
         // Adds an interface and, first, all interfaces it inherits. Built-in interfaces without a definition
         // and interfaces already collected are skipped.
         void Interface(CliType type)
         {
-            if (type.Definition.IsNil || interfaces.Contains(type))
+            if (type.Definition.IsNil || interfaces.Contains(type) || !visiting.Add(type))
                 return;
             foreach (
                 var implementationHandle in metadata.GetTypeDefinition(type.Definition).GetInterfaceImplementations()

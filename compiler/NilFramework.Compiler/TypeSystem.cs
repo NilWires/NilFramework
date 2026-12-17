@@ -134,6 +134,35 @@ public sealed partial class AotCompiler
     /// </summary>
     internal bool Accepts(CliType expected, CliType actual)
     {
+        // Assembly metadata in which a type derives from itself, directly or through other types, would make
+        // the rules below recurse without end. Valid metadata stays far below this depth.
+        if (++acceptsDepth > MaxTypeRelationDepth)
+        {
+            acceptsDepth = 0;
+            throw new CompilationException(
+                $"Type relations nest deeper than {MaxTypeRelationDepth}: {expected} and {actual}; the metadata may be cyclic"
+            );
+        }
+        try
+        {
+            return AcceptsCore(expected, actual);
+        }
+        finally
+        {
+            if (acceptsDepth > 0)
+                acceptsDepth--;
+        }
+    }
+
+    /// <summary>The nesting limit of <see cref="Accepts(CliType, CliType)"/> and of base-class walks.</summary>
+    private const int MaxTypeRelationDepth = 1024;
+
+    /// <summary>Current nesting of <see cref="Accepts(CliType, CliType)"/>.</summary>
+    private int acceptsDepth;
+
+    /// <summary>The rules of <see cref="Accepts(CliType, CliType)"/>, without the depth check.</summary>
+    private bool AcceptsCore(CliType expected, CliType actual)
+    {
         // Rules that need no metadata: same stack type, null, Object, built-in exception hierarchy.
         if (expected.Accepts(actual))
             return true;
@@ -311,9 +340,16 @@ public sealed partial class AotCompiler
         if (a.Kind == TypeKind.Boxed && a.Element!.IsEnum && b.Kind == TypeKind.Boxed && b.Element!.IsEnum)
             return CliType.EnumBase;
         // Nearest base class of a that also accepts b.
+        int level = 0;
         for (var parent = Parent(a); parent != null; parent = Parent(parent))
+        {
+            if (++level > MaxTypeRelationDepth)
+                throw new CompilationException(
+                    $"The base classes of {a} nest deeper than {MaxTypeRelationDepth}; the metadata may be cyclic"
+                );
             if (Accepts(parent, b))
                 return parent;
+        }
         // Unrelated built-in exceptions meet at System.Exception; everything else meets at Object.
         return a.Kind == TypeKind.Exception && b.Kind == TypeKind.Exception ? CliType.Exception : CliType.Object;
     }

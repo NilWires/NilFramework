@@ -270,6 +270,12 @@ public sealed partial class AotCompiler
         // for a signed one.
         if (source.Bits > target.Bits)
         {
+            // The limits are right only when source and target have the same signedness. The members handled
+            // here (the IntPtr and UIntPtr constructors, ToInt32 and ToUInt32) all do; refuse anything else
+            // rather than check it against the wrong range.
+            bool unsignedTarget = target.Kind is TypeKind.UInt32 or TypeKind.NativeUInt;
+            if (unsignedSource != unsignedTarget)
+                throw new CompilationException($"Unsupported native integer narrowing from {source} to {target}");
             string tooHigh = fresh(),
                 bad = tooHigh;
             line(

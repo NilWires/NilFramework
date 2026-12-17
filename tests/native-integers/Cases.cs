@@ -88,6 +88,27 @@ public static class Cases
         return flags;
     }
     private static nint valuesAt(nint[] values,int index)=>values[index];
+    public static int Overflow()
+    {
+        int flags=224;
+        if(IntPtr.Size==8)
+        {
+            try{_=new IntPtr(long.MaxValue).ToInt32();}catch(OverflowException){flags|=1;}
+            try{_=new IntPtr(long.MinValue).ToInt32();}catch(OverflowException){flags|=2;}
+            try{_=new UIntPtr(ulong.MaxValue).ToUInt32();}catch(OverflowException){flags|=4;}
+            if(new IntPtr(int.MinValue).ToInt32()==int.MinValue)flags|=8;
+            if(new UIntPtr(uint.MaxValue).ToUInt32()==uint.MaxValue)flags|=16;
+        }
+        else
+        {
+            try{_=new IntPtr(long.MaxValue);}catch(OverflowException){flags|=1;}
+            try{_=new IntPtr(long.MinValue);}catch(OverflowException){flags|=2;}
+            try{_=new UIntPtr(ulong.MaxValue);}catch(OverflowException){flags|=4;}
+            if(new IntPtr((long)int.MinValue).ToInt32()==int.MinValue)flags|=8;
+            if(new UIntPtr((ulong)uint.MaxValue).ToUInt32()==uint.MaxValue)flags|=16;
+        }
+        return flags;
+    }
     public static int MinMax()
     {
         // The top bit is set: an unsigned value that a signed comparison would order below 3.
